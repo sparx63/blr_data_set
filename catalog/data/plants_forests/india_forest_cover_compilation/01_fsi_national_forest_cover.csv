@@ -1,0 +1,19 @@
+year,report,forest_cover_km2,pct_geographical_area,very_dense_km2,moderately_dense_km2,open_forest_km2,tree_cover_km2,method_break,verification_status,source,note
+1987,SFR 1987,640819,19.49,,,,,1,primary,FSI SFR 2001 introduction / SFR 2005 ch.1,Landsat-MSS 1:1M
+1989,SFR 1989,638804,19.43,,,,,1,primary,FSI SFR 2005 ch.1,"1:250k, 25 ha MMU"
+1991,SFR 1991,639364,19.45,,,,,0,primary,FSI SFR 2005 ch.1,
+1993,SFR 1993,639386,19.45,,,,,0,primary,FSI SFR 2005 ch.1,
+1995,SFR 1995,638879,19.44,,,,,0,primary,FSI SFR 2005 ch.1,IRS-1B
+1997,SFR 1997,633397,19.27,,,,,0,primary,FSI SFR 2005 ch.1,
+1999,SFR 1999,637293,19.39,,,,,0,primary,FSI SFR 2005 ch.1,
+2001,SFR 2001,653898,19.89,,,,81471,1,primary,FSI SFR 2003 introduction,"Revised figure; first published 675538. 1:50k, 1 ha MMU; tree cover first assessed"
+2003,SFR 2003,678333,20.64,51285,339279,287769,,0,primary,FSI SFR 2003 forest cover chapter,Later revised down by 517
+2005,SFR 2005,677088,20.6,54569,,,,0,primary,FSI SFR 2005 ch.2,
+2009,ISFR 2009,690899,21.02,,,,,0,UNVERIFIED,secondary compilation,Re-check against ISFR 2009
+2011,ISFR 2011,692027,21.05,,,,90844,0,secondary,compilations of ISFR 2011,
+2013,ISFR 2013,697898,21.23,83502,318745,295651,,0,primary,FSI ISFR 2013 forest cover chapter,
+2015,ISFR 2015,701673,21.34,,,,,0,secondary,compilations of ISFR 2015,
+2017,ISFR 2017,708273,21.54,98158,308318,301797,,0,secondary,compilations of ISFR 2017,
+2019,ISFR 2019,712249,21.67,,,,,0,secondary,compilations of ISFR 2019,
+2021,ISFR 2021,713789,21.71,99779,306890,307120,95748,0,primary,PIB 6 Apr 2023 / ISFR 2021,Forest+tree 809537 (24.62%)
+2023,ISFR 2023,715343,21.76,102502,307673,305167,112014,1,primary,PIB 6 Feb 2025 / ISFR 2023,"Shapefile re-basing; tree-cover definition widened (bamboo, 5-10 cm DBH). Forest+tree 827357 (25.17%)"

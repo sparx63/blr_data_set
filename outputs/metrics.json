@@ -1,0 +1,107 @@
+{
+  "n_records": 557,
+  "known_accuracy": 0.7142857142857143,
+  "known_macro_f1": 0.7315873015873017,
+  "candidate_accuracy": 0.9107142857142857,
+  "candidate_macro_f1": 0.9003968253968254,
+  "openset_auroc": 0.8119747899159664,
+  "unknown_recall_novel_or_ambiguous": 0.5735294117647058,
+  "noise_f1": 0.9516129032258065,
+  "state_counts": {
+    "AMBIGUOUS": 30,
+    "KNOWN": 272,
+    "NOISE": 202,
+    "NOVEL": 53
+  },
+  "n_test_known": 56,
+  "n_test_unknown": 68,
+  "n_test_noise": 64,
+  "thresholds": {
+    "audio_novelty": 0.8874011974338477,
+    "image_novelty": 0.8882074519009244,
+    "noise": 0.55
+  },
+  "artefact": {
+    "associations": {
+      "device": {
+        "v": 0.734958876813996,
+        "flag": true
+      },
+      "site": {
+        "v": 0.2963831761091858,
+        "flag": false
+      },
+      "hour": {
+        "v": 0.6494939151918334,
+        "flag": true
+      }
+    },
+    "clusters": {
+      "0": {
+        "artefact_flag": false,
+        "reasons": []
+      },
+      "1": {
+        "artefact_flag": true,
+        "reasons": [
+          "hour=5 (100%)"
+        ]
+      },
+      "100": {
+        "artefact_flag": false,
+        "reasons": []
+      },
+      "101": {
+        "artefact_flag": false,
+        "reasons": []
+      },
+      "102": {
+        "artefact_flag": false,
+        "reasons": []
+      }
+    }
+  },
+  "dataset": {
+    "rows": 557,
+    "splits": {
+      "train": 272,
+      "val_known": 96,
+      "test_unknown": 68,
+      "test_noise": 64,
+      "test_known": 57
+    },
+    "species": {
+      "noise": 210,
+      "dog": 38,
+      "cat": 38,
+      "raccoon": 18,
+      "opossum": 18,
+      "bobcat": 18,
+      "deer": 18,
+      "coyote": 18,
+      "fox": 18,
+      "bird": 18,
+      "chirping_birds": 16,
+      "crow": 16,
+      "sheep": 16,
+      "frog": 16,
+      "cow": 16,
+      "insects": 16,
+      "hen": 16,
+      "pig": 16,
+      "rooster": 16,
+      "conflict": 1
+    },
+    "sources": {
+      "ESC-50": 368,
+      "Caltech Camera Traps": 180,
+      "ESC-50 + Caltech Camera Traps": 9
+    },
+    "unknown_species": [
+      "bobcat",
+      "fox",
+      "frog",
+      "sheep"
+    ]
+  }
+}

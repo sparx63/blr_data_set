@@ -1,0 +1,19 @@
+indicator,value,unit,period,source
+Forest cover change inside recorded forest area,31,km2,ISFR 2019-21,ISFR 2021
+Forest cover change outside recorded forest area,1509,km2,ISFR 2019-21,ISFR 2021
+Forest cover change inside recorded forest area,7.28,km2,ISFR 2021-23,ISFR 2023
+Forest cover change outside recorded forest area,149,km2,ISFR 2021-23,ISFR 2023
+Very dense forest change,501,km2,ISFR 2019-21,ISFR 2021
+Moderately dense forest change,-1582,km2,ISFR 2019-21,ISFR 2021
+Open forest change,2621,km2,ISFR 2019-21,ISFR 2021
+Scrub change,5320,km2,ISFR 2019-21,ISFR 2021
+VDF/MDF slipped to open forest,40709,km2,2013-2023,ISFR 2023 decadal matrix via Mongabay
+Forest converted to non-forest,46707,km2,2013-2023,ISFR 2023 decadal matrix via Mongabay
+Dense forest slipped to scrub,5573,km2,2013-2023,ISFR 2023 decadal matrix
+Dense forest added via data revisions (UNVERIFIED),20232,km2,to 2023,secondary (Rau IAS); check ISFR revision tables
+Agroforestry tree cover,127590,km2,2023,ISFR 2023
+Northeast forest cover change,-1020,km2,ISFR 2019-21,ISFR 2021
+Northeast forest cover change,-327.3,km2,ISFR 2021-23,ISFR 2023
+Western Ghats ESA forest change,-58.22,km2,2013-2023,ISFR 2023
+Forest carbon stock,7285.5,Mt C,2023,ISFR 2023
+Additional carbon sink since 2005,2.29,Gt CO2e,2023,ISFR 2023

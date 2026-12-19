@@ -1,0 +1,43 @@
+{
+  "rows": 557,
+  "splits": {
+    "train": 272,
+    "val_known": 96,
+    "test_unknown": 68,
+    "test_noise": 64,
+    "test_known": 57
+  },
+  "species": {
+    "noise": 210,
+    "dog": 38,
+    "cat": 38,
+    "raccoon": 18,
+    "opossum": 18,
+    "bobcat": 18,
+    "deer": 18,
+    "coyote": 18,
+    "fox": 18,
+    "bird": 18,
+    "chirping_birds": 16,
+    "crow": 16,
+    "sheep": 16,
+    "frog": 16,
+    "cow": 16,
+    "insects": 16,
+    "hen": 16,
+    "pig": 16,
+    "rooster": 16,
+    "conflict": 1
+  },
+  "sources": {
+    "ESC-50": 368,
+    "Caltech Camera Traps": 180,
+    "ESC-50 + Caltech Camera Traps": 9
+  },
+  "unknown_species": [
+    "bobcat",
+    "fox",
+    "frog",
+    "sheep"
+  ]
+}

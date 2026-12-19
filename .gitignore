@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.cache/
+cache/
+data/raw/esc50.zip
+data/raw/cct_meta/caltech_images_20210113.json
+catalog/downloads/*
+!catalog/downloads/seasonwatch.zip
+outputs/narration/
+outputs/spectrograms/
+outputs/figures/
+*.npy
+.DS_Store

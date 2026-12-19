@@ -1,0 +1,37 @@
+state,region,compare_unit,geographical_area_km2,forest_cover_2017_km2,forest_cover_2021_km2,official_change_2019_21_km2,forest_cover_2023_km2,tree_cover_2023_km2
+Andhra Pradesh,South,Andhra Pradesh,162922.57,28147,29784,647,30084.96,5340.02
+Arunachal Pradesh,Northeast,Arunachal Pradesh,83743.22,66964,66431,-257,65881.57,1201.63
+Assam,Northeast,Assam,78438,28105,28312,-15,28313.55,2101.46
+Bihar,East,Bihar,94163,7299,7381,75,7532.45,2370.21
+Chhattisgarh,Central,Chhattisgarh,135192,55547,55717,106,55811.75,6538.70
+Delhi,North,Delhi,1483,192,195,-0.44,195.28,176.03
+Goa,West,Goa,3702,2229,2244,7,2265.72,257.82
+Gujarat,West,Gujarat,196244,14757,14926,69,15016.64,6632.29
+Haryana,North,Haryana,44212,1588,1603,1,1614.26,1693.02
+Himachal Pradesh,North,Himachal Pradesh,55673,15100,15443,9,15580.35,855.07
+Jharkhand,East,Jharkhand,79716,23553,23721,110,23765.78,3637.55
+Karnataka,South,Karnataka,191791,37550,38730,155,39254.27,7779.15
+Kerala,South,Kerala,38852,20321,21253,109,22059.36,2905.94
+Madhya Pradesh,Central,Madhya Pradesh,308252.11,77414,77493,11,77073.44,8650.14
+Maharashtra,West,Maharashtra,307713,50682,50798,20,50858.53,14524.88
+Manipur,Northeast,Manipur,22327,17346,16598,-249,16585.46,209.82
+Meghalaya,Northeast,Meghalaya,22429,17146,17046,-73,16966.84,720.56
+Mizoram,Northeast,Mizoram,21081,18186,17820,-186,17990.46,567.80
+Nagaland,Northeast,Nagaland,16579,12489,12251,-235,12222.47,394.02
+Odisha,East,Odisha,155707,51345,52156,537,52433.56,6163.45
+Punjab,North,Punjab,50362,1837,1847,-2,1846.09,1475.15
+Rajasthan,North,Rajasthan,342238.99,16572,16655,25,16548.21,10841.12
+Sikkim,Northeast,Sikkim,7096,3344,3341,-1,3358.40,48.33
+Tamil Nadu,South,Tamil Nadu,130060,26281,26419,55,26450.22,5370.72
+Telangana,South,Telangana,112122.44,20419,21214,632,21179.04,3517.66
+Tripura,Northeast,Tripura,10486,7726,7722,-4,7584.77,247.56
+Uttar Pradesh,North,Uttar Pradesh,240927.56,14679,14818,12,15045.80,8950.92
+Uttarakhand,North,Uttarakhand,53483.36,24295,24305,2,24303.83,1231.14
+West Bengal,East,West Bengal,88752,16847,16832,-70,16832.33,2938.12
+Andaman & Nicobar Islands,Islands,Andaman & Nicobar Islands,8249,6742,6744,1,6732.92,26.97
+Chandigarh,North,Chandigarh,114,22,22.88,0.85,25.00,21.18
+Dadra & Nagar Haveli and Daman & Diu,West,DNH+DD,602,227,227.75,0.10,225.62,36.83
+Jammu & Kashmir,North,J&K+Ladakh,222236,23241,21387,29,21346.39,3666.97
+Ladakh,North,J&K+Ladakh,,0,2272,18,2285.92,893.02
+Lakshadweep,Islands,Lakshadweep,29.63,27,27.10,0,27.06,0.20
+Puducherry,South,Puducherry,490,54,53.30,0.89,44.31,28.89

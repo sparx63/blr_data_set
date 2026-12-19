@@ -1,0 +1,5 @@
+This repository contains the report and its associated results for the State of India's Birds, 2026. As this is an interim update, there is no report release. For more information, visit https://stateofindiasbirds.in/.
+
+The repository is organized as follows:
+  - 02_SoIB_2026_main_v0.xlsx contains a comprehensive set of all results, including those at all spatial extents considered in this update. See the first sheet within it for an overview of how it is organized
+  - All remaining files, which are CSVs, are results for each individual spatial extent under consideration. This includes the national, state-wise, across Protected Areas (PAs) and a few habitat type extents.

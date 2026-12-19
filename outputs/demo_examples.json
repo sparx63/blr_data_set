@@ -1,0 +1,32 @@
+{
+  "known_pair": {
+    "obs_id": "PAIR_dog_00",
+    "state": "KNOWN",
+    "species": "dog",
+    "split": "test_known"
+  },
+  "noise": {
+    "obs_id": "AUD_1-116765-A-41",
+    "state": "NOISE",
+    "species": null,
+    "split": "test_noise"
+  },
+  "novel": {
+    "obs_id": "AUD_1-121951-A-8",
+    "state": "NOVEL",
+    "species": null,
+    "split": "test_unknown"
+  },
+  "conflict": {
+    "obs_id": "PAIR_conflict_dog_cat",
+    "state": "AMBIGUOUS",
+    "species": "cat",
+    "split": "test_known"
+  },
+  "ambiguous": {
+    "obs_id": "AUD_1-100032-A-0",
+    "state": "AMBIGUOUS",
+    "species": "dog",
+    "split": "val_known"
+  }
+}
