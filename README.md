@@ -2,6 +2,8 @@
 
 Mission 02 biodiversity discovery platform for Ooty Hacks 2026.
 
+Tracked files and folder contents are listed in [`FILES.md`](FILES.md).
+
 The system identifies known species from wildlife audio and camera-trap images, separates noise, flags unfamiliar observations instead of force-classifying them, clusters unknown patterns, and ranks observations for scientific review.
 
 ## What this is not
