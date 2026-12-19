@@ -2,13 +2,12 @@
 
 This catalogue describes the tracked files in the Bengaluru/Nilgiris biodiversity data set and the Beyond the Canopy project. Counts below were computed from the working tree with `git ls-files` and by reading table files. Identical media clips are grouped by folder, naming pattern, and file type.
 
-Before this file was added, `git ls-files` listed **2,733** tracked files:
+Before this file was added, `git ls-files` listed **2,733** tracked files. The research papers were later moved to [sparx63/blr_research](https://github.com/sparx63/blr_research) and are no longer tracked here:
 
 | Group | Tracked files |
 |---|---:|
 | `data/` working pack, ESC-50, and clean tables | 2,563 |
-| `catalog/` source index and open tables | 107 |
-| `research/` papers | 25 |
+| `catalog/` source index and open tables | 145 |
 | `src/` pipeline modules | 13 |
 | `app/` dashboard | 12 |
 | `outputs/` tracked results | 5 |
@@ -138,54 +137,24 @@ Generated spectrograms, figures, and narration are gitignored. These five result
 | `outputs/umap_novel.csv` | **83** rows for novel or ambiguous observations. Columns: `obs_id`, `x`, `y`, `cluster`, `artefact`, `state`. |
 | `outputs/demo_examples.json` | One example observation for each demo beat: `known_pair`, `noise`, `novel`, `conflict`, and `ambiguous`. |
 
-## Research papers (`research/`)
+## Research papers
 
-| Path | Content |
-|---|---|
-| `research/README.md` | Annotated bibliography: how each paper relates to detection, species naming, open-set refusal, noise, camera traps, and the four papers kept from the same upload that sit outside the wildlife pipeline. |
-
-PDF files in `research/papers/` (**24** papers):
-
-| Path | Content |
-|---|---|
-| `research/papers/2024-teixeira-pam-conservation-recommendations.pdf` | Teixeira et al., 2024. Recommendations for conservation acoustic surveys: questions, sensors, schedules, noise, and privacy. |
-| `research/papers/2024-napier-ecoacoustic-pam-review.pdf` | Napier et al., 2024. Review of preprocessing, detection, and classification for large-scale passive acoustic monitoring. |
-| `research/papers/2021-melo-anuran-passive-acoustic-monitoring.pdf` | Melo et al., 2021. Active versus passive monitoring of anuran communities in tropical savanna wetlands. |
-| `research/papers/2023-sethi-soundscape-biodiversity-limits.pdf` | Sethi et al., 2023. Limits of using soundscapes and acoustic indices as a standalone biodiversity score. |
-| `research/papers/2021-kahl-birdnet.pdf` | Kahl et al., 2021. BirdNET deep-learning model for avian diversity monitoring. |
-| `research/papers/2026-funosas-birdnet-global-assessment.pdf` | Funosas et al., 2026. Global assessment of BirdNET precision and recall across continents, biomes, and species. |
-| `research/papers/2016-potamitis-bird-vocalisation-detection.pdf` | Potamitis, 2016. Deep autoencoder that masks bird vocalisations on noisy spectrograms. |
-| `research/papers/2017-kong-joint-bird-audio-detection.pdf` | Kong, Xu, and Plumbley, 2017. Joint detection and classification CNN for weakly labelled bird audio. |
-| `research/papers/2021-bravo-sincnet-bird-calls.pdf` | Bravo Sanchez et al., 2021. Bird-call classification from raw waveforms with SincNet. |
-| `research/papers/2025-schafer-zimmermann-animal2vec-meerkat.pdf` | Schäfer-Zimmermann et al. animal2vec self-supervised transformer and the MeerKAT bioacoustic dataset. |
-| `research/papers/2019-lostanlen-birdvoxdetect.pdf` | Lostanlen et al., 2019. BirdVoxDetect: robust nocturnal flight-call detection across a recorder network. |
-| `research/papers/2021-juodakis-wind-robust-bioacoustics.pdf` | Juodakis and Marsland, 2021. Wind-robust sound event detection and denoising for bioacoustics. |
-| `research/papers/2024-sasek-site-specific-birdsong-separation.pdf` | Sasek et al., 2024. Site-specific training data for birdsong source separation. |
-| `research/papers/2021-hadi-spiny-lobster-pam.pdf` | Hadi, Ramli, and Hassan, 2021. Blind source separation for spiny-lobster passive acoustic monitoring. |
-| `research/papers/2017-norouzzadeh-snapshot-serengeti.pdf` | Norouzzadeh et al., 2017. Identifying, counting, and describing animals in Snapshot Serengeti camera-trap images. |
-| `research/papers/2022-leorna-megadetector-camera-traps.pdf` | Leorna and Brinkman, 2022. MegaDetector tests on Arctic camera-trap images, including empty-frame filtering. |
-| `research/papers/2023-simoes-deepwild-camera-trap-video.pdf` | Simões, Bouveyron, and Precioso, 2023. DeepWILD detection, identification, and counting on camera-trap video. |
-| `research/papers/2025-mulero-pazmany-camera-trap-expert-models.pdf` | Mulero-Pázmány et al., 2025. Two-stage camera-trap detector with expert models for similar-looking species. |
-| `research/papers/2022-feng-few-shot-wildlife-tracking.pdf` | Feng and Xiao, 2022. Few-shot multi-object tracking of wildlife in video. |
-| `research/papers/2025-gu-bioclip2.pdf` | Gu et al., 2025. BioCLIP 2 biological vision foundation model trained on TREEOFLIFE-200M. |
-| `research/papers/2022-beall-permabn-permafrost.pdf` | Beall, Loisel, and Medina-Cetina, 2022. PermaBN Bayesian network for Arctic permafrost thaw. Outside the Nilgiris wildlife pipeline. |
-| `research/papers/2024-calhoun-grosch-gulf-of-mexico-food-web.pdf` | Calhoun-Grosch et al., 2024. Depth-resolved Gulf of Mexico food-web model. Outside the Nilgiris wildlife pipeline. |
-| `research/papers/2023-napier-abalone-ar-monitoring.pdf` | Napier and Lee, 2023. Phone-based abalone detection and measurement. Outside the Nilgiris wildlife pipeline. |
-| `research/papers/2024-hensel-commercial-traffic-forecasting.pdf` | Hensel et al., 2024. Regional commercial traffic forecasting. Outside the Nilgiris wildlife pipeline. |
+The papers are stored in the separate repository [sparx63/blr_research](https://github.com/sparx63/blr_research). They are not tracked in this data repository.
 
 ## Biodiversity catalogue (`catalog/`)
 
-**107** tracked files: catalogue documents, scripts, open tables, and one download archive.
+**145** tracked files: catalogue documents, scripts, open tables, and one download archive.
 
 ### Catalogue documents
 
 | Path | Content |
 |---|---|
 | `catalog/README.md` | Catalogue overview: stored tables, classification axes, Nilgiris practical core, season calendar, and download commands. |
-| `catalog/CLASSIFICATION.md` | Human-readable index of **59** sources on six axes: life, record type, place, season, access, and storage. Includes class counts and a source table. |
+| `catalog/CLASSIFICATION.md` | Human-readable index of **78** sources on six axes: life, record type, place, season, access, and storage. Includes class counts and a source table. |
 | `catalog/CITATIONS.md` | Citations and licenses for tables stored in the repository, plus notes on sources that stay with their publishers. |
-| `catalog/sources.csv` | **59** source rows. Columns include `id`, `name`, `life`, `record_type`, `scope`, `season`, `access`, `storage`, `license`, `platform`, `url`, `coverage`, `seasonal`, `local_path`, and `notes`. |
-| `catalog/sources.json` | Same 59 sources as JSON, with `title`, `source_count`, `axes`, and `sources`. |
+| `catalog/PLAN_DATASETS.md` | Comparison of the datasets named in the project plans with catalogue records and files stored in this repository. |
+| `catalog/sources.csv` | **78** source rows. Columns include `id`, `name`, `life`, `record_type`, `scope`, `season`, `access`, `storage`, `license`, `platform`, `url`, `coverage`, `seasonal`, `local_path`, and `notes`. |
+| `catalog/sources.json` | Same 78 sources as JSON, with `title`, `source_count`, `axes`, and `sources`. |
 | `catalog/data/README.md` | Inventory of vendored open tables, with folder purpose and the row counts checked when the tables were stored. |
 
 ### Catalogue scripts
@@ -194,7 +163,7 @@ PDF files in `research/papers/` (**24** papers):
 |---|---|
 | `catalog/scripts/list_sources.py` | Prints catalogue sources filtered by life, record type, scope, season, access, storage, or a text query. |
 | `catalog/scripts/download_open_data.py` | Refreshes open files that need no account: CamTrapAsia, State of India’s Birds 2026, Western Ghats mammals, Anamalai frugivory, SeasonWatch (full zip plus Nilgiris sample), and MODIS NDVI/EVI for the six demo sites. |
-| `catalog/scripts/build_index.py` | Holds the 59 classified source records and writes `sources.csv`, `sources.json`, and `CLASSIFICATION.md`. |
+| `catalog/scripts/build_index.py` | Holds the 78 classified source records and writes `sources.csv`, `sources.json`, and `CLASSIFICATION.md`. |
 
 ### Catalogue download (`catalog/downloads/`)
 
@@ -378,6 +347,95 @@ State, habitat, and national CSVs, with data-row counts:
 | `README.md` | WII ENVIS source as of January 2023, type counts, and Mudumalai / Mukurthi notes. |
 | `protected_sites_india.csv` | **998** protected-area rows. Columns: name, state/UT, type, year of creation, and area in square kilometres. No coordinates. |
 
+#### FSD50K metadata — `catalog/data/mixed/fsd50k/`
+
+Ground-truth, clip metadata, and documentation extracted from the Zenodo archives. Audio was not stored.
+
+| Path | Content |
+|---|---|
+| `README.md` | Zenodo DOI, checked counts, citation, and license note. |
+| `FSD50K.ground_truth/dev.csv` | **40,966** development clip rows. Columns: `fname`, `labels`, `mids`, `split`. |
+| `FSD50K.ground_truth/eval.csv` | **10,231** evaluation clip rows. Columns: `fname`, `labels`, `mids`. |
+| `FSD50K.ground_truth/vocabulary.csv` | **200** class rows, no header. Columns: index, class label, AudioSet mid. |
+| `FSD50K.metadata/dev_clips_info_FSD50K.json` | **40,966** development clip records with title, description, tags, license, and uploader. |
+| `FSD50K.metadata/eval_clips_info_FSD50K.json` | **10,231** evaluation clip records. |
+| `FSD50K.metadata/class_info_FSD50K.json` | **200** class records. |
+| `FSD50K.metadata/pp_pnp_ratings_FSD50K.json` | **51,197** clip rating records. |
+| `FSD50K.metadata/collection/collection_dev.csv` | **40,966** raw development annotation rows. |
+| `FSD50K.metadata/collection/collection_eval.csv` | **10,231** raw evaluation annotation rows. |
+| `FSD50K.metadata/collection/vocabulary_collection_dev.csv` | **354** collection class rows, no header. |
+| `FSD50K.metadata/collection/vocabulary_collection_eval.csv` | **362** collection class rows, no header. |
+| `FSD50K.doc/README.md` | Publisher dataset description. |
+| `FSD50K.doc/LICENSE-DATASET` | Dataset license text: CC BY 4.0 for FSD50K as a whole. |
+
+#### AudioSet label tables — `catalog/data/mixed/audioset/`
+
+| Path | Content |
+|---|---|
+| `README.md` | Download URLs, checked counts, citation, and license note. |
+| `class_labels_indices.csv` | **527** class rows. Columns: `index`, `mid`, `display_name`. |
+| `eval_segments.csv` | **20,371** evaluation segment rows after three comment lines. |
+| `balanced_train_segments.csv` | **22,160** balanced training segment rows after three comment lines. |
+| `ontology.json` | **632** AudioSet ontology records. |
+
+#### FSC22 metadata — `catalog/data/mixed/fsc22/`
+
+| Path | Content |
+|---|---|
+| `README.md` | IEEE DataPort DOI, GitHub source, checked counts, citation, and license note. |
+| `Metadata_V1.0_FSC22.csv` | **2,025** clip rows and 27 classes, 75 clips per class. Columns: `Source File Name`, `Dataset File Name`, `Class ID`, `Class Name`. |
+
+#### AnimalSpeak sample — `catalog/data/mixed/animalspeak/`
+
+| Path | Content |
+|---|---|
+| `README.md` | Hugging Face source, full-file counts, sample rule, and license. |
+| `AnimalSpeak_limited_sample_500.csv` | First **500** data rows of `AnimalSpeak_limited.csv`. Columns include `caption`, `url`, `source`, `recordist`, `species_common`, and `species_scientific`. |
+
+#### ESC-50 pointer — `catalog/data/mixed/esc50/`
+
+| Path | Content |
+|---|---|
+| `README.md` | Points at `data/raw/ESC-50-master/`. Checked copy: 2,000 WAV files and 2,000 metadata rows. Audio was not copied again. |
+
+#### Open-Meteo Nilgiris sample — `catalog/data/mixed/open_meteo_nilgiris/`
+
+| Path | Content |
+|---|---|
+| `README.md` | API docs, sites, elevation note, citation, and license. |
+| `open_meteo_nilgiris_2024_daily.csv` | **2,196** daily rows: 366 days in 2024 for Ooty Shola, Avalanche, Mudumalai, Pykara, Coonoor, and Sigur. Columns include site, coordinates, elevation, date, temperature, and precipitation. |
+
+#### WCS Camera Traps — `catalog/data/animals/wcs_camera_traps/`
+
+| Path | Content |
+|---|---|
+| `README.md` | LILA page, stored files, citation, and license. |
+| `wcs_camera_traps.json.zip` | **45,284,440** byte zip. One member, `wcs_camera_traps.json`, uncompressed size 838,398,029 bytes. The unpacked JSON is not tracked. |
+| `wcs_specieslist.csv` | **676** category-count rows, no header, including empty. |
+| `wcs_splits.json` | Recommended splits: train 2,507, val 313, test 314. |
+
+#### SWG Camera Traps — `catalog/data/animals/swg_camera_traps/`
+
+| Path | Content |
+|---|---|
+| `README.md` | LILA page, stored files, citation, and license. |
+| `swg_camera_traps.zip` | **61,639,652** byte zip. One member, `swg_camera_traps.1.1.json`, uncompressed size 1,060,404,177 bytes. The unpacked JSON is not tracked. |
+| `swg_camera_traps_classes.txt` | **120** category-count rows, no header. |
+
+#### Snapshot Serengeti sample — `catalog/data/animals/snapshot_serengeti/`
+
+| Path | Content |
+|---|---|
+| `README.md` | LILA page, stored files, archives not stored, citation, and license. |
+| `SnapshotSerengeti_S1-11_v2.1.species_list.csv` | **61** category-count rows, no header. |
+| `SnapshotSerengetiSplits_v0.json` | Seasons 1-6 train/val splits: train 179, val 46. |
+
+#### Caltech Camera Traps pointer — `catalog/data/animals/caltech_camera_traps/`
+
+| Path | Content |
+|---|---|
+| `README.md` | Points at `data/raw/caltech_camera_traps.json.zip` (**9,013,179** bytes) and the 180 working JPEG frames. The unpacked JSON stays untracked. |
+
 ## Files present locally and not tracked
 
 These paths are ignored or were left out because they exceed GitHub’s 100 MB file limit:
@@ -388,6 +446,9 @@ These paths are ignored or were left out because they exceed GitHub’s 100 MB f
 | `.venv/` | Local Python environment. |
 | `data/raw/esc50.zip` | ESC-50 download archive, larger than 100 MB. The extracted dataset is tracked under `data/raw/ESC-50-master/`. |
 | `data/raw/cct_meta/caltech_images_20210113.json` | Unpacked Caltech annotations, larger than 100 MB. The zip is tracked. |
+| WCS and SWG unpacked annotation JSON | Larger than 100 MB. The zips are tracked under `catalog/data/animals/`. |
+| Snapshot Serengeti combined annotation zips | Larger than 100 MB. Only the species list and split file are tracked. |
+| AnimalSpeak full CSV, FSD50K audio, FSC22 audio, BirdSet audio, TreeOfLife parquet, and GBIF backbone zip | Larger than GitHub’s 100 MB file limit, or not downloaded. |
 | `outputs/spectrograms/`, `outputs/figures/`, `outputs/narration/` | Generated during a pipeline or dashboard run. |
 | `cache/`, `.cache/`, `*.npy` | Feature caches. |
 | `__pycache__/`, `*.pyc` | Python bytecode. |

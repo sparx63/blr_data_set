@@ -1,6 +1,6 @@
 # Classification
 
-This catalogue classifies 59 forest, plant, bird, and animal sources. Each source has one value on each axis.
+This catalogue classifies 78 forest, plant, bird, and animal sources. Each source has one value on each axis.
 
 ## Axes
 
@@ -21,27 +21,27 @@ India seasons used with the local samples follow the monsoon calendar: winter De
 
 | Class | Sources |
 |---|---:|
-| `animals` | 10 |
-| `birds` | 13 |
-| `mixed` | 4 |
+| `animals` | 13 |
+| `birds` | 14 |
+| `mixed` | 19 |
 | `plants_forests` | 32 |
 
 ### Record type
 
 | Class | Sources |
 |---|---:|
-| `camera_trap` | 3 |
-| `catalogue` | 3 |
+| `camera_trap` | 6 |
+| `catalogue` | 5 |
 | `checklist` | 1 |
-| `derived_product` | 12 |
+| `derived_product` | 14 |
 | `field_network` | 2 |
 | `live_view` | 1 |
-| `ml_dataset` | 6 |
+| `ml_dataset` | 16 |
 | `occurrence_dataset` | 10 |
-| `platform` | 4 |
+| `platform` | 5 |
 | `range_map` | 2 |
 | `report` | 2 |
-| `satellite_product` | 4 |
+| `satellite_product` | 5 |
 | `survey_dataset` | 8 |
 | `tracking` | 1 |
 
@@ -50,10 +50,10 @@ India seasons used with the local samples follow the monsoon calendar: winter De
 | Class | Sources |
 |---|---:|
 | `field` | 2 |
-| `global` | 31 |
+| `global` | 45 |
 | `india` | 11 |
-| `nilgiris` | 1 |
-| `regional` | 8 |
+| `nilgiris` | 2 |
+| `regional` | 12 |
 | `western_ghats` | 6 |
 
 ### Season
@@ -61,26 +61,26 @@ India seasons used with the local samples follow the monsoon calendar: winter De
 | Class | Sources |
 |---|---:|
 | `annual` | 10 |
-| `four_season` | 7 |
+| `four_season` | 8 |
 | `phenology` | 5 |
-| `static` | 12 |
-| `time_series` | 25 |
+| `static` | 21 |
+| `time_series` | 34 |
 
 ### Access
 
 | Class | Sources |
 |---|---:|
-| `login` | 9 |
-| `open` | 45 |
+| `login` | 13 |
+| `open` | 60 |
 | `request` | 5 |
 
 ### Storage
 
 | Class | Sources |
 |---|---:|
-| `external` | 47 |
-| `local_sample` | 2 |
-| `vendored` | 10 |
+| `external` | 56 |
+| `local_sample` | 7 |
+| `vendored` | 15 |
 
 ## Plants and forests
 
@@ -135,6 +135,7 @@ India seasons used with the local samples follow the monsoon calendar: winter De
 | [eBird India checklist](https://ebird.org/region/IN/illustrated-checklist) | `live_view` | `india` | `time_series` | `open` | `publisher` |
 | [Kerala Bird Atlas CSV conversion](https://www.kaggle.com/datasets/jishnukoliyadan/kerala-bird-atlas-20152020) | `survey_dataset` | `western_ghats` | `four_season` | `open` | `data/birds/kerala_bird_atlas_csv/` |
 | [BirdCLEF 2024 Western Ghats bird audio](https://www.kaggle.com/competitions/birdclef-2024) | `ml_dataset` | `western_ghats` | `time_series` | `login` | `publisher` |
+| [BirdSet](https://huggingface.co/datasets/DBD-research-group/BirdSet) | `ml_dataset` | `global` | `time_series` | `open` | `publisher` |
 ## Animals
 
 | Source | Type | Place | Season | Access | In this repo |
@@ -145,10 +146,13 @@ India seasons used with the local samples follow the monsoon calendar: winter De
 | [IUCN Red List spatial data](https://www.iucnredlist.org/resources/spatial-data) | `range_map` | `global` | `static` | `login` | `publisher` |
 | [LILA BC camera traps](https://lila.science/datasets) | `camera_trap` | `global` | `time_series` | `open` | `publisher` |
 | [Wildlife Insights public downloads](https://www.wildlifeinsights.org/get-started/download/public-downloads) | `platform` | `global` | `time_series` | `login` | `publisher` |
-| [Snapshot Serengeti](https://lila.science/datasets/snapshot-serengeti) | `camera_trap` | `regional` | `time_series` | `open` | `publisher` |
+| [Snapshot Serengeti](https://lila.science/datasets/snapshot-serengeti) | `camera_trap` | `regional` | `time_series` | `open` | `data/animals/snapshot_serengeti/` |
 | [CamTrapAsia](https://doi.org/10.5281/zenodo.10780971) | `camera_trap` | `regional` | `time_series` | `open` | `data/animals/camtrapasia/` |
 | [Western Ghats mammal occurrences](https://doi.org/10.15468/yv8qss) | `occurrence_dataset` | `western_ghats` | `time_series` | `open` | `data/animals/western_ghats_mammals/` |
 | [Zoological Survey of India fauna checklists](https://zsi.gov.in/impo-link/17?page=3) | `checklist` | `india` | `static` | `open` | `publisher` |
+| [WCS Camera Traps](https://lila.science/datasets/wcscameratraps) | `camera_trap` | `global` | `time_series` | `open` | `data/animals/wcs_camera_traps/` |
+| [SWG Camera Traps 2018-2020](https://lila.science/datasets/swg-camera-traps) | `camera_trap` | `regional` | `time_series` | `open` | `data/animals/swg_camera_traps/` |
+| [Caltech Camera Traps](https://lila.science/datasets/caltech-camera-traps) | `camera_trap` | `regional` | `time_series` | `open` | `../data/raw/caltech_camera_traps.json.zip` |
 ## Mixed life
 
 | Source | Type | Place | Season | Access | In this repo |
@@ -157,5 +161,20 @@ India seasons used with the local samples follow the monsoon calendar: winter De
 | [Anamalai fruiting trees, birds, and mammals](https://doi.org/10.15468/2bqrzp) | `occurrence_dataset` | `western_ghats` | `phenology` | `open` | `data/animals/anamalai_frugivory/` |
 | [India Biodiversity Portal](https://indiabiodiversity.org/) | `platform` | `india` | `time_series` | `login` | `publisher` |
 | [Protected Areas of India](https://www.kaggle.com/datasets/krviswanathan/protected-areas-of-india) | `catalogue` | `india` | `static` | `open` | `data/mixed/protected_areas_india/` |
+| [BirdCLEF+ 2025](https://www.kaggle.com/competitions/birdclef-2025) | `ml_dataset` | `regional` | `time_series` | `login` | `publisher` |
+| [BEANS: The Benchmark of Animal Sounds](https://github.com/earthspecies/beans) | `ml_dataset` | `global` | `time_series` | `open` | `publisher` |
+| [RFCx Species Audio Detection](https://www.kaggle.com/c/rfcx-species-audio-detection) | `ml_dataset` | `regional` | `time_series` | `login` | `publisher` |
+| [AnimalSpeak](https://huggingface.co/datasets/davidrrobinson/AnimalSpeak) | `ml_dataset` | `global` | `time_series` | `open` | `data/mixed/animalspeak/` |
+| [ESC-50](https://github.com/karolpiczak/ESC-50) | `ml_dataset` | `global` | `static` | `open` | `../data/raw/ESC-50-master/` |
+| [FSC22](https://doi.org/10.21227/40ds-0z76) | `ml_dataset` | `global` | `static` | `open` | `data/mixed/fsc22/` |
+| [FSD50K](https://doi.org/10.5281/zenodo.4060432) | `ml_dataset` | `global` | `static` | `open` | `data/mixed/fsd50k/` |
+| [AudioSet](https://research.google.com/audioset/download.html) | `ml_dataset` | `global` | `static` | `open` | `data/mixed/audioset/` |
+| [BioCLIP 2](https://huggingface.co/imageomics/bioclip-2) | `derived_product` | `global` | `static` | `open` | `publisher` |
+| [TreeOfLife-200M](https://huggingface.co/datasets/imageomics/TreeOfLife-200M) | `ml_dataset` | `global` | `static` | `open` | `publisher` |
+| [GBIF Backbone Taxonomy](https://doi.org/10.15468/39omei) | `catalogue` | `global` | `static` | `open` | `publisher` |
+| [IUCN Red List assessments and API](https://api.iucnredlist.org/) | `catalogue` | `global` | `static` | `login` | `publisher` |
+| [Open-Meteo weather and elevation API](https://open-meteo.com/en/docs) | `platform` | `nilgiris` | `time_series` | `open` | `data/mixed/open_meteo_nilgiris/` |
+| [NASA SRTM Global 1 arc second V003](https://doi.org/10.5067/MEASURES/SRTM/SRTMGL1.003) | `satellite_product` | `global` | `static` | `login` | `publisher` |
+| [WorldClim 2.1 historical climate](https://www.worldclim.org/data/worldclim21.html) | `derived_product` | `global` | `four_season` | `open` | `publisher` |
 
 Machine-readable index: [`sources.json`](sources.json) and [`sources.csv`](sources.csv).

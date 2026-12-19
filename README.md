@@ -72,4 +72,4 @@ Classified forest, plant, bird, and animal sources for the Nilgiris are in [`cat
 
 ## Research papers
 
-The literature used for this project is in [`research/`](research/README.md). The set covers passive acoustic monitoring, bird and animal sound recognition, noise handling, camera-trap detection, and a few related ecological papers from the same upload. Each PDF is stored with a short description of what the paper found and how it relates to this pipeline.
+The literature used for this project is in the separate repository [sparx63/blr_research](https://github.com/sparx63/blr_research). That set covers passive acoustic monitoring, bird and animal sound recognition, noise handling, camera-trap detection, and a few related ecological papers from the same upload.
