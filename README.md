@@ -67,3 +67,7 @@ Public audio and camera-trap sources cover different species lists. Single-modal
 ## Biodiversity source catalogue
 
 Classified forest, plant, bird, and animal sources for the Nilgiris are in [`catalog/`](catalog/README.md). Small open tables are stored there. Larger archives stay with their publishers and can be refreshed with `python catalog/scripts/download_open_data.py`.
+
+## Research papers
+
+The literature used for this project is in [`research/`](research/README.md). The set covers passive acoustic monitoring, bird and animal sound recognition, noise handling, camera-trap detection, and a few related ecological papers from the same upload. Each PDF is stored with a short description of what the paper found and how it relates to this pipeline.
