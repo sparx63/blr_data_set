@@ -355,7 +355,7 @@ seaborn==0.13.2
     # via ultralytics-yolov5
 send2trash==2.2.0
     # via megadetector
-setuptools==81.0.0
+setuptools==84.2.1
     # via
     #   megadetector
     #   tensorboard
