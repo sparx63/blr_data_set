@@ -424,7 +424,7 @@ traitlets==5.16.1
     # via
     #   ipython
     #   matplotlib-inline
-transformers==4.57.6
+transformers==5.27.1
     # via -r requirements.in
 typing-extensions==4.16.0
     # via
