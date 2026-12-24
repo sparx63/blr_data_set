@@ -198,7 +198,7 @@ numpy==2.2.6
     #   transformers
     #   ultralytics-yolov5
     #   umap-learn
-onnxruntime==1.26.0
+onnxruntime==1.32.0
     # via birdnet
 openpyxl==3.1.5
     # via -r requirements.in
