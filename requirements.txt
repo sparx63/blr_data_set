@@ -374,7 +374,7 @@ starlette==1.11.2
     # via fastapi
 sympy==1.14.0
     # via torch
-tensorboard==2.20.0
+tensorboard==2.22.0
     # via ultralytics-yolov5
 tensorboard-data-server==0.7.2
     # via tensorboard
