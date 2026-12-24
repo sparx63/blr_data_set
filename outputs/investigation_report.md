@@ -108,7 +108,7 @@
 - **4-Set Summary:** AUROC=`0.6777 ± 0.1007`, AUPR=`0.7867 ± 0.0687`, Unknown Det @90% Know Rec=`29.5%`, Known FRR=`9.4%`.
 
 ## 7. Adaption AI & Explicit Limitations
-- **Adaption Twist Integration:** schema adaptation status=`succeeded`, batch completeness=`1.0`, manifest eval=`succeeded`. Live `/api/adaption` on 24 Dec 2026 served the 20 Dec usage-log quality record and still notes the 23 Dec evaluation `404`. Adaption web-app screenshots are still missing. `/api/drift` is not implemented (live HTTP `404` on 24 Dec 2026).
+- **Adaption Twist Integration:** schema adaptation status=`succeeded`, batch completeness=`1.0`, manifest eval=`succeeded`. Live `/api/adaption` on 24 Dec 2026 served the 20 Dec usage-log quality record and still notes the 23 Dec evaluation `404`. Adaption web-app screenshots from the Mithul account are in `docs/adaption/`. `/api/drift` is not implemented (live HTTP `404` on 24 Dec 2026).
 - **Potential Discoveries Only:** Every `UNKNOWN-*` and `potential_unknown` observation is an unconfirmed statistical anomaly pending field/taxonomist review.
 - **Small-Sample Warning (`n < 30`):** All per-species rows (`n=1..7`), audio (`n=23`) & image (`n=20`) single-modality `test_known` slices, working image clusters (`img_0` n=2, `img_1` n=3), and Nilgiris CC extensions (`n=8` audio, `n=18` field photo) are **`low-n, indicative`**.
 - **Pretrained Backbone Overlap:** `CLAP`, `BirdNET 3.0`, `BioCLIP 2`, and `MegaDetector` were pretrained on public corpora that may include withheld proxy taxa; species are strictly unknown only to downstream heads, calibrators, thresholds, priors, and incremental prototypes.

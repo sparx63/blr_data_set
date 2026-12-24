@@ -1,8 +1,10 @@
 # Beyond the Canopy — Final Submission Checklist
 
 ## Canonical Links & Tags
-- **Clean Deployment Repo (`origin/main`):** `https://github.com/gititachihub/beyond-the-canopy`
-- **Live Dashboard (Vercel Vite SPA):** `https://beyond-the-canopy-frontend-roan.vercel.app`
+- **Public repo (`master`):** `https://github.com/sparx63/blr_data_set`
+- **Live Dashboard (Vercel Vite SPA):** `https://beyond-the-canopy-frontend.vercel.app`
+- **Submission PDF:** `https://drive.google.com/file/d/1yyf85c8bz4FkfC8ZQX-JSf6whO-cCPBM/view?usp=sharing`
+- **Demo video:** `https://drive.google.com/file/d/1bGqY-ajlCQOyK5UVTTWJNGJLM8TaZvfr/view?usp=sharing`
 - **Live API & Root Explorer (Render Docker, PORT `7860`):** `https://beyond-the-canopy.onrender.com`
   - Interactive Swagger Docs: `https://beyond-the-canopy.onrender.com/docs`
   - Live Health Check: `https://beyond-the-canopy.onrender.com/api/health`
@@ -30,4 +32,4 @@
    - Tab 1: Dashboard `/` (Overview)
    - Tab 2: Dashboard `/recognition` with `AUD_1-15689-A-4` ready
    - Tab 3: Dashboard `/ghost/cal-validation` & `/ghost/optimizer`
-   - Tab 4: `https://adaptionlabs.ai/app/datasets/3c2ad452-09b2-458c-9f8c-2448fc8d7881` (`Grade D -> Grade B`)
+   - Tab 4: Adaption evidence in `docs/adaption/EVIDENCE.md` (live Mithul dashboard; do not treat usage-log IDs as shown on that account)
