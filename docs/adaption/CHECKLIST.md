@@ -1,10 +1,15 @@
-# Adaption Web App Manual Screenshot Checklist (`docs/adaption/`)
+# Adaption web-app screenshot checklist (`docs/adaption/`)
 
-**Status on 24 Dec 2026:** these four screenshots are still missing. They were not captured because `https://adaptionlabs.ai/app` required a login, and unauthenticated opens of the dataset URLs showed “Page not found”. No screenshots were fabricated.
+**Status on 24 Dec 2026:** live screenshots were captured from the logged-in Mithul account. See [EVIDENCE.md](./EVIDENCE.md).
 
-Log into `https://adaptionlabs.ai/app` (`3c2ad452-09b2-458c-9f8c-2448fc8d7881` or `b7ea83f1-bdc2-4f29-8d10-b201bacb53fb`) in Chrome and save these 4 screenshots into `docs/adaption/` before portal submission:
+Captured files:
 
-1. `docs/adaption/01_datasets_list.png` — Datasets overview table showing your logged-in account and uploaded Nilgiris/Twist datasets (`15` and `12` rows).
-2. `docs/adaption/02_improve_config.png` — "Improve Data Quality" (Adaptive Data) configuration view with deduplication & hallucination mitigation settings.
-3. `docs/adaption/03_quality_before_after.png` — Evaluation run result displaying before/after quality metrics (`4.0 Grade D -> 7.7 Grade B`).
-4. `docs/adaption/04_final_output.png` — Final curated dataset rows / export preview.
+1. `00-plans-balance-before-1000.png` — starting balance 1,000 credits.
+2. `01-plans-free.png` — Free plan is the current plan.
+3. `02-plans-balance-0.png` — live ending balance 0 credits.
+4. `03-dashboard-page1-top.png` and `04-dashboard-page1-bottom.png` — dashboard page 1.
+5. `05-dashboard-page2.png` — dashboard page 2, including TN Nilgiris bird profiles Success, Gain 87.5%.
+6. `06-tn-success-measure.png`, `07-tn-quality-grade.png`, `08-tn-measure-reconfirm.png` — Success View quality before/after.
+7. `09-weather-running-quality.png` and `10-weather-grade.png` — weather View quality while the dashboard still showed Running, Gain 71%.
+
+No new Adaption job was started for this capture. Drafts were left unlaunched.
