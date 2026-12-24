@@ -11,7 +11,7 @@
 - **Zero Catastrophic Forgetting & Zero Intrusion:** Primary old `test_known` strict accuracy (`n=43`) stayed `0.6279 -> 0.6279` (drop=`0.0`); old `test_known` intruded into `UNKNOWN-*` = **`0/43`**.
 
 ## 2. Reconciled Old `test_known` Accuracy Definitions (`n=43`)
-- 0.6279 (audio 0.6087 n=23, image 0.6500 n=20) is strict end-to-end gated accuracy requiring state=='known' & exact species match on test_known (n=43, excluding PAIR_conflict_dog_cat). 0.7674 (Stage 4 drop_modality.full / API known_accuracy) counted outcome.candidate on ambiguous/potential_unknown observations whose top species matched truth. 0.8605 (audio 1.0000, image 0.7000) is raw ungated closed-set classifier accuracy ignoring both biological gates and open-set thresholds.
+- 0.6279 (audio 0.6087 n=23, image 0.6500 n=20) is strict end-to-end gated accuracy requiring state=='known' & exact species match on test_known (n=43, excluding PAIR_conflict_dog_cat). The earlier score was 0.5581 (24/43). The audio gate change was informed by inspecting held-out test_known errors, so 0.6279 is not an untouched test result. 0.7674 (Stage 4 drop_modality.full / API known_accuracy) counted outcome.candidate on ambiguous/potential_unknown observations whose top species matched truth. 0.8605 (audio 1.0000, image 0.7000) is raw ungated closed-set classifier accuracy ignoring both biological gates and open-set thresholds.
 | Metric Definition | Accuracy | Macro-F1 | Scope & Exact Row Rule |
 |---|---:|---:|---|
 | **Primary: Strict End-to-End Gated** | **0.6279** [0.5349, 0.7209] | 0.6933 [0.5622, 0.7787] | Audio (`n=23`, `low-n`): `0.6087`; Image (`n=20`, `low-n`): `0.65` (`state=='known'` & `species==truth`) |
@@ -108,7 +108,7 @@
 - **4-Set Summary:** AUROC=`0.6777 ± 0.1007`, AUPR=`0.7867 ± 0.0687`, Unknown Det @90% Know Rec=`29.5%`, Known FRR=`9.4%`.
 
 ## 7. Adaption AI & Explicit Limitations
-- **Adaption Twist Integration:** schema adaptation status=`succeeded`, batch completeness=`1.0`, manifest eval=`succeeded`.
+- **Adaption Twist Integration:** schema adaptation status=`succeeded`, batch completeness=`1.0`, manifest eval=`succeeded`. Live `/api/adaption` on 24 Dec 2026 served the 20 Dec usage-log quality record and still notes the 23 Dec evaluation `404`. Adaption web-app screenshots are still missing. `/api/drift` is not implemented (live HTTP `404` on 24 Dec 2026).
 - **Potential Discoveries Only:** Every `UNKNOWN-*` and `potential_unknown` observation is an unconfirmed statistical anomaly pending field/taxonomist review.
 - **Small-Sample Warning (`n < 30`):** All per-species rows (`n=1..7`), audio (`n=23`) & image (`n=20`) single-modality `test_known` slices, working image clusters (`img_0` n=2, `img_1` n=3), and Nilgiris CC extensions (`n=8` audio, `n=18` field photo) are **`low-n, indicative`**.
 - **Pretrained Backbone Overlap:** `CLAP`, `BirdNET 3.0`, `BioCLIP 2`, and `MegaDetector` were pretrained on public corpora that may include withheld proxy taxa; species are strictly unknown only to downstream heads, calibrators, thresholds, priors, and incremental prototypes.

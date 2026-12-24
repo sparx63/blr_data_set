@@ -23,7 +23,7 @@ export function AdaptationPage() {
     <div>
       <PageHeader
         title="Adaptation"
-        lead="This page shows whether adding newly noticed patterns changed how well the system still recognises animals it already knew."
+        lead="This page shows whether adding newly noticed patterns changed how well the system still recognises animals it already knew. The 63% known-animal score is not an untouched test result: the audio gate was changed after inspecting errors on that same held-out set. The earlier score was 56%."
       />
       <QueryGate isLoading={ba.isLoading} error={ba.error} onRetry={() => void ba.refetch()}>
         <div className="grid gap-4 sm:grid-cols-3">

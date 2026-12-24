@@ -4,7 +4,7 @@
 
 ### 0:00 – 0:30 | Problem & Honest Overview (`/` · `GET /api/metrics`, `GET /api/health`)
 - Open **Overview** (`/`). Point to the top bar (`API OK`, live `git_commit`, `543 obs`) and `PROXY + REAL XC EVALUATION` / `POTENTIAL DISCOVERY ONLY` badges.
-- Highlight the **Accuracy Metric Reconciliation** cards: *Primary Strict End-to-End (`0.6279`, `n=43`)* vs *Candidate-Inclusive (`0.7674`)* vs *Ungated Closed-Set (`0.8605`)* and fused Open-Set AUROC (`0.798`), plus `208` noise detections isolated rather than forced into wildlife classes.
+- Highlight the **Accuracy Metric Reconciliation** cards: *Primary Strict End-to-End (`0.6279`, `n=43`)* vs *Candidate-Inclusive (`0.7674`)* vs *Ungated Closed-Set (`0.8605`)* and fused Open-Set AUROC (`0.798`), plus `208` noise detections isolated rather than forced into wildlife classes. State that `0.6279` followed a gate change informed by inspecting held-out `test_known` errors, and that the earlier score was `0.5581`.
 
 ### 0:30 – 1:15 | Hero Potential Discovery, Audio & Human Review (`/recognition`, `/acoustic` · `GET /api/predictions`, `GET /api/observations/AUD_1-15689-A-4/history`, `POST /api/observations/AUD_1-15689-A-4/review`)
 - Open **Recognition** and click **`AUD_1-15689-A-4`** (`Sigur`, state `potential_unknown`, cluster `aud_1`, priority **`0.814`**).

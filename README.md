@@ -24,8 +24,10 @@ The platform ingests acoustic recordings and camera-trap imagery, separates non-
 - **Canonical Deployment Links:**
   - **Live Dashboard (Vercel SPA):** `https://beyond-the-canopy-frontend.vercel.app`
   - **Live API & Root Explorer (Render Docker):** `https://beyond-the-canopy.onrender.com` (Interactive docs: `/docs`, Health: `/api/health`)
-  - **Submission slides:** `submission/Beyond_the_Canopy_slides.pptx` and `submission/Beyond_the_Canopy_slides.pdf`
-  - **Demo video:** `submission/Beyond_the_Canopy_demo.mp4`
+  - **Submission slides (PPTX in repo):** `submission/Beyond_the_Canopy_slides.pptx`
+  - **Submission slides (PDF):** `https://drive.google.com/file/d/1yyf85c8bz4FkfC8ZQX-JSf6whO-cCPBM/view?usp=sharing`
+  - **Demo video:** `https://drive.google.com/file/d/1bGqY-ajlCQOyK5UVTTWJNGJLM8TaZvfr/view?usp=sharing`
+  - **Drive folder:** `https://drive.google.com/drive/folders/1NekoMzWB-6l0Ea_82iufL4VPF-uwowg7`
 
 ## Architecture
 
@@ -80,20 +82,21 @@ python -m scripts.smoke_deploy --url http://127.0.0.1:7860
 
 Current **proxy working-set scores** (`543` indexed observations across `ESC-50` + `Caltech Camera Traps` `[PROXY DATA]` on zero-leakage frozen `v2` splits; note `n < 30` per-modality slices are `low-n, indicative`):
 
-- **Primary — Strict end-to-end gated `test_known` accuracy (`n=43`):** **`0.6279`** (`27/43`, `95% CI [0.535, 0.721]`, up from `0.5581` after diagnosing misses on `test_known` audio (`n=23`, `11/23 -> 14/23`) and choosing `audio_min_quality_floor: 0.04` on `calib` (`n=19` bio + `n=25` noise); because `test_known` error diagnosis motivated this threshold fix, treat `0.6279` vs pre-tune `0.5581` as partially test-diagnosed; Audio `0.6087` `n=23 low-n`, Vision `0.6500` `n=20 low-n`)
+- **Primary — Strict end-to-end gated `test_known` accuracy (`n=43`):** **`0.6279`** (`27/43`, `95% CI [0.535, 0.721]`). The earlier score was **`0.5581`** (`24/43`). The audio gate change was informed by inspecting held-out `test_known` errors (`n=23`, `11/23 -> 14/23`) before fitting `audio_min_quality_floor: 0.04` on `calib` (`n=19` bio + `n=25` noise). **`0.6279` is not an untouched test result.** Audio `0.6087` `n=23 low-n`, Vision `0.6500` `n=20 low-n`.
 - **Secondary — Candidate-inclusive gated accuracy (`n=43`):** `0.7674` (`33/43`; counts `species OR candidate` on non-noise rows, matching Stage 4 `drop_modality.full`)
 - **Secondary — Ungated closed-set accuracy (`n=43`):** `0.8605` (`37/43`; Audio `CLAP` = `1.000` `n=23 low-n`, Vision `BioCLIP 2` = `0.700` `n=20 low-n`, ignoring gates & open-set)
 - **Open-set Rank-Avg AUROC (`test_known` vs held-out `test_unknown`):** Audio = `0.955` (`n=55`) | Vision = `0.640` (`n=56`)
 - **Multi-set Unknown-Detection Proof (`data/eval_pack/`, 4 withheld sets/modality, `>=30` test items each; vs forced-guess softmax = `0.0%` unknown):**
   - Audio (`ESC-50` `clap`): AUROC `0.9645 ± 0.0215`, unknown flagged `@90%` known recall = `90.2% ± 8.0%`
   - Vision (`Caltech Camera Traps` only, `bioclip_2 whole_frame`): AUROC `0.8379 ± 0.0270`, unknown flagged `@90%` known recall = `42.3% ± 4.2%` (`61.5%` rejected `!=known`)
-- **Real Xeno-canto Same-Family & Twist U1 (`42` real CC-no-ND recordings + `28` `[SIMULATED]` rows):** 4-set sister-species AUROC mean **`0.6777 ± 0.1007`** (up to `0.8504` on `set_1_sister_barbet_and_koel`); Twist U1 unseen wildlife `13/30` (`43.3%`) flagged `potential_unknown` (`17/30` rejected from known).
+- **Real Xeno-canto Same-Family & Twist U1 (`42` real CC-no-ND recordings + `28` `[SIMULATED]` rows):** 4-set sister-species AUROC mean **`0.6777 ± 0.1007`** (CLAP; up to `0.8504` on `set_1_sister_barbet_and_koel`); Twist U1 unseen wildlife `13/30` (`43.3%`) flagged `potential_unknown` (`17/30` rejected from known). Known-species variants (`n=12`): crow `4/6` known, Grey Junglefowl mapped to rooster `4/6` known (`8/12` combined). Clip-level states are in [docs/WRITEUP.md](docs/WRITEUP.md). A BirdNET embedding ablation on the 84 clips was not run.
+- **`/api/drift`:** not implemented. Live `GET /api/drift` on 24 Dec 2026 returned HTTP `404`.
 - **Twist R2 / S Incremental Promotion (3 recording-disjoint splits, zero forgetting):** Old strict acc `0.6279 -> 0.6279` (drop `0.0`, `0/43` intrusion); held-out recording Recall `0.849 ± 0.009`, Precision `1.000`, ARI `0.747 ± 0.026` (vs BEFORE `81.8%` flagged `potential_unknown`, `8.8%` forced into old known).
 - **Bonus Ghost Population (`100%` offline, CAL `n=60` sites / `2,400` units):** Bayes OOF Brier **`0.09029`** (vs Naive **`0.29202`**), AUROC **`0.94607`** (vs `0.88828`), trend acc (`n=600`) `76.7%` vs `53.8%`; nominal 95% intervals covered `100%` of CAL units (conservative, wider than nominal 95%). On BLIND (`60` sites, results cannot be verified against truth), MILP selects **`20` sites** (`cost=30/30`, `CENTRAL=6, NORTH=9, SOUTH=5`), matching greedy (`34.89%`) while beating random (`16.74%`) on CAL pseudo-blind capture.
 
 ## How We Used Adaption AI
 
-Adaption AI (`adaptionlabs.ai/app`) was used cleanly as an optional data-curation and quality-audit layer behind `ADAPTION_API_KEY` (`src/adaption/`, with full offline fallback when absent and every call logged to [outputs/adaption_usage_log.jsonl](outputs/adaption_usage_log.jsonl)). We uploaded `15` curated Nilgiris species and habitat cards (`dataset_id: 3c2ad452-09b2-458c-9f8c-2448fc8d7881`, zero test data and zero organizer raw data) to Adaption's Adaptive Data pipeline (**recorded on 20 Dec in our usage log: `4.0` Grade `D` to `7.7` Grade `B`, `+92.5%`; the evaluation endpoint no longer returns it (`404`)**), and ran Twist manifest audits (`b7ea83f1-bdc2-4f29-8d10-b201bacb53fb`) without locking core offline inference to any paid API. See [docs/DELIVERY_STATUS.md](docs/DELIVERY_STATUS.md) and [docs/adaption/CHECKLIST.md](docs/adaption/CHECKLIST.md).
+Adaption AI (`adaptionlabs.ai/app`) was used as an optional data-curation and quality-audit layer behind `ADAPTION_API_KEY` (`src/adaption/`, with full offline fallback when absent and every call logged to [outputs/adaption_usage_log.jsonl](outputs/adaption_usage_log.jsonl)). Live `GET /api/adaption` on 24 Dec 2026 returned the usage-log record for `15` Nilgiris species and habitat cards (`dataset_id: 3c2ad452-09b2-458c-9f8c-2448fc8d7881`): `4.0` Grade `D` to `7.7` Grade `B`, `+92.5%`, recorded on 20 Dec. The same payload still reports that the evaluation endpoint no longer returns that run (`404` on the 23 Dec re-query). Twist manifest audits used `b7ea83f1-bdc2-4f29-8d10-b201bacb53fb`. **Still missing:** Adaption web-app screenshots under `docs/adaption/`. On 24 Dec the app required login, and unauthenticated dataset URLs showed “Page not found”. See [docs/DELIVERY_STATUS.md](docs/DELIVERY_STATUS.md) and [docs/adaption/CHECKLIST.md](docs/adaption/CHECKLIST.md).
 
 ## Important Disclosures & Data Licences
 

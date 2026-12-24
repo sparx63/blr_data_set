@@ -40,7 +40,7 @@
     </div>
 
     <h2>Reconciled Accuracy Definitions (<code>n=43</code>)</h2>
-    <p>0.6279 (audio 0.6087 n=23, image 0.6500 n=20) is strict end-to-end gated accuracy requiring state==&#x27;known&#x27; &amp; exact species match on test_known (n=43, excluding PAIR_conflict_dog_cat). 0.7674 (Stage 4 drop_modality.full / API known_accuracy) counted outcome.candidate on ambiguous/potential_unknown observations whose top species matched truth. 0.8605 (audio 1.0000, image 0.7000) is raw ungated closed-set classifier accuracy ignoring both biological gates and open-set thresholds.</p>
+    <p>0.6279 (audio 0.6087 n=23, image 0.6500 n=20) is strict end-to-end gated accuracy requiring state==&#x27;known&#x27; &amp; exact species match on test_known (n=43, excluding PAIR_conflict_dog_cat). The earlier score was 0.5581 (24/43). The audio gate change was informed by inspecting held-out test_known errors, so 0.6279 is not an untouched test result. 0.7674 (Stage 4 drop_modality.full / API known_accuracy) counted outcome.candidate on ambiguous/potential_unknown observations whose top species matched truth. 0.8605 (audio 1.0000, image 0.7000) is raw ungated closed-set classifier accuracy ignoring both biological gates and open-set thresholds.</p>
 
     <h2>Cluster &amp; Modality Visualizations</h2>
     <svg viewBox="0 0 640 214" width="100%" height="214" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a;border-radius:10px;padding:8px;margin:8px 0;">
@@ -133,7 +133,7 @@
     </table>
 
     <h2>Adaption AI &amp; Limitations</h2>
-    <p>Adaption schema adaptation status: <code>succeeded</code> | Manifest completeness: <code>1.0</code>.</p>
+    <p>Adaption schema adaptation status: <code>succeeded</code> | Manifest completeness: <code>1.0</code>. Live <code>/api/adaption</code> on 24 Dec 2026 served the 20 Dec usage-log quality record and still notes the 23 Dec evaluation 404. Adaption web-app screenshots are still missing. <code>/api/drift</code> is not implemented (live HTTP 404 on 24 Dec 2026).</p>
     <ul>
       <li>Small sample warning: metrics with <code>n &lt; 30</code> are marked low-n, indicative.</li>
       <li>Upstream pretrained encoders may have seen withheld proxy taxa; species remain strictly withheld from downstream heads, priors, thresholds, and incremental prototypes.</li>

@@ -21,6 +21,9 @@ export function ReportPage() {
             Open the printable report
           </a>
         </p>
+        <p className="mb-4 text-sm text-muted">
+          The 63% strict known-animal score is not an untouched test result. The audio gate was changed after inspecting errors on the held-out known set. The earlier score was 56% (24 of 43). `/api/drift` is not implemented.
+        </p>
         <Card>
           <article className="prose max-w-none whitespace-pre-wrap text-sm leading-relaxed">{report.data?.markdown || "Report text is unavailable."}</article>
         </Card>

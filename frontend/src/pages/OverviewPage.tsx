@@ -77,6 +77,7 @@ export function OverviewPage() {
                 On a held-out check of known animals, the careful full process was right{" "}
                 <strong>{pct(metrics.data?.strict_end_to_end, 0)}</strong> of the time
                 {nStrict !== null ? ` (sample size ${nStrict})` : ""}.
+                This 63% score is not an untouched test result. The audio gate was changed after inspecting errors on that same held-out set. The earlier score was 56% (24 of 43).
                 <div className="mt-2">
                   <LowNBadge n={nStrict} flagged={lowN} />
                 </div>

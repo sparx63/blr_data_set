@@ -64,7 +64,7 @@ Every metric below is `VERIFIED` from a recorded CLI run with explicit split and
 
 ## Twist Stage R2 / S — Incremental Learning, Recording-Disjoint Held-Out Eval & Credibility Fixes (2026-12-23T08:28:57+00:00)
 - **Command:** `python -m src.incremental.engine --config configs/default.yaml`
-- **Accuracy Reconciliation (`test_known`, `n=43`):** Primary **strict end-to-end gated accuracy** (`state=='known' & species==true`) = **`0.6279`** (audio `0.6087` `n=23 low-n`, image `0.65` `n=20 low-n`); Secondary candidate-inclusive (`species or candidate`) = `0.7674`; Secondary ungated closed-set = `0.8605`.
+- **Accuracy Reconciliation (`test_known`, `n=43`):** Primary **strict end-to-end gated accuracy** (`state=='known' & species==true`) = **`0.6279`** (audio `0.6087` `n=23 low-n`, image `0.65` `n=20 low-n`). Earlier score `0.5581`. The audio gate change was informed by inspecting held-out `test_known` errors, so `0.6279` is not an untouched test result. Secondary candidate-inclusive (`species or candidate`) = `0.7674`; Secondary ungated closed-set = `0.8605`.
 | Metric | BEFORE | AFTER | Delta / Spread | Notes |
 |---|---|---|---|---|
 | Primary Old `test_known` Strict Acc (`n=43`) | 0.6279 [0.5349, 0.7209] | 0.6279 [0.5349, 0.7209] | Forgetting drop = `0.0` | Old weights frozen; tol `<= 0.03` |
@@ -78,12 +78,13 @@ Every metric below is `VERIFIED` from a recorded CLI run with explicit split and
 
 ### Real Xeno-canto Novel Acoustic Signatures & Stress Suite (`Stage U1`, real=`42`, simulated=`28`)
 - **Real Novel Acoustic Signatures (`n=30` distinct CC-no-ND recordings):** flagged `potential_unknown` = **`13/30` (43.3%)**, non-known rejection = **`17/30` (56.7%)**, forced into known class = **`13`**.
+- **Known-species variants (`n=12`, live `/api/twist-u1` 24 Dec 2026):** crow `4/6` known and `2/6` potential_unknown; rooster mapping `4/6` known, `1/6` ambiguous, `1/6` potential_unknown. Clip-level table: `docs/WRITEUP.md`.
 - **Novel Signature Clustering (audio space, PCA->HDBSCAN):** purity=`0.5185`, ARI=`0.1083`, NMI=`0.2694`; 3-split recording-disjoint signature accuracy=`0.6667` ± `0.0544`.
 
 
 ## Twist Stage R2 / S — Incremental Learning, Recording-Disjoint Held-Out Eval & Credibility Fixes (2026-12-23T08:28:29+00:00)
 - **Command:** `python -m src.incremental.engine --config configs/default.yaml`
-- **Accuracy Reconciliation (`test_known`, `n=43`):** Primary **strict end-to-end gated accuracy** (`state=='known' & species==true`) = **`0.6279`** (`27/43`, up from `0.5581` after `calib`-only `audio_min_quality_floor=0.04` fix; audio `0.6087` `n=23 low-n`, image `0.6500` `n=20 low-n`); Secondary candidate-inclusive = `0.7674`; Secondary ungated closed-set = `0.8605`.
+- **Accuracy Reconciliation (`test_known`, `n=43`):** Primary **strict end-to-end gated accuracy** (`state=='known' & species==true`) = **`0.6279`** (`27/43`). Earlier score **`0.5581`** (`24/43`). The audio gate change was informed by inspecting held-out `test_known` errors; `audio_min_quality_floor=0.04` was then fitted on `calib`. **`0.6279` is not an untouched test result.** Audio `0.6087` `n=23 low-n`, image `0.6500` `n=20 low-n`. Secondary candidate-inclusive = `0.7674`; Secondary ungated closed-set = `0.8605`.
 | Metric | BEFORE | AFTER | Delta / Spread | Notes |
 |---|---|---|---|---|
 | Primary Old `test_known` Strict Acc (`n=43`) | 0.6279 [0.5349, 0.7209] | 0.6279 [0.5349, 0.7209] | Forgetting drop = `0.0` | Old weights frozen; tol `<= 0.03` |
@@ -105,7 +106,7 @@ Every metric below is `VERIFIED` from a recorded CLI run with explicit split and
 ## Stage U Item 6 — Real Xeno-canto Wildlife Open-Set Benchmark (2026-12-20T03:57:08+00:00)
 - **Command:** `python -m scripts.eval_xc_openset --config configs/default.yaml`
 - **Cohort:** `84` real CC-no-ND Xeno-canto India recordings across `6` bird species (`low-n indicative` per-split slices when `n < 30`).
-- **Mean ± Std Across 4 Sets:** AUROC=`0.6777 ± 0.1007`, AUPR=`0.7867 ± 0.0687`, FPR@95=`0.9062`, Unknown Det @90% Known Rec=`29.5%`, Known FRR=`9.4%`.
+- **Mean ± Std Across 4 Sets:** AUROC=`0.6777 ± 0.1007`, AUPR=`0.7867 ± 0.0687`, FPR@95=`0.9062`, Unknown Det @90% Known Rec=`29.5%`, Known FRR=`9.4%`. This is the CLAP result. A BirdNET embedding ablation on the same 84 clips was not run.
 
 ## Bonus Mission — The Ghost Population (`python -m src.ghost.run --config configs/default.yaml`)
 - **CAL Validation FIRST (`n=60` CAL sites, `2,400` site×species×wave units, 5-fold site GroupKFold CV, `B=150` CAL-site bootstraps):**

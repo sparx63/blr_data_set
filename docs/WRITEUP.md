@@ -29,7 +29,7 @@ Conventional automated wildlife monitoring systems rely on closed-set classifier
 ## 4. Key Quantitative Results (`[PROXY]` & Real Xeno-canto Benchmarks)
 
 ### Core Working Pack (`543` records: `known=246`, `potential_unknown=56`, `ambiguous=33`, `noise=208`)
-- **Primary — Strict End-to-End Gated Accuracy (`test_known`, `n=43`):** **`0.6279`** (`27/43`, `95% CI [0.5349, 0.7209]`, macro-F1 `0.6933 [0.5622, 0.7787]`; improved from pre-hardening `0.5581` after error diagnosis on `test_known` audio (`n=23`, `11/23 -> 14/23`, `low-n`) revealed `min_quality_floor=0.15` false-rejections and `audio_min_quality_floor=0.04` was fitted on `calib` (`n=19` bio + `n=25` noise); note that `test_known` diagnosis influenced initiating this change; Vision `test_known` remained `0.6500`, `13/20`, `low-n`).
+- **Primary — Strict End-to-End Gated Accuracy (`test_known`, `n=43`):** **`0.6279`** (`27/43`, `95% CI [0.5349, 0.7209]`, macro-F1 `0.6933 [0.5622, 0.7787]`). The earlier pre-hardening score was **`0.5581`** (`24/43`). The audio gate change (`audio_min_quality_floor=0.04`) was informed by inspecting held-out `test_known` errors (`n=23`, `11/23 -> 14/23`, `low-n`); the numeric floor was then fitted on `calib` (`n=19` bio + `n=25` noise). **`0.6279` is therefore not an untouched test result.** Vision `test_known` remained `0.6500` (`13/20`, `low-n`).
 - **Secondary — Candidate-Inclusive Accuracy (`n=43`):** `0.7674` (macro-F1 `0.8258`, counts `species OR candidate` on non-noise observations).
 - **Secondary — Ungated Closed-Set Accuracy (`n=43`):** `0.8605` (Audio `CLAP` `1.000` `n=23 low-n`; Vision `BioCLIP 2` `0.700` `n=20 low-n`).
 - **Multi-Set Unknown-Detection Proof (`data/eval_pack/`, 4 withheld sets/modality, `>=30` test items each; forced-guess softmax = `0.0%`):**
@@ -37,8 +37,26 @@ Conventional automated wildlife monitoring systems rely on closed-set classifier
   - Vision (`Caltech Camera Traps`, `bioclip_2 whole_frame`): AUROC **`0.8379 ± 0.0270`**, unknown flagged `@90%` known recall = **`42.31% ± 4.25%`** (`61.54%` rejected `!= known`).
 
 ### 12th-Hour Twist: Real Xeno-canto Wildlife, Timed Events & Incremental Promotion
-- **Real Wildlife Same-Family Open-Set (`n=84` CC-no-ND Xeno-canto recordings, 4 withheld sister-species sets):** mean AUROC `0.6777 ± 0.1007` (up to `0.8504 [0.7072, 0.9502]` on `set_1_sister_barbet_and_koel`), mean AUPR `0.7867 ± 0.0687`, Known FRR `0.0938`.
+- **Real Wildlife Same-Family Open-Set (`n=84` CC-no-ND Xeno-canto recordings, 4 withheld sister-species sets):** mean AUROC `0.6777 ± 0.1007` (up to `0.8504 [0.7072, 0.9502]` on `set_1_sister_barbet_and_koel`), mean AUPR `0.7867 ± 0.0687`, Known FRR `0.0938`. This `0.6777` figure is the CLAP open-set result. A BirdNET 3.0 embedding ablation on the same 84 clips was **not run**: the 84 clips and BirdNET embeddings are not present in this checkout, so no BirdNET AUROC is reported.
 - **Twist U1 (`70` rows = `42` real Xeno-canto + `28` `[SIMULATED]` degradations/overlaps/conflicts):** `13/30` (`43.3%`) real unseen Western Ghats recordings flagged `potential_unknown` (`17/30 = 56.7%` rejected from known). Simulated 2-call overlap evaluation (`n=6`, `low-n`): Interval Precision/Recall/F1 = `1.000`, mean IoU `0.718`.
+- **Objective 3A — known-species variants (`n=12` real Xeno-canto recordings, `low-n`):** Live `GET /api/twist-u1` on 24 Dec 2026 returned `real_known_variant=12`. Crow (`Corvus splendens`, `n=6`): `4/6` accepted as known, `2/6` `potential_unknown`. Rooster mapping of Grey Junglefowl (`Gallus sonneratii`, `n=6`): `4/6` accepted as known, `1/6` `ambiguous`, `1/6` `potential_unknown`. Combined: `8/12` accepted as known. Clip-level states:
+
+| obs_id | xc_id | label | state | novelty |
+|---|---:|---|---|---:|
+| `XC_191299` | 191299 | crow | known | -1.1503 |
+| `XC_683047` | 683047 | crow | known | 0.1323 |
+| `XC_197155` | 197155 | crow | potential_unknown | 1.4395 |
+| `XC_146932` | 146932 | crow | potential_unknown | 1.4395 |
+| `XC_552422` | 552422 | crow | known | -0.2539 |
+| `XC_430824` | 430824 | crow | known | 0.6266 |
+| `XC_209347` | 209347 | rooster | known | 0.0648 |
+| `XC_398932` | 398932 | rooster | ambiguous | 1.1503 |
+| `XC_465728` | 465728 | rooster | potential_unknown | 1.4395 |
+| `XC_603116` | 603116 | rooster | known | 0.8741 |
+| `XC_617066` | 617066 | rooster | known | 0.1280 |
+| `XC_725327` | 725327 | rooster | known | 1.0425 |
+
+- **`/api/drift`:** Live check on 24 Dec 2026 returned HTTP `404` (`{"detail":"Not Found"}`). The route is not implemented.
 - **Zero-Forgetting Nearest-Prototype Promotion (`3` recording-disjoint splits):** Old strict `test_known` accuracy stayed **`0.6279 -> 0.6279`** (`0.0` forgetting, `0/43` intrusion); held-out recording Recall **`0.849 ± 0.009`**, Precision **`1.000`**, ARI **`0.747 ± 0.026`** (vs BEFORE `81.8%` `potential_unknown`, `8.8%` forced old). Measured CPU timings: prototype fit **`0.0102 s`**, full heads retrain `1.049 s`, end-to-end load+reassess `54.395 s` (vs `~1320.0 s` estimated full backbone extraction).
 
 ## 5. Bonus Mission: Ghost Population Occupancy & Verification Plan (100% Offline)
@@ -51,7 +69,8 @@ Conventional automated wildlife monitoring systems rely on closed-set classifier
 
 ## 6. How We Used Adaption AI
 - **Role:** `src/adaption/` integrates Adaption AI as a logged, optional curation and auditing tool behind `ADAPTION_API_KEY` (`outputs/adaption_usage_log.jsonl`), leaving core inference, open-set detection, and Ghost Population occupancy 100% offline-capable.
-- **Verified Live Runs (`outputs/adaption_usage_log.jsonl` source of truth):** We uploaded `15` Nilgiris species/habitat profile cards (zero test/eval splits, zero organizer files) as dataset `3c2ad452-09b2-458c-9f8c-2448fc8d7881` (`run_id: dataset-6c82b6a4-b3f8-4146-9478-4ee883aecc02-1797711805323`), achieving **`4.0` (Grade `D`) -> `7.7` (Grade `B`, `+92.5%`) — recorded on 20 Dec in our usage log; the evaluation endpoint no longer returns it (`404` on 23 Dec re-query)**. On `2026-12-23`, we audited the Twist batch schema/manifest (`b7ea83f1-bdc2-4f29-8d10-b201bacb53fb`, `12` rows, `succeeded`). See [DELIVERY_STATUS.md](./DELIVERY_STATUS.md).
+- **Recorded Live Runs (`outputs/adaption_usage_log.jsonl` and live `GET /api/adaption`):** On 24 Dec 2026, `GET /api/adaption` returned HTTP `200` with the usage-log quality record: `15` Nilgiris species/habitat profile cards, dataset `3c2ad452-09b2-458c-9f8c-2448fc8d7881`, `4.0` Grade `D` -> `7.7` Grade `B` (`+92.5%`), recorded 20 Dec. The same payload still states that the Adaption evaluation endpoint no longer returns that run (`404` on the 23 Dec re-query). This environment had no `ADAPTION_API_KEY`, so the evaluation endpoint was not re-queried on 24 Dec. On `2026-12-23`, the Twist batch schema/manifest audit used dataset `b7ea83f1-bdc2-4f29-8d10-b201bacb53fb` (`12` rows, `succeeded`).
+- **Evidence still missing:** Adaption web-app screenshots under `docs/adaption/` are still absent. On 24 Dec 2026 the Adaption app at `https://adaptionlabs.ai/app` was reachable and redirected to a login page. Unauthenticated opens of the two dataset URLs showed “Page not found”. Authenticated dataset, quality, and export screens could not be captured, and no screenshots were fabricated. See [DELIVERY_STATUS.md](./DELIVERY_STATUS.md) and [adaption/CHECKLIST.md](./adaption/CHECKLIST.md).
 
 ## 7. Limitations, Guardrails & Disclosures
 1. **Unconfirmed discoveries:** All `potential_unknown` and `UNKNOWN-*` entities are statistical acoustic/visual candidates, never confirmed new species.
@@ -60,6 +79,9 @@ Conventional automated wildlife monitoring systems rely on closed-set classifier
 4. **Proxy & simulated transparency:** Working/eval packs pair public `ESC-50` (`CC BY-NC 3.0`), `Caltech Camera Traps` (`CDLA-Permissive-1.0`), `iNaturalist` (`CC`), and `Xeno-canto` (`CC-no-ND`); sensors were never co-located (`PAIR_*` rows, Twist overlaps/degradations, and Adaption edge cases are tagged `SIMULATED`).
 5. **Low-sample disclosure (`n < 30`):** Per-species working slices (`n=1..7`), single-modality `test_known` (`23` audio / `20` image), image clusters (`img_0` `n=2`, `img_1` `n=3`), and overlap eval (`n=6`) are flagged `low-n, indicative`.
 6. **Ephemeral Render disk & satellite guardrail:** Satellite thermal/NDVI signals have `can_detect_animals: false`; Render free-tier runtime human reviews are ephemeral and exportable via `/api/reviews/export`.
+7. **Held-out test diagnosis:** `0.6279` (`27/43`) followed a gate change informed by inspecting `test_known` errors. The earlier `0.5581` (`24/43`) is the pre-change score. `0.6279` is not an untouched test result.
+8. **Adaption organiser evidence gap:** Usage-log scores are served by `/api/adaption`. Web-app screenshots and a fresh evaluation re-query are still missing.
+9. **BirdNET ablation:** BirdNET 3.0 is used as the audio biological gate. A BirdNET-versus-CLAP embedding comparison on the 84 Xeno-canto clips was not run.
 
 ## 8. Reproduce Locally
 ```bash

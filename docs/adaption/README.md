@@ -8,5 +8,11 @@
 - **Completed Run (`2026-12-20T01:04:39Z`):** `eval_status = "succeeded"`, **`score_before = 4.0` (`Grade D`) -> `score_after = 7.7` (`Grade B`)**, **`improvement_percent = +92.5%`** — **recorded on 20 Dec in our usage log; the evaluation endpoint no longer returns it (`404` on `2026-12-23` re-query)**.
 - **Account Dataset List (`2026-12-23`):** `client.datasets.list()` returns `12` account datasets including active `twist_batch_audit_12` / `b7ea83f1-bdc2-4f29-8d10-b201bacb53fb`.
 
+## 24 Dec 2026 re-check
+- Live `GET /api/adaption` returned HTTP `200` with the 20 Dec usage-log quality record and the note that the evaluation endpoint returned `404` on the 23 Dec re-query.
+- `ADAPTION_API_KEY` was not available in the checking environment, so `datasets.get_evaluation` was not re-queried on 24 Dec.
+- `https://adaptionlabs.ai/app` loaded and redirected to login. Unauthenticated opens of both dataset URLs showed “Page not found”.
+- The four web-app screenshots listed in [CHECKLIST.md](./CHECKLIST.md) are still missing. None were fabricated.
+
 ## Manual Screenshot Checklist
-Because `chrome_devtools` MCP timed out (`CONNECTION_TIMEOUT`), capture the 4 web UI screenshots manually per [CHECKLIST.md](./CHECKLIST.md).
+Log into Adaption and capture the 4 web UI screenshots listed in [CHECKLIST.md](./CHECKLIST.md).
