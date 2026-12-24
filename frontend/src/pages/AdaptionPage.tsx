@@ -13,7 +13,7 @@ export function AdaptionPage() {
     <div>
       <PageHeader
         title="Tool usage"
-        lead="This page shows whether an optional writing and checking tool was used, and a log of those checks. It does not change the wildlife readings by itself. Adaption web-app screenshots are still missing. The live quality note below is the usage-log record; the Adaption evaluation endpoint no longer returns that run."
+        lead="This page shows whether an optional writing and checking tool was used, and a log of those checks. It does not change the wildlife readings by itself. Adaption web-app screenshots from the logged-in Mithul Free account are saved with the project notes. That account showed 1,000 credits before the jobs and 0 afterward. The live quality note below is the usage-log record; the Adaption evaluation endpoint no longer returns that run."
       />
       <QueryGate isLoading={query.isLoading} error={query.error} onRetry={() => void query.refetch()}>
         <div className="grid gap-4 sm:grid-cols-3">

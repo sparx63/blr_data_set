@@ -25,7 +25,7 @@ The platform ingests acoustic recordings and camera-trap imagery, separates non-
   - **Live Dashboard (Vercel SPA):** `https://beyond-the-canopy-frontend.vercel.app`
   - **Live API & Root Explorer (Render Docker):** `https://beyond-the-canopy.onrender.com` (Interactive docs: `/docs`, Health: `/api/health`)
   - **Submission slides (PPTX in repo):** `submission/Beyond_the_Canopy_slides.pptx`
-  - **Submission slides (PDF):** `https://drive.google.com/file/d/1yyf85c8bz4FkfC8ZQX-JSf6whO-cCPBM/view?usp=sharing`
+  - **Submission slides (PDF):** `https://drive.google.com/file/d/1tmXSVvXMAJfAUySqk7Y7ENYrRBMoAT6J/view?usp=sharing`
   - **Demo video:** `https://drive.google.com/file/d/1bGqY-ajlCQOyK5UVTTWJNGJLM8TaZvfr/view?usp=sharing`
   - **Drive folder:** `https://drive.google.com/drive/folders/1NekoMzWB-6l0Ea_82iufL4VPF-uwowg7`
 
@@ -96,7 +96,9 @@ Current **proxy working-set scores** (`543` indexed observations across `ESC-50`
 
 ## How We Used Adaption AI
 
-Adaption AI (`adaptionlabs.ai/app`) was used as an optional data-curation and quality-audit layer behind `ADAPTION_API_KEY` (`src/adaption/`, with full offline fallback when absent and every call logged to [outputs/adaption_usage_log.jsonl](outputs/adaption_usage_log.jsonl)). Live `GET /api/adaption` on 24 Dec 2026 returned the usage-log record for `15` Nilgiris species and habitat cards (`dataset_id: 3c2ad452-09b2-458c-9f8c-2448fc8d7881`): `4.0` Grade `D` to `7.7` Grade `B`, `+92.5%`, recorded on 20 Dec. The same payload still reports that the evaluation endpoint no longer returns that run (`404` on the 23 Dec re-query). Twist manifest audits used `b7ea83f1-bdc2-4f29-8d10-b201bacb53fb`. **Still missing:** Adaption web-app screenshots under `docs/adaption/`. On 24 Dec the app required login, and unauthenticated dataset URLs showed “Page not found”. See [docs/DELIVERY_STATUS.md](docs/DELIVERY_STATUS.md) and [docs/adaption/CHECKLIST.md](docs/adaption/CHECKLIST.md).
+Adaption AI (`adaptionlabs.ai/app`) was used as an optional data-curation and quality-audit layer behind `ADAPTION_API_KEY` (`src/adaption/`, with full offline fallback when absent and every call logged to [outputs/adaption_usage_log.jsonl](outputs/adaption_usage_log.jsonl)). Live `GET /api/adaption` on 24 Dec 2026 returned the usage-log record for `15` Nilgiris species and habitat cards (`dataset_id: 3c2ad452-09b2-458c-9f8c-2448fc8d7881`): `4.0` Grade `D` to `7.7` Grade `B`, `+92.5%`, recorded on 20 Dec. The same payload still reports that the evaluation endpoint no longer returns that run (`404` on the 23 Dec re-query). Twist manifest audits used `b7ea83f1-bdc2-4f29-8d10-b201bacb53fb`. Those two IDs are usage-log records. The 24 Dec logged-in Adaption UI for the Mithul Free account did not show them.
+
+Authenticated web-app screenshots are in [docs/adaption/](docs/adaption/README.md). On that Free account the Plans page showed `1,000` credits before the jobs and `0` credits afterward. The dashboard listed Beyond the Canopy project datasets. `Beyond the Canopy TN Nilgiris bird profiles` showed Success and gain `87.5%`, with Measure scores original text `4.0` and adaptive text `7.5` (Grade D to B). `nilgiris_weather_summaries` showed gain `71%`, original text `7.0` and adaptive text `7.5` (Grade C to B), while the dashboard still listed it as Running. Other launched project datasets were still Running or, for unlaunched drafts, still in Recipe Selection or Data Configuration. A curated row preview was not captured. See [docs/DELIVERY_STATUS.md](docs/DELIVERY_STATUS.md) and [docs/adaption/CHECKLIST.md](docs/adaption/CHECKLIST.md).
 
 ## Important Disclosures & Data Licences
 
