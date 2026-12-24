@@ -1,5 +1,5 @@
 # Hardened multi-stage CPU Docker image (Render / HF Spaces, non-root, port ${PORT:-7860})
-FROM python:3.11.11-slim AS builder
+FROM python:3.15.2-slim AS builder
 
 ARG INSTALL_ML_MODELS=0
 
@@ -13,7 +13,7 @@ RUN python -m venv /opt/venv && \
         /opt/venv/bin/python -c "import torch" ; \
     fi
 
-FROM python:3.11.11-slim AS runtime
+FROM python:3.15.2-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
