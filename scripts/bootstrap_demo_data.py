@@ -17,12 +17,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-import config as cfg  # noqa: E402
+import config as cfg
 
 ESC_URL = "https://github.com/karolpiczak/ESC-50/archive/refs/heads/master.zip"
 CCT_META_URL = (
-    "https://lilawildlife.blob.core.windows.net/lila-wildlife/"
-    "caltechcameratraps/labels/caltech_camera_traps.json.zip"
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/caltechcameratraps/labels/caltech_camera_traps.json.zip"
 )
 CCT_IMAGE_BASE = "https://lilawildlife.blob.core.windows.net/lila-wildlife/caltech-unzipped/cct_images"
 
@@ -186,8 +185,9 @@ def build_audio_rows(esc_root: Path, rng: np.random.Generator) -> list[dict]:
             "species": "noise" if kind == "noise" else category,
             "is_noise": kind == "noise",
             "modality": "audio",
-            "source": "ESC-50",
-            "pair_note": "audio-only public recording",
+            "link_id": "",
+            "source": "PROXY: ESC-50",
+            "pair_note": "PROXY: audio-only public recording",
         }
         rows.append(row)
         if kind == "noise":
@@ -274,8 +274,9 @@ def build_image_rows(meta: dict, rng: np.random.Generator) -> list[dict]:
             "species": "noise" if is_noise else name,
             "is_noise": is_noise,
             "modality": "image",
-            "source": "Caltech Camera Traps",
-            "pair_note": "camera-trap image; GPS reassigned to Nilgiris demo sites",
+            "link_id": "",
+            "source": "PROXY: Caltech Camera Traps",
+            "pair_note": "PROXY: camera-trap image; GPS reassigned to Nilgiris demo sites",
         }
         rows.append(row)
         if is_noise:
@@ -306,19 +307,33 @@ def build_image_rows(meta: dict, rng: np.random.Generator) -> list[dict]:
 
 
 def build_paired_rows(audio_rows: list[dict], image_rows: list[dict], rng: np.random.Generator) -> list[dict]:
-    """Join overlapping labels across datasets. These are not co-located sensors."""
+    """Join overlapping labels across datasets ONLY from reserved test_known rows (zero split leakage)."""
     overlap = {"dog", "cat"}
     paired = []
+    consumed_audio: set[str] = set()
+    consumed_image: set[str] = set()
+
     for species in sorted(overlap):
-        aud = [r for r in audio_rows if r["species"] == species and r["split"] != "train"]
-        img = [r for r in image_rows if r["species"] == species and r["split"] != "train"]
-        n = min(4, len(aud), len(img))
+        aud = [
+            r
+            for r in audio_rows
+            if r["species"] == species and r["split"] == "test_known" and r["obs_id"] not in consumed_audio
+        ]
+        img = [
+            r
+            for r in image_rows
+            if r["species"] == species and r["split"] == "test_known" and r["obs_id"] not in consumed_image
+        ]
+        n = min(2, max(0, len(aud) - 1), max(0, len(img) - 1))
         for i in range(n):
             a, im = aud[i], img[i]
+            consumed_audio.add(a["obs_id"])
+            consumed_image.add(im["obs_id"])
             site = assign_site(rng)
+            pair_id = f"PAIR_{species}_{i:02d}"
             paired.append(
                 {
-                    "obs_id": f"PAIR_{species}_{i:02d}",
+                    "obs_id": pair_id,
                     "timestamp": a["timestamp"],
                     "site": site["site"],
                     "device": "PAIR_DEMO",
@@ -332,15 +347,32 @@ def build_paired_rows(audio_rows: list[dict], image_rows: list[dict], rng: np.ra
                     "species": species,
                     "is_noise": False,
                     "modality": "both",
-                    "source": "ESC-50 + Caltech Camera Traps",
-                    "pair_note": "label join across public datasets, not a co-located sensor pair",
+                    "link_id": pair_id,
+                    "source": "PROXY: ESC-50 + Caltech Camera Traps",
+                    "pair_note": "PROXY: label join across public datasets, not a co-located sensor pair",
                     "split": "test_known",
                 }
             )
-    # One intentional conflict pair for the demo: dog audio + cat image.
-    dog_audio = next((r for r in audio_rows if r["species"] == "dog"), None)
-    cat_image = next((r for r in image_rows if r["species"] == "cat"), None)
+    # One intentional conflict pair for the demo from unused test_known files only: dog audio + cat image.
+    dog_audio = next(
+        (
+            r
+            for r in audio_rows
+            if r["species"] == "dog" and r["split"] == "test_known" and r["obs_id"] not in consumed_audio
+        ),
+        None,
+    )
+    cat_image = next(
+        (
+            r
+            for r in image_rows
+            if r["species"] == "cat" and r["split"] == "test_known" and r["obs_id"] not in consumed_image
+        ),
+        None,
+    )
     if dog_audio and cat_image:
+        consumed_audio.add(dog_audio["obs_id"])
+        consumed_image.add(cat_image["obs_id"])
         site = assign_site(rng)
         paired.append(
             {
@@ -358,11 +390,15 @@ def build_paired_rows(audio_rows: list[dict], image_rows: list[dict], rng: np.ra
                 "species": "conflict",
                 "is_noise": False,
                 "modality": "both",
-                "source": "ESC-50 + Caltech Camera Traps",
-                "pair_note": "intentional conflict pair for fusion demo",
+                "link_id": "PAIR_conflict_dog_cat",
+                "source": "PROXY: ESC-50 + Caltech Camera Traps",
+                "pair_note": "PROXY: intentional conflict pair for fusion demo",
                 "split": "test_known",
             }
         )
+
+    audio_rows[:] = [r for r in audio_rows if r["obs_id"] not in consumed_audio]
+    image_rows[:] = [r for r in image_rows if r["obs_id"] not in consumed_image]
     return paired
 
 
@@ -384,10 +420,12 @@ def main() -> None:
     cfg.CLEAN.mkdir(parents=True, exist_ok=True)
     out_csv = cfg.CLEAN / "observations.csv"
     df.to_csv(out_csv, index=False)
+    proxy_meta_csv = cfg.RAW / "working" / "proxy_observations.csv"
+    df.to_csv(proxy_meta_csv, index=False)
     split_path = cfg.CLEAN / "splits.json"
     split_path.write_text(json.dumps(df.groupby("split")["obs_id"].apply(list).to_dict(), indent=2))
     summary = {
-        "rows": int(len(df)),
+        "rows": len(df),
         "splits": df["split"].value_counts().to_dict(),
         "species": df["species"].value_counts().to_dict(),
         "sources": df["source"].value_counts().to_dict(),

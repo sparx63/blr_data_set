@@ -1,4 +1,8 @@
 .venv/
+.tools_venv/
+.coverage
+htmlcov/
+coverage/
 __pycache__/
 *.pyc
 .env
@@ -6,10 +10,17 @@ __pycache__/
 cache/
 data/raw/esc50.zip
 data/raw/cct_meta/caltech_images_20210113.json
+data/eval_pack/
 catalog/downloads/*
 !catalog/downloads/seasonwatch.zip
 outputs/narration/
 outputs/spectrograms/
+outputs/crops/
 outputs/figures/
+.pytest_cache/
 *.npy
 .DS_Store
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/coverage/

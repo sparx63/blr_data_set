@@ -1,0 +1,1546 @@
+{
+  "formula_doc": "value_i = sum_s conservation_weight(s) * [w_loss * P(GENUINE_LOSS_is) + w_unc * min(1, 2*std(delta_psi_is)) + w_dis * min(1, |naive_delta_is - delta_psi_is|)]",
+  "weights": {
+    "loss_prob_weight": 0.7,
+    "uncertainty_weight": 0.15,
+    "disagreement_weight": 0.15
+  },
+  "n_candidate_sites": 60,
+  "selected_count": 20,
+  "total_cost": 30,
+  "total_expected_value": 194.843,
+  "region_counts": {
+    "CENTRAL": 6,
+    "NORTH": 9,
+    "SOUTH": 5
+  },
+  "constraints_check": {
+    "budget_ok": true,
+    "all_regions_ok": true,
+    "total_cost": 30,
+    "budget_limit": 30,
+    "min_per_region_required": 2,
+    "region_counts": {
+      "CENTRAL": 6,
+      "NORTH": 9,
+      "SOUTH": 5
+    }
+  },
+  "selected_sites": [
+    {
+      "site_id": "SITE-113",
+      "region": "CENTRAL",
+      "audit_cost": 3,
+      "expected_value": 14.1442,
+      "value_per_cost": 4.7147,
+      "n_genuine_loss": 5,
+      "n_ghost_decline": 3,
+      "n_false_increase": 1,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP07",
+          "trend_class": "GHOST_DECLINE",
+          "delta_psi": -0.315,
+          "naive_delta": -0.209,
+          "prob_genuine_loss": 0.945,
+          "species_ev": 2.914
+        },
+        {
+          "species_id": "SP01",
+          "trend_class": "GHOST_DECLINE",
+          "delta_psi": -0.432,
+          "naive_delta": -0.129,
+          "prob_genuine_loss": 0.945,
+          "species_ev": 2.309
+        },
+        {
+          "species_id": "SP03",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.626,
+          "naive_delta": -0.172,
+          "prob_genuine_loss": 0.995,
+          "species_ev": 1.645
+        }
+      ],
+      "rationale": "SITE-113 [CENTRAL, cost=3, EV=14.14]: genuine_losses=5, ghost_declines=3, false_increases=1; priority drivers: SP07 (GHOST_DECLINE, d_psi=-0.32, naive=-0.21, p_loss=0.94), SP01 (GHOST_DECLINE, d_psi=-0.43, naive=-0.13, p_loss=0.94)."
+    },
+    {
+      "site_id": "SITE-031",
+      "region": "SOUTH",
+      "audit_cost": 2,
+      "expected_value": 13.5986,
+      "value_per_cost": 6.7993,
+      "n_genuine_loss": 3,
+      "n_ghost_decline": 1,
+      "n_false_increase": 3,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP07",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.935,
+          "naive_delta": -0.163,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 3.342
+        },
+        {
+          "species_id": "SP04",
+          "trend_class": "STABLE",
+          "delta_psi": -0.275,
+          "naive_delta": 0.049,
+          "prob_genuine_loss": 0.885,
+          "species_ev": 2.869
+        },
+        {
+          "species_id": "SP05",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.886,
+          "naive_delta": -0.078,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 1.7
+        }
+      ],
+      "rationale": "SITE-031 [SOUTH, cost=2, EV=13.60]: genuine_losses=3, ghost_declines=1, false_increases=3; priority drivers: SP07 (GENUINE_LOSS, d_psi=-0.94, naive=-0.16, p_loss=1.00), SP04 (STABLE, d_psi=-0.28, naive=+0.05, p_loss=0.89)."
+    },
+    {
+      "site_id": "SITE-062",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "expected_value": 12.9715,
+      "value_per_cost": 12.9715,
+      "n_genuine_loss": 3,
+      "n_ghost_decline": 5,
+      "n_false_increase": 0,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP07",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.931,
+          "naive_delta": -0.361,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 3.227
+        },
+        {
+          "species_id": "SP04",
+          "trend_class": "GHOST_DECLINE",
+          "delta_psi": -0.335,
+          "naive_delta": -0.091,
+          "prob_genuine_loss": 0.897,
+          "species_ev": 2.915
+        },
+        {
+          "species_id": "SP05",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.924,
+          "naive_delta": -0.268,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 1.642
+        }
+      ],
+      "rationale": "SITE-062 [NORTH, cost=1, EV=12.97]: genuine_losses=3, ghost_declines=5, false_increases=0; priority drivers: SP07 (GENUINE_LOSS, d_psi=-0.93, naive=-0.36, p_loss=1.00), SP04 (GHOST_DECLINE, d_psi=-0.34, naive=-0.09, p_loss=0.90)."
+    },
+    {
+      "site_id": "SITE-073",
+      "region": "CENTRAL",
+      "audit_cost": 3,
+      "expected_value": 12.7688,
+      "value_per_cost": 4.2563,
+      "n_genuine_loss": 4,
+      "n_ghost_decline": 0,
+      "n_false_increase": 1,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP04",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.533,
+          "naive_delta": -0.273,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 3.092
+        },
+        {
+          "species_id": "SP01",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.941,
+          "naive_delta": -0.308,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 2.447
+        },
+        {
+          "species_id": "SP09",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.497,
+          "naive_delta": -0.227,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 2.27
+        }
+      ],
+      "rationale": "SITE-073 [CENTRAL, cost=3, EV=12.77]: genuine_losses=4, ghost_declines=0, false_increases=1; priority drivers: SP04 (GENUINE_LOSS, d_psi=-0.53, naive=-0.27, p_loss=1.00), SP01 (GENUINE_LOSS, d_psi=-0.94, naive=-0.31, p_loss=1.00)."
+    },
+    {
+      "site_id": "SITE-015",
+      "region": "NORTH",
+      "audit_cost": 2,
+      "expected_value": 11.7997,
+      "value_per_cost": 5.8998,
+      "n_genuine_loss": 4,
+      "n_ghost_decline": 1,
+      "n_false_increase": 1,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP04",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.668,
+          "naive_delta": -0.304,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 3.245
+        },
+        {
+          "species_id": "SP01",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.491,
+          "naive_delta": -0.13,
+          "prob_genuine_loss": 0.983,
+          "species_ev": 2.389
+        },
+        {
+          "species_id": "SP03",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.831,
+          "naive_delta": -0.318,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 1.634
+        }
+      ],
+      "rationale": "SITE-015 [NORTH, cost=2, EV=11.80]: genuine_losses=4, ghost_declines=1, false_increases=1; priority drivers: SP04 (GENUINE_LOSS, d_psi=-0.67, naive=-0.30, p_loss=1.00), SP01 (GENUINE_LOSS, d_psi=-0.49, naive=-0.13, p_loss=0.98)."
+    },
+    {
+      "site_id": "SITE-047",
+      "region": "NORTH",
+      "audit_cost": 2,
+      "expected_value": 11.2465,
+      "value_per_cost": 5.6232,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 1,
+      "n_false_increase": 0,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP07",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.643,
+          "naive_delta": -0.246,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 3.234
+        },
+        {
+          "species_id": "SP04",
+          "trend_class": "STABLE",
+          "delta_psi": -0.118,
+          "naive_delta": -0.043,
+          "prob_genuine_loss": 0.598,
+          "species_ev": 1.972
+        },
+        {
+          "species_id": "SP03",
+          "trend_class": "STABLE",
+          "delta_psi": -0.178,
+          "naive_delta": -0.032,
+          "prob_genuine_loss": 0.807,
+          "species_ev": 1.273
+        }
+      ],
+      "rationale": "SITE-047 [NORTH, cost=2, EV=11.25]: genuine_losses=2, ghost_declines=1, false_increases=0; priority drivers: SP07 (GENUINE_LOSS, d_psi=-0.64, naive=-0.25, p_loss=1.00), SP04 (STABLE, d_psi=-0.12, naive=-0.04, p_loss=0.60)."
+    },
+    {
+      "site_id": "SITE-039",
+      "region": "NORTH",
+      "audit_cost": 2,
+      "expected_value": 10.5049,
+      "value_per_cost": 5.2524,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 2,
+      "n_false_increase": 1,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP01",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.621,
+          "naive_delta": -0.177,
+          "prob_genuine_loss": 0.998,
+          "species_ev": 2.449
+        },
+        {
+          "species_id": "SP07",
+          "trend_class": "GHOST_DECLINE",
+          "delta_psi": -0.151,
+          "naive_delta": -0.095,
+          "prob_genuine_loss": 0.725,
+          "species_ev": 2.232
+        },
+        {
+          "species_id": "SP04",
+          "trend_class": "STABLE",
+          "delta_psi": -0.155,
+          "naive_delta": 0.014,
+          "prob_genuine_loss": 0.667,
+          "species_ev": 2.229
+        }
+      ],
+      "rationale": "SITE-039 [NORTH, cost=2, EV=10.50]: genuine_losses=2, ghost_declines=2, false_increases=1; priority drivers: SP01 (GENUINE_LOSS, d_psi=-0.62, naive=-0.18, p_loss=1.00), SP07 (GHOST_DECLINE, d_psi=-0.15, naive=-0.10, p_loss=0.72)."
+    },
+    {
+      "site_id": "SITE-040",
+      "region": "CENTRAL",
+      "audit_cost": 1,
+      "expected_value": 10.2134,
+      "value_per_cost": 10.2134,
+      "n_genuine_loss": 3,
+      "n_ghost_decline": 1,
+      "n_false_increase": 2,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP04",
+          "trend_class": "STABLE",
+          "delta_psi": -0.194,
+          "naive_delta": -0.045,
+          "prob_genuine_loss": 0.74,
+          "species_ev": 2.384
+        },
+        {
+          "species_id": "SP08",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.709,
+          "naive_delta": -0.151,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 1.652
+        },
+        {
+          "species_id": "SP05",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.708,
+          "naive_delta": -0.29,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 1.608
+        }
+      ],
+      "rationale": "SITE-040 [CENTRAL, cost=1, EV=10.21]: genuine_losses=3, ghost_declines=1, false_increases=2; priority drivers: SP04 (STABLE, d_psi=-0.19, naive=-0.04, p_loss=0.74), SP08 (GENUINE_LOSS, d_psi=-0.71, naive=-0.15, p_loss=1.00)."
+    },
+    {
+      "site_id": "SITE-096",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "expected_value": 9.8436,
+      "value_per_cost": 9.8436,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 1,
+      "n_false_increase": 4,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP07",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.809,
+          "naive_delta": -0.201,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 3.31
+        },
+        {
+          "species_id": "SP09",
+          "trend_class": "STABLE",
+          "delta_psi": -0.23,
+          "naive_delta": 0.049,
+          "prob_genuine_loss": 0.812,
+          "species_ev": 2.0
+        },
+        {
+          "species_id": "SP03",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.954,
+          "naive_delta": -0.375,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 1.609
+        }
+      ],
+      "rationale": "SITE-096 [SOUTH, cost=1, EV=9.84]: genuine_losses=2, ghost_declines=1, false_increases=4; priority drivers: SP07 (GENUINE_LOSS, d_psi=-0.81, naive=-0.20, p_loss=1.00), SP09 (STABLE, d_psi=-0.23, naive=+0.05, p_loss=0.81)."
+    },
+    {
+      "site_id": "SITE-074",
+      "region": "CENTRAL",
+      "audit_cost": 1,
+      "expected_value": 9.2477,
+      "value_per_cost": 9.2477,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 1,
+      "n_false_increase": 2,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP04",
+          "trend_class": "STABLE",
+          "delta_psi": -0.156,
+          "naive_delta": 0.037,
+          "prob_genuine_loss": 0.735,
+          "species_ev": 2.396
+        },
+        {
+          "species_id": "SP01",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.495,
+          "naive_delta": -0.184,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 2.294
+        },
+        {
+          "species_id": "SP05",
+          "trend_class": "GHOST_DECLINE",
+          "delta_psi": -0.14,
+          "naive_delta": -0.091,
+          "prob_genuine_loss": 0.762,
+          "species_ev": 1.151
+        }
+      ],
+      "rationale": "SITE-074 [CENTRAL, cost=1, EV=9.25]: genuine_losses=2, ghost_declines=1, false_increases=2; priority drivers: SP04 (STABLE, d_psi=-0.16, naive=+0.04, p_loss=0.73), SP01 (GENUINE_LOSS, d_psi=-0.49, naive=-0.18, p_loss=1.00)."
+    },
+    {
+      "site_id": "SITE-041",
+      "region": "CENTRAL",
+      "audit_cost": 1,
+      "expected_value": 9.2289,
+      "value_per_cost": 9.2289,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 3,
+      "n_false_increase": 1,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP07",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.378,
+          "naive_delta": -0.1,
+          "prob_genuine_loss": 0.998,
+          "species_ev": 3.088
+        },
+        {
+          "species_id": "SP09",
+          "trend_class": "GHOST_DECLINE",
+          "delta_psi": -0.336,
+          "naive_delta": -0.075,
+          "prob_genuine_loss": 0.91,
+          "species_ev": 2.221
+        },
+        {
+          "species_id": "SP03",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.563,
+          "naive_delta": -0.167,
+          "prob_genuine_loss": 0.988,
+          "species_ev": 1.623
+        }
+      ],
+      "rationale": "SITE-041 [CENTRAL, cost=1, EV=9.23]: genuine_losses=2, ghost_declines=3, false_increases=1; priority drivers: SP07 (GENUINE_LOSS, d_psi=-0.38, naive=-0.10, p_loss=1.00), SP09 (GHOST_DECLINE, d_psi=-0.34, naive=-0.07, p_loss=0.91)."
+    },
+    {
+      "site_id": "SITE-026",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "expected_value": 9.2059,
+      "value_per_cost": 9.2059,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 2,
+      "n_false_increase": 0,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP09",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.645,
+          "naive_delta": -0.158,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 2.469
+        },
+        {
+          "species_id": "SP04",
+          "trend_class": "STABLE",
+          "delta_psi": -0.109,
+          "naive_delta": 0.008,
+          "prob_genuine_loss": 0.588,
+          "species_ev": 1.958
+        },
+        {
+          "species_id": "SP08",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.595,
+          "naive_delta": -0.25,
+          "prob_genuine_loss": 0.995,
+          "species_ev": 1.613
+        }
+      ],
+      "rationale": "SITE-026 [NORTH, cost=1, EV=9.21]: genuine_losses=2, ghost_declines=2, false_increases=0; priority drivers: SP09 (GENUINE_LOSS, d_psi=-0.65, naive=-0.16, p_loss=1.00), SP04 (STABLE, d_psi=-0.11, naive=+0.01, p_loss=0.59)."
+    },
+    {
+      "site_id": "SITE-001",
+      "region": "CENTRAL",
+      "audit_cost": 2,
+      "expected_value": 8.9538,
+      "value_per_cost": 4.4769,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 2,
+      "n_false_increase": 1,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP07",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.596,
+          "naive_delta": -0.326,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 3.118
+        },
+        {
+          "species_id": "SP04",
+          "trend_class": "GHOST_DECLINE",
+          "delta_psi": -0.184,
+          "naive_delta": -0.235,
+          "prob_genuine_loss": 0.815,
+          "species_ev": 2.466
+        },
+        {
+          "species_id": "SP03",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.362,
+          "naive_delta": -0.095,
+          "prob_genuine_loss": 0.94,
+          "species_ev": 1.522
+        }
+      ],
+      "rationale": "SITE-001 [CENTRAL, cost=2, EV=8.95]: genuine_losses=2, ghost_declines=2, false_increases=1; priority drivers: SP07 (GENUINE_LOSS, d_psi=-0.60, naive=-0.33, p_loss=1.00), SP04 (GHOST_DECLINE, d_psi=-0.18, naive=-0.23, p_loss=0.81)."
+    },
+    {
+      "site_id": "SITE-114",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "expected_value": 8.3176,
+      "value_per_cost": 8.3176,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 3,
+      "n_false_increase": 2,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP01",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.345,
+          "naive_delta": -0.017,
+          "prob_genuine_loss": 0.953,
+          "species_ev": 2.286
+        },
+        {
+          "species_id": "SP03",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.563,
+          "naive_delta": -0.217,
+          "prob_genuine_loss": 0.993,
+          "species_ev": 1.62
+        },
+        {
+          "species_id": "SP05",
+          "trend_class": "STABLE",
+          "delta_psi": -0.186,
+          "naive_delta": -0.034,
+          "prob_genuine_loss": 0.728,
+          "species_ev": 1.169
+        }
+      ],
+      "rationale": "SITE-114 [NORTH, cost=1, EV=8.32]: genuine_losses=2, ghost_declines=3, false_increases=2; priority drivers: SP01 (GENUINE_LOSS, d_psi=-0.34, naive=-0.02, p_loss=0.95), SP03 (GENUINE_LOSS, d_psi=-0.56, naive=-0.22, p_loss=0.99)."
+    },
+    {
+      "site_id": "SITE-009",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "expected_value": 7.9792,
+      "value_per_cost": 7.9792,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 0,
+      "n_false_increase": 3,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP09",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.624,
+          "naive_delta": -0.261,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 2.373
+        },
+        {
+          "species_id": "SP03",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.778,
+          "naive_delta": -0.127,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 1.677
+        },
+        {
+          "species_id": "SP04",
+          "trend_class": "FALSE_INCREASE",
+          "delta_psi": -0.037,
+          "naive_delta": 0.091,
+          "prob_genuine_loss": 0.45,
+          "species_ev": 1.488
+        }
+      ],
+      "rationale": "SITE-009 [SOUTH, cost=1, EV=7.98]: genuine_losses=2, ghost_declines=0, false_increases=3; priority drivers: SP09 (GENUINE_LOSS, d_psi=-0.62, naive=-0.26, p_loss=1.00), SP03 (GENUINE_LOSS, d_psi=-0.78, naive=-0.13, p_loss=1.00)."
+    },
+    {
+      "site_id": "SITE-088",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "expected_value": 7.5509,
+      "value_per_cost": 7.5509,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 1,
+      "n_false_increase": 3,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP04",
+          "trend_class": "STABLE",
+          "delta_psi": -0.09,
+          "naive_delta": 0.043,
+          "prob_genuine_loss": 0.593,
+          "species_ev": 1.962
+        },
+        {
+          "species_id": "SP03",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.411,
+          "naive_delta": -0.174,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 1.557
+        },
+        {
+          "species_id": "SP08",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.338,
+          "naive_delta": 0.008,
+          "prob_genuine_loss": 0.97,
+          "species_ev": 1.549
+        }
+      ],
+      "rationale": "SITE-088 [SOUTH, cost=1, EV=7.55]: genuine_losses=2, ghost_declines=1, false_increases=3; priority drivers: SP04 (STABLE, d_psi=-0.09, naive=+0.04, p_loss=0.59), SP03 (GENUINE_LOSS, d_psi=-0.41, naive=-0.17, p_loss=1.00)."
+    },
+    {
+      "site_id": "SITE-004",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "expected_value": 7.5317,
+      "value_per_cost": 7.5317,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 2,
+      "n_false_increase": 0,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP01",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.583,
+          "naive_delta": -0.117,
+          "prob_genuine_loss": 0.998,
+          "species_ev": 2.445
+        },
+        {
+          "species_id": "SP09",
+          "trend_class": "STABLE",
+          "delta_psi": -0.05,
+          "naive_delta": -0.033,
+          "prob_genuine_loss": 0.507,
+          "species_ev": 1.24
+        },
+        {
+          "species_id": "SP05",
+          "trend_class": "GHOST_DECLINE",
+          "delta_psi": -0.095,
+          "naive_delta": -0.087,
+          "prob_genuine_loss": 0.62,
+          "species_ev": 0.973
+        }
+      ],
+      "rationale": "SITE-004 [NORTH, cost=1, EV=7.53]: genuine_losses=1, ghost_declines=2, false_increases=0; priority drivers: SP01 (GENUINE_LOSS, d_psi=-0.58, naive=-0.12, p_loss=1.00), SP09 (STABLE, d_psi=-0.05, naive=-0.03, p_loss=0.51)."
+    },
+    {
+      "site_id": "SITE-099",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "expected_value": 7.3753,
+      "value_per_cost": 7.3753,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 1,
+      "n_false_increase": 2,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP07",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.32,
+          "naive_delta": 0.048,
+          "prob_genuine_loss": 0.98,
+          "species_ev": 3.12
+        },
+        {
+          "species_id": "SP04",
+          "trend_class": "STABLE",
+          "delta_psi": -0.086,
+          "naive_delta": 0.0,
+          "prob_genuine_loss": 0.568,
+          "species_ev": 1.851
+        },
+        {
+          "species_id": "SP08",
+          "trend_class": "STABLE",
+          "delta_psi": -0.015,
+          "naive_delta": 0.048,
+          "prob_genuine_loss": 0.31,
+          "species_ev": 0.497
+        }
+      ],
+      "rationale": "SITE-099 [SOUTH, cost=1, EV=7.38]: genuine_losses=1, ghost_declines=1, false_increases=2; priority drivers: SP07 (GENUINE_LOSS, d_psi=-0.32, naive=+0.05, p_loss=0.98), SP04 (STABLE, d_psi=-0.09, naive=+0.00, p_loss=0.57)."
+    },
+    {
+      "site_id": "SITE-044",
+      "region": "NORTH",
+      "audit_cost": 2,
+      "expected_value": 7.262,
+      "value_per_cost": 3.631,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 2,
+      "n_false_increase": 3,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP03",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.381,
+          "naive_delta": -0.244,
+          "prob_genuine_loss": 0.995,
+          "species_ev": 1.5
+        },
+        {
+          "species_id": "SP01",
+          "trend_class": "FALSE_INCREASE",
+          "delta_psi": -0.093,
+          "naive_delta": 0.057,
+          "prob_genuine_loss": 0.575,
+          "species_ev": 1.377
+        },
+        {
+          "species_id": "SP04",
+          "trend_class": "FALSE_INCREASE",
+          "delta_psi": -0.021,
+          "naive_delta": 0.095,
+          "prob_genuine_loss": 0.347,
+          "species_ev": 1.152
+        }
+      ],
+      "rationale": "SITE-044 [NORTH, cost=2, EV=7.26]: genuine_losses=2, ghost_declines=2, false_increases=3; priority drivers: SP03 (GENUINE_LOSS, d_psi=-0.38, naive=-0.24, p_loss=0.99), SP01 (FALSE_INCREASE, d_psi=-0.09, naive=+0.06, p_loss=0.57)."
+    },
+    {
+      "site_id": "SITE-077",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "expected_value": 5.0988,
+      "value_per_cost": 5.0988,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 0,
+      "n_false_increase": 4,
+      "n_masked_fp": 0,
+      "top_drivers": [
+        {
+          "species_id": "SP03",
+          "trend_class": "STABLE",
+          "delta_psi": -0.108,
+          "naive_delta": -0.007,
+          "prob_genuine_loss": 0.637,
+          "species_ev": 1.029
+        },
+        {
+          "species_id": "SP02",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.671,
+          "naive_delta": -0.205,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 0.823
+        },
+        {
+          "species_id": "SP10",
+          "trend_class": "GENUINE_LOSS",
+          "delta_psi": -0.663,
+          "naive_delta": -0.249,
+          "prob_genuine_loss": 1.0,
+          "species_ev": 0.812
+        }
+      ],
+      "rationale": "SITE-077 [NORTH, cost=1, EV=5.10]: genuine_losses=2, ghost_declines=0, false_increases=4; priority drivers: SP03 (STABLE, d_psi=-0.11, naive=-0.01, p_loss=0.64), SP02 (GENUINE_LOSS, d_psi=-0.67, naive=-0.20, p_loss=1.00)."
+    }
+  ],
+  "alternatives": {
+    "greedy_value_per_cost": {
+      "selected_site_ids": [
+        "SITE-001",
+        "SITE-004",
+        "SITE-009",
+        "SITE-015",
+        "SITE-026",
+        "SITE-031",
+        "SITE-039",
+        "SITE-040",
+        "SITE-041",
+        "SITE-047",
+        "SITE-062",
+        "SITE-073",
+        "SITE-074",
+        "SITE-077",
+        "SITE-083",
+        "SITE-088",
+        "SITE-096",
+        "SITE-099",
+        "SITE-113",
+        "SITE-114"
+      ],
+      "total_cost": 29,
+      "total_expected_value": 191.3344,
+      "region_counts": {
+        "CENTRAL": 6,
+        "NORTH": 8,
+        "SOUTH": 6
+      }
+    },
+    "naive_trend_baseline": {
+      "selected_site_ids": [
+        "SITE-005",
+        "SITE-015",
+        "SITE-062",
+        "SITE-067",
+        "SITE-073",
+        "SITE-113",
+        "SITE-001",
+        "SITE-096",
+        "SITE-047",
+        "SITE-039",
+        "SITE-041",
+        "SITE-026",
+        "SITE-040",
+        "SITE-114",
+        "SITE-004",
+        "SITE-009",
+        "SITE-074"
+      ],
+      "total_cost": 30,
+      "total_expected_value": 180.7346,
+      "region_counts": {
+        "CENTRAL": 7,
+        "NORTH": 7,
+        "SOUTH": 3
+      }
+    }
+  },
+  "all_candidate_site_values": [
+    {
+      "site_id": "SITE-001",
+      "region": "CENTRAL",
+      "audit_cost": 2,
+      "expected_value": 8.9538,
+      "value_per_cost": 4.4769,
+      "naive_value": 2.5757,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 2,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-004",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "expected_value": 7.5317,
+      "value_per_cost": 7.5317,
+      "naive_value": 1.1763,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 2,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-005",
+      "region": "CENTRAL",
+      "audit_cost": 4,
+      "expected_value": 15.5643,
+      "value_per_cost": 3.8911,
+      "naive_value": 3.5007,
+      "n_genuine_loss": 5,
+      "n_ghost_decline": 1,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-007",
+      "region": "SOUTH",
+      "audit_cost": 4,
+      "expected_value": 6.4491,
+      "value_per_cost": 1.6123,
+      "naive_value": 0.313,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 0,
+      "n_false_increase": 6
+    },
+    {
+      "site_id": "SITE-009",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "expected_value": 7.9792,
+      "value_per_cost": 7.9792,
+      "naive_value": 1.0357,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 0,
+      "n_false_increase": 3
+    },
+    {
+      "site_id": "SITE-010",
+      "region": "SOUTH",
+      "audit_cost": 5,
+      "expected_value": 9.95,
+      "value_per_cost": 1.99,
+      "naive_value": 1.4576,
+      "n_genuine_loss": 4,
+      "n_ghost_decline": 0,
+      "n_false_increase": 2
+    },
+    {
+      "site_id": "SITE-011",
+      "region": "CENTRAL",
+      "audit_cost": 4,
+      "expected_value": 6.7492,
+      "value_per_cost": 1.6873,
+      "naive_value": 1.1269,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 1,
+      "n_false_increase": 4
+    },
+    {
+      "site_id": "SITE-015",
+      "region": "NORTH",
+      "audit_cost": 2,
+      "expected_value": 11.7997,
+      "value_per_cost": 5.8998,
+      "naive_value": 3.3113,
+      "n_genuine_loss": 4,
+      "n_ghost_decline": 1,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-017",
+      "region": "SOUTH",
+      "audit_cost": 2,
+      "expected_value": 5.2552,
+      "value_per_cost": 2.6276,
+      "naive_value": 0.087,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 0,
+      "n_false_increase": 2
+    },
+    {
+      "site_id": "SITE-021",
+      "region": "NORTH",
+      "audit_cost": 5,
+      "expected_value": 6.9876,
+      "value_per_cost": 1.3975,
+      "naive_value": 1.3597,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 3,
+      "n_false_increase": 2
+    },
+    {
+      "site_id": "SITE-022",
+      "region": "CENTRAL",
+      "audit_cost": 4,
+      "expected_value": 6.0765,
+      "value_per_cost": 1.5191,
+      "naive_value": 1.3508,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 0,
+      "n_false_increase": 2
+    },
+    {
+      "site_id": "SITE-025",
+      "region": "SOUTH",
+      "audit_cost": 4,
+      "expected_value": 5.344,
+      "value_per_cost": 1.336,
+      "naive_value": 0.2945,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 0,
+      "n_false_increase": 2
+    },
+    {
+      "site_id": "SITE-026",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "expected_value": 9.2059,
+      "value_per_cost": 9.2059,
+      "naive_value": 1.3748,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 2,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-028",
+      "region": "SOUTH",
+      "audit_cost": 2,
+      "expected_value": 5.0073,
+      "value_per_cost": 2.5036,
+      "naive_value": 0.1411,
+      "n_genuine_loss": 0,
+      "n_ghost_decline": 1,
+      "n_false_increase": 3
+    },
+    {
+      "site_id": "SITE-029",
+      "region": "CENTRAL",
+      "audit_cost": 5,
+      "expected_value": 10.6143,
+      "value_per_cost": 2.1229,
+      "naive_value": 1.3405,
+      "n_genuine_loss": 4,
+      "n_ghost_decline": 1,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-030",
+      "region": "SOUTH",
+      "audit_cost": 3,
+      "expected_value": 10.7319,
+      "value_per_cost": 3.5773,
+      "naive_value": 0.549,
+      "n_genuine_loss": 3,
+      "n_ghost_decline": 0,
+      "n_false_increase": 5
+    },
+    {
+      "site_id": "SITE-031",
+      "region": "SOUTH",
+      "audit_cost": 2,
+      "expected_value": 13.5986,
+      "value_per_cost": 6.7993,
+      "naive_value": 1.3269,
+      "n_genuine_loss": 3,
+      "n_ghost_decline": 1,
+      "n_false_increase": 3
+    },
+    {
+      "site_id": "SITE-032",
+      "region": "CENTRAL",
+      "audit_cost": 5,
+      "expected_value": 8.2043,
+      "value_per_cost": 1.6409,
+      "naive_value": 1.9725,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 2,
+      "n_false_increase": 4
+    },
+    {
+      "site_id": "SITE-034",
+      "region": "SOUTH",
+      "audit_cost": 4,
+      "expected_value": 8.2326,
+      "value_per_cost": 2.0582,
+      "naive_value": 1.0723,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 1,
+      "n_false_increase": 3
+    },
+    {
+      "site_id": "SITE-038",
+      "region": "CENTRAL",
+      "audit_cost": 3,
+      "expected_value": 8.347,
+      "value_per_cost": 2.7823,
+      "naive_value": 1.0476,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 2,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-039",
+      "region": "NORTH",
+      "audit_cost": 2,
+      "expected_value": 10.5049,
+      "value_per_cost": 5.2524,
+      "naive_value": 1.4308,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 2,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-040",
+      "region": "CENTRAL",
+      "audit_cost": 1,
+      "expected_value": 10.2134,
+      "value_per_cost": 10.2134,
+      "naive_value": 1.2914,
+      "n_genuine_loss": 3,
+      "n_ghost_decline": 1,
+      "n_false_increase": 2
+    },
+    {
+      "site_id": "SITE-041",
+      "region": "CENTRAL",
+      "audit_cost": 1,
+      "expected_value": 9.2289,
+      "value_per_cost": 9.2289,
+      "naive_value": 1.3831,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 3,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-043",
+      "region": "NORTH",
+      "audit_cost": 3,
+      "expected_value": 5.548,
+      "value_per_cost": 1.8493,
+      "naive_value": 0.9574,
+      "n_genuine_loss": 0,
+      "n_ghost_decline": 4,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-044",
+      "region": "NORTH",
+      "audit_cost": 2,
+      "expected_value": 7.262,
+      "value_per_cost": 3.631,
+      "naive_value": 0.9939,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 2,
+      "n_false_increase": 3
+    },
+    {
+      "site_id": "SITE-047",
+      "region": "NORTH",
+      "audit_cost": 2,
+      "expected_value": 11.2465,
+      "value_per_cost": 5.6232,
+      "naive_value": 1.6644,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 1,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-049",
+      "region": "NORTH",
+      "audit_cost": 5,
+      "expected_value": 9.1589,
+      "value_per_cost": 1.8318,
+      "naive_value": 1.9128,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 5,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-050",
+      "region": "NORTH",
+      "audit_cost": 4,
+      "expected_value": 8.8341,
+      "value_per_cost": 2.2085,
+      "naive_value": 1.8917,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 3,
+      "n_false_increase": 3
+    },
+    {
+      "site_id": "SITE-058",
+      "region": "SOUTH",
+      "audit_cost": 4,
+      "expected_value": 4.8875,
+      "value_per_cost": 1.2219,
+      "naive_value": 0.1954,
+      "n_genuine_loss": 0,
+      "n_ghost_decline": 1,
+      "n_false_increase": 5
+    },
+    {
+      "site_id": "SITE-059",
+      "region": "NORTH",
+      "audit_cost": 4,
+      "expected_value": 11.7583,
+      "value_per_cost": 2.9396,
+      "naive_value": 2.5466,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 6,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-062",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "expected_value": 12.9715,
+      "value_per_cost": 12.9715,
+      "naive_value": 3.2014,
+      "n_genuine_loss": 3,
+      "n_ghost_decline": 5,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-063",
+      "region": "CENTRAL",
+      "audit_cost": 3,
+      "expected_value": 8.7826,
+      "value_per_cost": 2.9275,
+      "naive_value": 1.1426,
+      "n_genuine_loss": 3,
+      "n_ghost_decline": 0,
+      "n_false_increase": 2
+    },
+    {
+      "site_id": "SITE-065",
+      "region": "SOUTH",
+      "audit_cost": 3,
+      "expected_value": 7.5214,
+      "value_per_cost": 2.5071,
+      "naive_value": 0.8865,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 0,
+      "n_false_increase": 5
+    },
+    {
+      "site_id": "SITE-067",
+      "region": "SOUTH",
+      "audit_cost": 3,
+      "expected_value": 11.2129,
+      "value_per_cost": 3.7376,
+      "naive_value": 2.9385,
+      "n_genuine_loss": 3,
+      "n_ghost_decline": 0,
+      "n_false_increase": 3
+    },
+    {
+      "site_id": "SITE-072",
+      "region": "SOUTH",
+      "audit_cost": 3,
+      "expected_value": 10.9472,
+      "value_per_cost": 3.6491,
+      "naive_value": 1.7222,
+      "n_genuine_loss": 3,
+      "n_ghost_decline": 3,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-073",
+      "region": "CENTRAL",
+      "audit_cost": 3,
+      "expected_value": 12.7688,
+      "value_per_cost": 4.2563,
+      "naive_value": 2.9041,
+      "n_genuine_loss": 4,
+      "n_ghost_decline": 0,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-074",
+      "region": "CENTRAL",
+      "audit_cost": 1,
+      "expected_value": 9.2477,
+      "value_per_cost": 9.2477,
+      "naive_value": 0.8716,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 1,
+      "n_false_increase": 2
+    },
+    {
+      "site_id": "SITE-077",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "expected_value": 5.0988,
+      "value_per_cost": 5.0988,
+      "naive_value": 0.4685,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 0,
+      "n_false_increase": 4
+    },
+    {
+      "site_id": "SITE-078",
+      "region": "NORTH",
+      "audit_cost": 5,
+      "expected_value": 7.696,
+      "value_per_cost": 1.5392,
+      "naive_value": 1.7633,
+      "n_genuine_loss": 3,
+      "n_ghost_decline": 0,
+      "n_false_increase": 2
+    },
+    {
+      "site_id": "SITE-082",
+      "region": "CENTRAL",
+      "audit_cost": 4,
+      "expected_value": 9.6025,
+      "value_per_cost": 2.4006,
+      "naive_value": 0.4584,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 1,
+      "n_false_increase": 3
+    },
+    {
+      "site_id": "SITE-083",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "expected_value": 3.7534,
+      "value_per_cost": 3.7534,
+      "naive_value": 0.1998,
+      "n_genuine_loss": 0,
+      "n_ghost_decline": 1,
+      "n_false_increase": 5
+    },
+    {
+      "site_id": "SITE-085",
+      "region": "SOUTH",
+      "audit_cost": 4,
+      "expected_value": 7.9316,
+      "value_per_cost": 1.9829,
+      "naive_value": 0.1363,
+      "n_genuine_loss": 3,
+      "n_ghost_decline": 0,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-087",
+      "region": "SOUTH",
+      "audit_cost": 3,
+      "expected_value": 10.1833,
+      "value_per_cost": 3.3944,
+      "naive_value": 1.4962,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 2,
+      "n_false_increase": 4
+    },
+    {
+      "site_id": "SITE-088",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "expected_value": 7.5509,
+      "value_per_cost": 7.5509,
+      "naive_value": 0.5217,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 1,
+      "n_false_increase": 3
+    },
+    {
+      "site_id": "SITE-089",
+      "region": "NORTH",
+      "audit_cost": 3,
+      "expected_value": 6.3058,
+      "value_per_cost": 2.1019,
+      "naive_value": 1.09,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 2,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-093",
+      "region": "NORTH",
+      "audit_cost": 5,
+      "expected_value": 12.4448,
+      "value_per_cost": 2.489,
+      "naive_value": 3.1513,
+      "n_genuine_loss": 4,
+      "n_ghost_decline": 2,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-094",
+      "region": "CENTRAL",
+      "audit_cost": 3,
+      "expected_value": 7.3579,
+      "value_per_cost": 2.4526,
+      "naive_value": 0.8339,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 2,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-095",
+      "region": "NORTH",
+      "audit_cost": 5,
+      "expected_value": 9.6137,
+      "value_per_cost": 1.9227,
+      "naive_value": 1.6797,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 3,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-096",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "expected_value": 9.8436,
+      "value_per_cost": 9.8436,
+      "naive_value": 1.6842,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 1,
+      "n_false_increase": 4
+    },
+    {
+      "site_id": "SITE-098",
+      "region": "CENTRAL",
+      "audit_cost": 4,
+      "expected_value": 10.7129,
+      "value_per_cost": 2.6782,
+      "naive_value": 1.785,
+      "n_genuine_loss": 5,
+      "n_ghost_decline": 0,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-099",
+      "region": "SOUTH",
+      "audit_cost": 1,
+      "expected_value": 7.3753,
+      "value_per_cost": 7.3753,
+      "naive_value": 0.0952,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 1,
+      "n_false_increase": 2
+    },
+    {
+      "site_id": "SITE-100",
+      "region": "CENTRAL",
+      "audit_cost": 4,
+      "expected_value": 15.3377,
+      "value_per_cost": 3.8344,
+      "naive_value": 2.2503,
+      "n_genuine_loss": 6,
+      "n_ghost_decline": 1,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-101",
+      "region": "NORTH",
+      "audit_cost": 3,
+      "expected_value": 10.7516,
+      "value_per_cost": 3.5839,
+      "naive_value": 2.1739,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 4,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-102",
+      "region": "CENTRAL",
+      "audit_cost": 4,
+      "expected_value": 8.0145,
+      "value_per_cost": 2.0036,
+      "naive_value": 0.8996,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 2,
+      "n_false_increase": 2
+    },
+    {
+      "site_id": "SITE-109",
+      "region": "NORTH",
+      "audit_cost": 5,
+      "expected_value": 10.4855,
+      "value_per_cost": 2.0971,
+      "naive_value": 2.0749,
+      "n_genuine_loss": 3,
+      "n_ghost_decline": 1,
+      "n_false_increase": 0
+    },
+    {
+      "site_id": "SITE-113",
+      "region": "CENTRAL",
+      "audit_cost": 3,
+      "expected_value": 14.1442,
+      "value_per_cost": 4.7147,
+      "naive_value": 2.8537,
+      "n_genuine_loss": 5,
+      "n_ghost_decline": 3,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-114",
+      "region": "NORTH",
+      "audit_cost": 1,
+      "expected_value": 8.3176,
+      "value_per_cost": 8.3176,
+      "naive_value": 1.241,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 3,
+      "n_false_increase": 2
+    },
+    {
+      "site_id": "SITE-116",
+      "region": "CENTRAL",
+      "audit_cost": 4,
+      "expected_value": 8.2489,
+      "value_per_cost": 2.0622,
+      "naive_value": 1.356,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 1,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-117",
+      "region": "CENTRAL",
+      "audit_cost": 3,
+      "expected_value": 11.0054,
+      "value_per_cost": 3.6685,
+      "naive_value": 1.8539,
+      "n_genuine_loss": 2,
+      "n_ghost_decline": 3,
+      "n_false_increase": 1
+    },
+    {
+      "site_id": "SITE-120",
+      "region": "SOUTH",
+      "audit_cost": 5,
+      "expected_value": 5.5233,
+      "value_per_cost": 1.1047,
+      "naive_value": 0.7749,
+      "n_genuine_loss": 1,
+      "n_ghost_decline": 1,
+      "n_false_increase": 2
+    }
+  ],
+  "candidate_split": "BLIND",
+  "cal_pseudo_blind_validation": {
+    "n_cal_sites": 60,
+    "total_true_losses_in_cal": 115,
+    "total_weighted_losses_in_cal": 278.0,
+    "milp_posterior": {
+      "n_sites": 18,
+      "true_losses_captured": 39,
+      "true_loss_capture_share": 0.3391,
+      "weighted_loss_capture_share": 0.3489,
+      "flagged_loss_precision_on_selected": 0.6
+    },
+    "greedy_posterior": {
+      "n_sites": 18,
+      "true_losses_captured": 39,
+      "true_loss_capture_share": 0.3391,
+      "weighted_loss_capture_share": 0.3489,
+      "flagged_loss_precision_on_selected": 0.6
+    },
+    "naive_trend_milp": {
+      "n_sites": 16,
+      "true_losses_captured": 41,
+      "true_loss_capture_share": 0.3565,
+      "weighted_loss_capture_share": 0.3741,
+      "flagged_loss_precision_on_selected": 0.4839
+    },
+    "random_feasible_mean": {
+      "true_loss_capture_share": 0.1666,
+      "weighted_loss_capture_share": 0.1674,
+      "std_capture_share": 0.0393
+    }
+  }
+}

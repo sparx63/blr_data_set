@@ -1,0 +1,416 @@
+{
+  "n_cal_sites": 60,
+  "n_site_species_wave_units": 2400,
+  "n_folds": 5,
+  "n_bootstrap": 150,
+  "frozen_params_sha256": "1ec1f424c14f99ced0821cc45f22fd5d82f8f394b56c4ac23f5039378a79af34",
+  "bayesian_oof_cv": {
+    "brier_score": 0.09029,
+    "log_loss": 0.29058,
+    "auroc": 0.94607,
+    "ece": 0.01493,
+    "mean_site_wave_rmse": 0.09769
+  },
+  "prior_only_oof_cv": {
+    "brier_score": 0.20911,
+    "auroc": 0.73508
+  },
+  "naive_raw_detection_baseline": {
+    "brier_score": 0.29202,
+    "auroc": 0.88828,
+    "ece": 0.34456,
+    "mean_site_wave_rmse": 0.37069
+  },
+  "per_wave_occupancy_and_rmse": {
+    "W0": {
+      "n_sites": 60,
+      "true_mean_occupancy": 0.5167,
+      "bayes_mean_psi": 0.5199,
+      "naive_mean_rate": 0.1658,
+      "bayes_site_rmse": 0.0875,
+      "naive_site_rmse": 0.3671
+    },
+    "W1": {
+      "n_sites": 60,
+      "true_mean_occupancy": 0.525,
+      "bayes_mean_psi": 0.5197,
+      "naive_mean_rate": 0.1499,
+      "bayes_site_rmse": 0.0939,
+      "naive_site_rmse": 0.3953
+    },
+    "W2": {
+      "n_sites": 60,
+      "true_mean_occupancy": 0.4817,
+      "bayes_mean_psi": 0.474,
+      "naive_mean_rate": 0.1578,
+      "bayes_site_rmse": 0.0929,
+      "naive_site_rmse": 0.3531
+    },
+    "W3": {
+      "n_sites": 60,
+      "true_mean_occupancy": 0.465,
+      "bayes_mean_psi": 0.4533,
+      "naive_mean_rate": 0.1365,
+      "bayes_site_rmse": 0.1143,
+      "naive_site_rmse": 0.3661
+    }
+  },
+  "interval_coverage": {
+    "species_x_wave_95_coverage": {
+      "groups": "species_id/wave",
+      "n_groups": 40,
+      "covered": 40,
+      "coverage_95": 1.0
+    },
+    "region_x_wave_95_coverage": {
+      "groups": "region/wave",
+      "n_groups": 12,
+      "covered": 12,
+      "coverage_95": 1.0
+    },
+    "mean_credible_width": 0.1326
+  },
+  "detection_recovery": {
+    "p11_mean_abs_bin_error": 0.0087,
+    "p10_mean_abs_bin_error": 0.0069,
+    "p11_calibration": {
+      "n_total": 12995,
+      "observed_mean": 0.2559,
+      "predicted_mean": 0.2559,
+      "by_effort_bin": [
+        {
+          "effort_bin": "0.00-0.25",
+          "n": 477,
+          "observed_rate": 0.0797,
+          "predicted_mean": 0.1026,
+          "abs_error": 0.023
+        },
+        {
+          "effort_bin": "0.25-0.50",
+          "n": 2587,
+          "observed_rate": 0.1658,
+          "predicted_mean": 0.1684,
+          "abs_error": 0.0025
+        },
+        {
+          "effort_bin": "0.50-0.75",
+          "n": 4572,
+          "observed_rate": 0.2622,
+          "predicted_mean": 0.2553,
+          "abs_error": 0.0069
+        },
+        {
+          "effort_bin": "0.75-1.00",
+          "n": 5359,
+          "observed_rate": 0.3098,
+          "predicted_mean": 0.3123,
+          "abs_error": 0.0025
+        }
+      ],
+      "by_firmware_and_modality": [
+        {
+          "firmware": "F1",
+          "modality": "audio",
+          "n": 4681,
+          "observed_rate": 0.3048,
+          "predicted_mean": 0.3078,
+          "abs_error": 0.0029
+        },
+        {
+          "firmware": "F1",
+          "modality": "camera",
+          "n": 4759,
+          "observed_rate": 0.1809,
+          "predicted_mean": 0.1784,
+          "abs_error": 0.0025
+        },
+        {
+          "firmware": "F2",
+          "modality": "audio",
+          "n": 1769,
+          "observed_rate": 0.338,
+          "predicted_mean": 0.3304,
+          "abs_error": 0.0076
+        },
+        {
+          "firmware": "F2",
+          "modality": "camera",
+          "n": 1786,
+          "observed_rate": 0.2464,
+          "predicted_mean": 0.2527,
+          "abs_error": 0.0064
+        }
+      ]
+    },
+    "p10_calibration": {
+      "n_total": 13140,
+      "observed_mean": 0.0524,
+      "predicted_mean": 0.0523,
+      "by_effort_bin": [
+        {
+          "effort_bin": "0.00-0.25",
+          "n": 608,
+          "observed_rate": 0.0345,
+          "predicted_mean": 0.0538,
+          "abs_error": 0.0192
+        },
+        {
+          "effort_bin": "0.25-0.50",
+          "n": 2939,
+          "observed_rate": 0.0527,
+          "predicted_mean": 0.0523,
+          "abs_error": 0.0005
+        },
+        {
+          "effort_bin": "0.50-0.75",
+          "n": 4345,
+          "observed_rate": 0.0545,
+          "predicted_mean": 0.049,
+          "abs_error": 0.0056
+        },
+        {
+          "effort_bin": "0.75-1.00",
+          "n": 5248,
+          "observed_rate": 0.0526,
+          "predicted_mean": 0.055,
+          "abs_error": 0.0024
+        }
+      ],
+      "by_firmware_and_modality": [
+        {
+          "firmware": "F1",
+          "modality": "audio",
+          "n": 4738,
+          "observed_rate": 0.0365,
+          "predicted_mean": 0.0374,
+          "abs_error": 0.0009
+        },
+        {
+          "firmware": "F1",
+          "modality": "camera",
+          "n": 4739,
+          "observed_rate": 0.0401,
+          "predicted_mean": 0.0392,
+          "abs_error": 0.0009
+        },
+        {
+          "firmware": "F2",
+          "modality": "audio",
+          "n": 1825,
+          "observed_rate": 0.0893,
+          "predicted_mean": 0.0867,
+          "abs_error": 0.0027
+        },
+        {
+          "firmware": "F2",
+          "modality": "camera",
+          "n": 1838,
+          "observed_rate": 0.0887,
+          "predicted_mean": 0.0906,
+          "abs_error": 0.0019
+        }
+      ]
+    },
+    "model_score_ablation": {
+      "p11_cv_logloss_base": 0.50677,
+      "p10_cv_logloss_base": 0.19772,
+      "mean_score_given_y1_z1": 0.7554,
+      "mean_score_given_y1_z0": 0.7521,
+      "mean_score_given_y0_z1": 0.1878,
+      "mean_score_given_y0_z0": 0.1665,
+      "min_gain_threshold": 0.001,
+      "use_model_score_as_covariate": false,
+      "decision_reason": "reported_detection is deterministically derived from model_score (y=0 strictly <0.55 vs y=1 ~0.75); conditioning y on model_score leaks y inside Bayes ratio p11/p10 (y=1 mean 0.755 vs 0.752). Excluded raw model_score from p11/p10 covariates so Bayes likelihood remains unbiased."
+    },
+    "standardized_effects": [
+      {
+        "feature": "effort",
+        "p11_coef": 0.1676,
+        "p10_coef": 0.088
+      },
+      {
+        "feature": "is_audio",
+        "p11_coef": 0.0066,
+        "p10_coef": -0.0652
+      },
+      {
+        "feature": "active_suitability",
+        "p11_coef": 0.3118,
+        "p10_coef": -0.034
+      },
+      {
+        "feature": "noise_index",
+        "p11_coef": -0.0457,
+        "p10_coef": -0.0057
+      },
+      {
+        "feature": "obstruction_index",
+        "p11_coef": -0.0104,
+        "p10_coef": -0.0533
+      },
+      {
+        "feature": "rain_index",
+        "p11_coef": -0.2513,
+        "p10_coef": 0.0162
+      },
+      {
+        "feature": "firmware_f2",
+        "p11_coef": 0.2209,
+        "p10_coef": 0.4123
+      },
+      {
+        "feature": "time_dawn",
+        "p11_coef": 0.2165,
+        "p10_coef": -0.0238
+      },
+      {
+        "feature": "time_night",
+        "p11_coef": 0.0964,
+        "p10_coef": -0.0801
+      },
+      {
+        "feature": "audio_x_noise",
+        "p11_coef": -0.5122,
+        "p10_coef": 0.5508
+      },
+      {
+        "feature": "camera_x_obstruction",
+        "p11_coef": -0.5682,
+        "p10_coef": 0.511
+      },
+      {
+        "feature": "effort_x_suitability",
+        "p11_coef": 0.2728,
+        "p10_coef": 0.1056
+      }
+    ]
+  },
+  "conditional_independence_check": {
+    "assumption_statement": "Conditioned on true occupancy z_isw in {0,1} and survey covariates x_iswr, replicate detections y_iswr are modeled as independent Bernoulli(p11_r if z=1 else p10_r) trials.",
+    "n_cal_site_species_wave_groups": 2400,
+    "mean_replicates_per_group": 10.89,
+    "pearson_chi2_dispersion": 1.0815,
+    "approx_intraclass_residual_corr": 0.0082,
+    "passes_practical_independence": true
+  },
+  "trend_classification_eval": {
+    "n_site_species": 600,
+    "labels": [
+      "LOSS",
+      "STABLE",
+      "GAIN"
+    ],
+    "bayes_accuracy": 0.7667,
+    "naive_accuracy": 0.5383,
+    "bayes_confusion_matrix": [
+      [
+        73,
+        42,
+        0
+      ],
+      [
+        36,
+        343,
+        26
+      ],
+      [
+        0,
+        36,
+        44
+      ]
+    ],
+    "naive_confusion_matrix": [
+      [
+        78,
+        29,
+        8
+      ],
+      [
+        102,
+        183,
+        120
+      ],
+      [
+        4,
+        14,
+        62
+      ]
+    ],
+    "per_class": {
+      "LOSS": {
+        "n_true": 115,
+        "bayes_precision": 0.6697,
+        "bayes_recall": 0.6348,
+        "bayes_f1": 0.6518,
+        "naive_precision": 0.4239,
+        "naive_recall": 0.6783,
+        "naive_f1": 0.5217
+      },
+      "STABLE": {
+        "n_true": 405,
+        "bayes_precision": 0.8147,
+        "bayes_recall": 0.8469,
+        "bayes_f1": 0.8305,
+        "naive_precision": 0.8097,
+        "naive_recall": 0.4519,
+        "naive_f1": 0.58
+      },
+      "GAIN": {
+        "n_true": 80,
+        "bayes_precision": 0.6286,
+        "bayes_recall": 0.55,
+        "bayes_f1": 0.5867,
+        "naive_precision": 0.3263,
+        "naive_recall": 0.775,
+        "naive_f1": 0.4593
+      }
+    },
+    "five_class_counts_on_cal": {
+      "STABLE": 206,
+      "FALSE_INCREASE": 124,
+      "GENUINE_LOSS": 109,
+      "GHOST_DECLINE": 91,
+      "GENUINE_GAIN": 70
+    },
+    "artifact_diagnostics": {
+      "ghost_decline_count": 91,
+      "ghost_decline_true_stable_share": 0.8022,
+      "false_increase_count": 124,
+      "false_increase_true_non_gain_share": 0.8387,
+      "masked_by_fp_count": 2,
+      "masked_by_fp_true_loss_share": 0.5
+    }
+  },
+  "optimizer_pseudo_blind_eval": {
+    "n_cal_sites": 60,
+    "total_true_losses_in_cal": 115,
+    "total_weighted_losses_in_cal": 278.0,
+    "milp_posterior": {
+      "n_sites": 18,
+      "true_losses_captured": 39,
+      "true_loss_capture_share": 0.3391,
+      "weighted_loss_capture_share": 0.3489,
+      "flagged_loss_precision_on_selected": 0.6
+    },
+    "greedy_posterior": {
+      "n_sites": 18,
+      "true_losses_captured": 39,
+      "true_loss_capture_share": 0.3391,
+      "weighted_loss_capture_share": 0.3489,
+      "flagged_loss_precision_on_selected": 0.6
+    },
+    "naive_trend_milp": {
+      "n_sites": 16,
+      "true_losses_captured": 41,
+      "true_loss_capture_share": 0.3565,
+      "weighted_loss_capture_share": 0.3741,
+      "flagged_loss_precision_on_selected": 0.4839
+    },
+    "random_feasible_mean": {
+      "true_loss_capture_share": 0.1666,
+      "weighted_loss_capture_share": 0.1674,
+      "std_capture_share": 0.0393
+    }
+  },
+  "epistemic_note": "All occupancy estimates, credible intervals, trend classifications, and driver attributions reflect probabilistic model estimates and observed covariate associations rather than confirmed causal proof."
+}

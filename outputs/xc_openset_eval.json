@@ -1,0 +1,345 @@
+{
+  "available": true,
+  "timestamp_utc": "2026-12-20T03:57:08+00:00",
+  "source": "Xeno-canto API v3 (CC-no-ND India wildlife bird cohort, real recordings, simulated=False)",
+  "total_recordings": 84,
+  "species_counts": {
+    "white_cheeked_barbet": 14,
+    "coppersmith_barbet": 14,
+    "red_whiskered_bulbul": 14,
+    "red_vented_bulbul": 14,
+    "common_tailorbird": 14,
+    "asian_koel": 14
+  },
+  "n_held_out_sets": 4,
+  "threshold_selection_note": "Thresholds calibrated strictly on per-set calib splits targeting 90% known recall; scorer methods fixed by config (mahalanobis+knn) with zero test leakage.",
+  "pretrained_encoder_disclosure": "Backbone audio encoder (laion/clap-htsat-unfused) and BirdNET 3.0 were pretrained on large public audio archives that likely contain many of these Indian bird species. Held-out taxa remain strictly excluded from downstream classifiers, temperature scaling, thresholds, and Mahalanobis/kNN memory banks.",
+  "summary": {
+    "auroc": {
+      "mean": 0.6777,
+      "std": 0.1007,
+      "min": 0.6038,
+      "max": 0.8504
+    },
+    "aupr": {
+      "mean": 0.7867,
+      "std": 0.0687,
+      "min": 0.7305,
+      "max": 0.9031
+    },
+    "fpr_at_95_tpr": {
+      "mean": 0.9062,
+      "std": 0.1288,
+      "min": 0.6875,
+      "max": 1.0
+    },
+    "unknown_detection_at_90_known_recall": {
+      "mean": 0.2946,
+      "std": 0.2543,
+      "min": 0.0357,
+      "max": 0.7143
+    },
+    "known_false_rejection_rate": {
+      "mean": 0.0938,
+      "std": 0.0699,
+      "min": 0.0,
+      "max": 0.1875
+    },
+    "known_closed_set_acc": {
+      "mean": 0.6562,
+      "std": 0.1562,
+      "min": 0.4375,
+      "max": 0.875
+    }
+  },
+  "runs": [
+    {
+      "set_name": "set_1_sister_barbet_and_koel",
+      "family_pair_note": "Megalaimidae sister split: Psilopogon haemacephalus withheld while P. viridis stays in training set.",
+      "known_species": [
+        "common_tailorbird",
+        "red_vented_bulbul",
+        "red_whiskered_bulbul",
+        "white_cheeked_barbet"
+      ],
+      "withheld_species": [
+        "asian_koel",
+        "coppersmith_barbet"
+      ],
+      "sample_sizes": {
+        "n_train": 28,
+        "n_calib": 12,
+        "n_test_known": 16,
+        "n_test_unknown": 28,
+        "low_n_indicative": true
+      },
+      "selected_methods": [
+        "mahalanobis",
+        "knn"
+      ],
+      "target_known_recall_calib": 0.9,
+      "calib_threshold": 1.0047,
+      "known_closed_set_acc": 0.4375,
+      "known_closed_set_macro_f1": 0.4375,
+      "auroc": 0.8504,
+      "auroc_ci95": [
+        0.7072,
+        0.9502
+      ],
+      "aupr": 0.9031,
+      "aupr_ci95": [
+        0.8136,
+        0.9765
+      ],
+      "fpr_at_95_tpr": 0.6875,
+      "unknown_detection_at_90_known_recall": 0.7143,
+      "unknown_detection_ci95": [
+        0.5357,
+        0.8571
+      ],
+      "known_false_rejection_rate": 0.1875,
+      "known_false_rejection_ci95": [
+        0.0,
+        0.375
+      ],
+      "per_method": {
+        "msp": {
+          "auroc": 0.4263,
+          "aupr": 0.5967,
+          "fpr_at_95_tpr": 0.875
+        },
+        "energy": {
+          "auroc": 0.3438,
+          "aupr": 0.5661,
+          "fpr_at_95_tpr": 0.875
+        },
+        "knn": {
+          "auroc": 0.8705,
+          "aupr": 0.9102,
+          "fpr_at_95_tpr": 0.3125
+        },
+        "mahalanobis": {
+          "auroc": 0.808,
+          "aupr": 0.8764,
+          "fpr_at_95_tpr": 0.75
+        }
+      }
+    },
+    {
+      "set_name": "set_2_sister_bulbul_and_barbet",
+      "family_pair_note": "Dual family sister split: Pycnonotus cafer withheld (P. jocosus known) & P. viridis withheld (P. haemacephalus known).",
+      "known_species": [
+        "asian_koel",
+        "common_tailorbird",
+        "coppersmith_barbet",
+        "red_whiskered_bulbul"
+      ],
+      "withheld_species": [
+        "red_vented_bulbul",
+        "white_cheeked_barbet"
+      ],
+      "sample_sizes": {
+        "n_train": 28,
+        "n_calib": 12,
+        "n_test_known": 16,
+        "n_test_unknown": 28,
+        "low_n_indicative": true
+      },
+      "selected_methods": [
+        "mahalanobis",
+        "knn"
+      ],
+      "target_known_recall_calib": 0.9,
+      "calib_threshold": 1.0212,
+      "known_closed_set_acc": 0.875,
+      "known_closed_set_macro_f1": 0.8786,
+      "auroc": 0.6138,
+      "auroc_ci95": [
+        0.4423,
+        0.7758
+      ],
+      "aupr": 0.7433,
+      "aupr_ci95": [
+        0.5754,
+        0.8925
+      ],
+      "fpr_at_95_tpr": 1.0,
+      "unknown_detection_at_90_known_recall": 0.1786,
+      "unknown_detection_ci95": [
+        0.0357,
+        0.3214
+      ],
+      "known_false_rejection_rate": 0.125,
+      "known_false_rejection_ci95": [
+        0.0,
+        0.3125
+      ],
+      "per_method": {
+        "msp": {
+          "auroc": 0.7522,
+          "aupr": 0.8057,
+          "fpr_at_95_tpr": 0.625
+        },
+        "energy": {
+          "auroc": 0.7567,
+          "aupr": 0.8135,
+          "fpr_at_95_tpr": 0.6875
+        },
+        "knn": {
+          "auroc": 0.558,
+          "aupr": 0.7296,
+          "fpr_at_95_tpr": 0.9375
+        },
+        "mahalanobis": {
+          "auroc": 0.6964,
+          "aupr": 0.7857,
+          "fpr_at_95_tpr": 0.875
+        }
+      }
+    },
+    {
+      "set_name": "set_3_sister_bulbul_jocosus_and_koel",
+      "family_pair_note": "Pycnonotidae sister split: Pycnonotus jocosus withheld while P. cafer stays in training set.",
+      "known_species": [
+        "common_tailorbird",
+        "coppersmith_barbet",
+        "red_vented_bulbul",
+        "white_cheeked_barbet"
+      ],
+      "withheld_species": [
+        "asian_koel",
+        "red_whiskered_bulbul"
+      ],
+      "sample_sizes": {
+        "n_train": 28,
+        "n_calib": 12,
+        "n_test_known": 16,
+        "n_test_unknown": 28,
+        "low_n_indicative": true
+      },
+      "selected_methods": [
+        "mahalanobis",
+        "knn"
+      ],
+      "target_known_recall_calib": 0.9,
+      "calib_threshold": 1.3858,
+      "known_closed_set_acc": 0.6875,
+      "known_closed_set_macro_f1": 0.6865,
+      "auroc": 0.6429,
+      "auroc_ci95": [
+        0.4768,
+        0.7973
+      ],
+      "aupr": 0.7698,
+      "aupr_ci95": [
+        0.6124,
+        0.9081
+      ],
+      "fpr_at_95_tpr": 0.9375,
+      "unknown_detection_at_90_known_recall": 0.0357,
+      "unknown_detection_ci95": [
+        0.0,
+        0.1071
+      ],
+      "known_false_rejection_rate": 0.0,
+      "known_false_rejection_ci95": [
+        0.0,
+        0.0
+      ],
+      "per_method": {
+        "msp": {
+          "auroc": 0.3661,
+          "aupr": 0.554,
+          "fpr_at_95_tpr": 0.9375
+        },
+        "energy": {
+          "auroc": 0.3728,
+          "aupr": 0.5721,
+          "fpr_at_95_tpr": 0.9375
+        },
+        "knn": {
+          "auroc": 0.6518,
+          "aupr": 0.7766,
+          "fpr_at_95_tpr": 0.6875
+        },
+        "mahalanobis": {
+          "auroc": 0.5893,
+          "aupr": 0.7493,
+          "fpr_at_95_tpr": 1.0
+        }
+      }
+    },
+    {
+      "set_name": "set_4_passerine_and_barbet_trio",
+      "family_pair_note": "3-species multi-family holdout including Megalaimidae sister species.",
+      "known_species": [
+        "asian_koel",
+        "red_vented_bulbul",
+        "red_whiskered_bulbul",
+        "white_cheeked_barbet"
+      ],
+      "withheld_species": [
+        "common_tailorbird",
+        "coppersmith_barbet"
+      ],
+      "sample_sizes": {
+        "n_train": 28,
+        "n_calib": 12,
+        "n_test_known": 16,
+        "n_test_unknown": 28,
+        "low_n_indicative": true
+      },
+      "selected_methods": [
+        "mahalanobis",
+        "knn"
+      ],
+      "target_known_recall_calib": 0.9,
+      "calib_threshold": 1.1655,
+      "known_closed_set_acc": 0.625,
+      "known_closed_set_macro_f1": 0.6107,
+      "auroc": 0.6038,
+      "auroc_ci95": [
+        0.4296,
+        0.7848
+      ],
+      "aupr": 0.7305,
+      "aupr_ci95": [
+        0.5545,
+        0.8928
+      ],
+      "fpr_at_95_tpr": 1.0,
+      "unknown_detection_at_90_known_recall": 0.25,
+      "unknown_detection_ci95": [
+        0.1071,
+        0.4286
+      ],
+      "known_false_rejection_rate": 0.0625,
+      "known_false_rejection_ci95": [
+        0.0,
+        0.1875
+      ],
+      "per_method": {
+        "msp": {
+          "auroc": 0.7701,
+          "aupr": 0.8334,
+          "fpr_at_95_tpr": 0.5
+        },
+        "energy": {
+          "auroc": 0.7522,
+          "aupr": 0.8341,
+          "fpr_at_95_tpr": 0.625
+        },
+        "knn": {
+          "auroc": 0.6094,
+          "aupr": 0.7423,
+          "fpr_at_95_tpr": 1.0
+        },
+        "mahalanobis": {
+          "auroc": 0.6473,
+          "aupr": 0.7642,
+          "fpr_at_95_tpr": 0.875
+        }
+      }
+    }
+  ]
+}

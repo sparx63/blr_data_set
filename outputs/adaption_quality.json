@@ -1,0 +1,16 @@
+{
+  "mode": "live_succeeded",
+  "dataset_id": "3c2ad452-09b2-458c-9f8c-2448fc8d7881",
+  "run_id": "dataset-6c82b6a4-b3f8-4146-9478-4ee883aecc02-1797711805323",
+  "row_count": 15,
+  "eval_status": "succeeded",
+  "score_before": 4.0,
+  "score_after": 7.7,
+  "grade_before": "D",
+  "grade_after": "B",
+  "improvement_percent": 92.5,
+  "updated_at": "2026-12-20T01:04:39.913000+00:00",
+  "result_link": "https://adaptionlabs.ai/app/datasets/3c2ad452-09b2-458c-9f8c-2448fc8d7881",
+  "latest_twist_dataset_id": "b7ea83f1-bdc2-4f29-8d10-b201bacb53fb",
+  "note": "Recorded on 20 Dec in our usage log; the evaluation endpoint no longer returns it (404 on 2026-12-23 re-query)."
+}

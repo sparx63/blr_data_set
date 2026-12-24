@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Beyond the Canopy — Investigation Report</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #020617; color: #e2e8f0; margin: 0; padding: 28px; line-height: 1.55; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    h1, h2 { color: #f8fafc; margin-top: 28px; }
+    .callout { background: #1e293b; border-left: 4px solid #f59e0b; padding: 14px 18px; border-radius: 8px; margin: 16px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 16px 0; }
+    .kpi { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; }
+    .kpi .val { font-size: 24px; font-weight: 700; color: #38bdf8; }
+    .kpi .lbl { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: .04em; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; background: #0f172a; border-radius: 8px; overflow: hidden; }
+    th, td { border-bottom: 1px solid #1e293b; padding: 9px 10px; text-align: left; vertical-align: top; }
+    th { background: #1e293b; color: #cbd5e1; font-weight: 600; }
+    code { background: #1e293b; padding: 2px 5px; border-radius: 4px; color: #f8fafc; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .badge.promoted { background: #14532d; color: #86efac; }
+    .badge.candidate { background: #78350f; color: #fde68a; }
+    .badge.sim { background: #7c2d12; color: #fed7aa; }
+    .badge.proxy { background: #1e293b; color: #cbd5e1; border: 1px solid #475569; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Beyond the Canopy — Automated Investigation Report</h1>
+    <p>Generated <code>2026-12-23T17:24:04+00:00</code> | Run <code>r2_20261223_082829</code></p>
+    <div class="callout">
+      <strong>Potential Discoveries Only (Not Confirmed Species):</strong> Every flagged observation, cluster, and promoted <code>UNKNOWN-*</code> entry is a statistical novelty candidate awaiting taxonomist confirmation. MODIS satellite telemetry describes habitat context only (<code>can_detect_animals: false</code>).
+    </div>
+    <div class="grid">
+      <div class="kpi"><div class="val">0.6279 &rarr; 0.6279</div><div class="lbl">Primary Old Strict Acc (Drop 0.0)</div></div>
+      <div class="kpi"><div class="val">0.8493 / 1.0</div><div class="lbl">3-Split Held-Out Rec Recall / Prec (ARI 0.7467)</div></div>
+      <div class="kpi"><div class="val">0 / 43</div><div class="lbl">New-Class Intrusion (Old Test)</div></div>
+      <div class="kpi"><div class="val">0.0102s vs 1.049s</div><div class="lbl">Measured Proto Fit vs Full Head Retrain</div></div>
+      <div class="kpi"><div class="val">5 / 30</div><div class="lbl">Simulated Pairs / Synthetic Text Rows</div></div>
+    </div>
+
+    <h2>Reconciled Accuracy Definitions (<code>n=43</code>)</h2>
+    <p>0.6279 (audio 0.6087 n=23, image 0.6500 n=20) is strict end-to-end gated accuracy requiring state==&#x27;known&#x27; &amp; exact species match on test_known (n=43, excluding PAIR_conflict_dog_cat). 0.7674 (Stage 4 drop_modality.full / API known_accuracy) counted outcome.candidate on ambiguous/potential_unknown observations whose top species matched truth. 0.8605 (audio 1.0000, image 0.7000) is raw ungated closed-set classifier accuracy ignoring both biological gates and open-set thresholds.</p>
+
+    <h2>Cluster &amp; Modality Visualizations</h2>
+    <svg viewBox="0 0 640 214" width="100%" height="214" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a;border-radius:10px;padding:8px;margin:8px 0;">
+<text x="16" y="24" fill="#e2e8f0" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Unknown Registry Cluster Recurrence (Count)</text>
+<text x="16" y="56" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">UNKNOWN-AUD-02 (promoted)</text>
+<rect x="220" y="44" width="340" height="16" rx="4" fill="#22c55e" />
+<text x="568" y="56" fill="#f8fafc" font-size="12" font-family="monospace">15.000</text>
+<text x="16" y="88" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">UNKNOWN-AUD-01 (promoted)</text>
+<rect x="220" y="76" width="272" height="16" rx="4" fill="#22c55e" />
+<text x="500" y="88" fill="#f8fafc" font-size="12" font-family="monospace">12.000</text>
+<text x="16" y="120" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">UNKNOWN-AUD-03 (candidate)</text>
+<rect x="220" y="108" width="249" height="16" rx="4" fill="#f59e0b" />
+<text x="477" y="120" fill="#f8fafc" font-size="12" font-family="monospace">11.000</text>
+<text x="16" y="152" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">UNKNOWN-IMG-02 (candidate)</text>
+<rect x="220" y="140" width="68" height="16" rx="4" fill="#f59e0b" />
+<text x="296" y="152" fill="#f8fafc" font-size="12" font-family="monospace">3.000</text>
+<text x="16" y="184" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">UNKNOWN-IMG-01 (candidate)</text>
+<rect x="220" y="172" width="45" height="16" rx="4" fill="#f59e0b" />
+<text x="273" y="184" fill="#f8fafc" font-size="12" font-family="monospace">2.000</text>
+</svg>
+    <svg viewBox="0 0 640 214" width="100%" height="214" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a;border-radius:10px;padding:8px;margin:8px 0;">
+<text x="16" y="24" fill="#e2e8f0" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Unknown Registry Cosine Coherence (0-1)</text>
+<text x="16" y="56" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">UNKNOWN-AUD-02 coherence</text>
+<rect x="220" y="44" width="288" height="16" rx="4" fill="#38bdf8" />
+<text x="516" y="56" fill="#f8fafc" font-size="12" font-family="monospace">0.846</text>
+<text x="16" y="88" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">UNKNOWN-AUD-01 coherence</text>
+<rect x="220" y="76" width="266" height="16" rx="4" fill="#38bdf8" />
+<text x="494" y="88" fill="#f8fafc" font-size="12" font-family="monospace">0.781</text>
+<text x="16" y="120" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">UNKNOWN-AUD-03 coherence</text>
+<rect x="220" y="108" width="231" height="16" rx="4" fill="#38bdf8" />
+<text x="459" y="120" fill="#f8fafc" font-size="12" font-family="monospace">0.679</text>
+<text x="16" y="152" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">UNKNOWN-IMG-02 coherence</text>
+<rect x="220" y="140" width="277" height="16" rx="4" fill="#c084fc" />
+<text x="505" y="152" fill="#f8fafc" font-size="12" font-family="monospace">0.815</text>
+<text x="16" y="184" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">UNKNOWN-IMG-01 coherence</text>
+<rect x="220" y="172" width="273" height="16" rx="4" fill="#c084fc" />
+<text x="501" y="184" fill="#f8fafc" font-size="12" font-family="monospace">0.804</text>
+</svg>
+    <svg viewBox="0 0 640 146" width="100%" height="146" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a;border-radius:10px;padding:8px;margin:8px 0;">
+<text x="16" y="24" fill="#e2e8f0" font-size="14" font-weight="700" font-family="system-ui,sans-serif">Modality Coverage Across Working Observations</text>
+<text x="16" y="56" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">Audio-only obs</text>
+<rect x="220" y="44" width="340" height="16" rx="4" fill="#38bdf8" />
+<text x="568" y="56" fill="#f8fafc" font-size="12" font-family="monospace">363.000</text>
+<text x="16" y="88" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">Image-only obs</text>
+<rect x="220" y="76" width="164" height="16" rx="4" fill="#c084fc" />
+<text x="392" y="88" fill="#f8fafc" font-size="12" font-family="monospace">175.000</text>
+<text x="16" y="120" fill="#cbd5e1" font-size="12" font-family="system-ui,sans-serif">Paired [SIMULATED]</text>
+<rect x="220" y="108" width="5" height="16" rx="4" fill="#f59e0b" />
+<text x="233" y="120" fill="#f8fafc" font-size="12" font-family="monospace">5.000</text>
+</svg>
+
+    <h2>Unknown Candidate Registry</h2>
+    <table>
+      <thead><tr><th>Unknown ID</th><th>Cluster</th><th>Modality</th><th>Status</th><th>Recurrence</th><th>Coherence</th><th>Stability ARI</th><th>Bio Share</th><th>Artefact</th><th>Nearest Known</th><th>Disclaimer</th></tr></thead>
+      <tbody><tr><td><code>UNKNOWN-AUD-02</code></td><td><code>aud_1</code></td><td>audio</td><td><span class='badge promoted'>promoted</span></td><td>15</td><td>0.846</td><td>0.899</td><td>1.00</td><td>False</td><td>pig (0.4445)</td><td>Potential discovery, unconfirmed</td></tr>
+<tr><td><code>UNKNOWN-AUD-01</code></td><td><code>aud_0</code></td><td>audio</td><td><span class='badge promoted'>promoted</span></td><td>12</td><td>0.781</td><td>0.899</td><td>1.00</td><td>False</td><td>cow (0.1439)</td><td>Potential discovery, unconfirmed</td></tr>
+<tr><td><code>UNKNOWN-AUD-03</code></td><td><code>aud_2</code></td><td>audio</td><td><span class='badge candidate'>candidate</span></td><td>11</td><td>0.679</td><td>0.899</td><td>1.00</td><td>False</td><td>insects (0.3969)</td><td>Potential discovery, unconfirmed</td></tr>
+<tr><td><code>UNKNOWN-IMG-02</code></td><td><code>img_1</code></td><td>image</td><td><span class='badge candidate'>candidate</span></td><td>3</td><td>0.815</td><td>0.689</td><td>1.00</td><td>False</td><td>bird (0.0825)</td><td>Potential discovery, unconfirmed</td></tr>
+<tr><td><code>UNKNOWN-IMG-01</code></td><td><code>img_0</code></td><td>image</td><td><span class='badge candidate'>candidate</span></td><td>2</td><td>0.804</td><td>0.689</td><td>1.00</td><td>False</td><td>dog (0.1147)</td><td>Potential discovery, unconfirmed</td></tr></tbody>
+    </table>
+
+    <h2>Top-Ranked Potential Discovery Candidates</h2>
+    <table>
+      <thead><tr><th>#</th><th>Obs ID</th><th>Site</th><th>State</th><th>Priority</th><th>Key Numeric Evidence</th></tr></thead>
+      <tbody><tr><td>1</td><td><code>AUD_1-15689-A-4</code></td><td>Sigur <span class='badge proxy'>PROXY SITE LABEL</span></td><td><code>potential_unknown</code></td><td><strong>0.814</strong></td><td>[FOR potential_unknown] Rank-averaged novelty (mahalanobis, knn) = 3.164 exceeds calib threshold 1.208 (band +/-0.15). ; [FOR animal vocalization] Audio gate passed: p_noise=0.11, quality=1.00, wind_burst=0.01, duration=5.0s (3 windows).</td></tr>
+<tr><td>2</td><td><code>AUD_1-15689-B-4</code></td><td>Avalanche <span class='badge proxy'>PROXY SITE LABEL</span></td><td><code>potential_unknown</code></td><td><strong>0.814</strong></td><td>[FOR potential_unknown] Rank-averaged novelty (mahalanobis, knn) = 3.135 exceeds calib threshold 1.208 (band +/-0.15). ; [FOR animal vocalization] Audio gate passed: p_noise=0.17, quality=1.00, wind_burst=0.00, duration=5.0s (3 windows).</td></tr>
+<tr><td>3</td><td><code>AUD_2-52085-B-4</code></td><td>Avalanche <span class='badge proxy'>PROXY SITE LABEL</span></td><td><code>potential_unknown</code></td><td><strong>0.814</strong></td><td>[FOR potential_unknown] Rank-averaged novelty (mahalanobis, knn) = 2.897 exceeds calib threshold 1.208 (band +/-0.15). ; [FOR animal vocalization] Audio gate passed: p_noise=0.06, quality=1.00, wind_burst=0.00, duration=5.0s (3 windows).</td></tr>
+<tr><td>4</td><td><code>AUD_2-52085-A-4</code></td><td>Avalanche <span class='badge proxy'>PROXY SITE LABEL</span></td><td><code>potential_unknown</code></td><td><strong>0.814</strong></td><td>[FOR potential_unknown] Rank-averaged novelty (mahalanobis, knn) = 2.924 exceeds calib threshold 1.208 (band +/-0.15). ; [FOR animal vocalization] Audio gate passed: p_noise=0.04, quality=1.00, wind_burst=0.01, duration=5.0s (3 windows).</td></tr>
+<tr><td>5</td><td><code>AUD_2-32515-D-4</code></td><td>Ooty_Shola <span class='badge proxy'>PROXY SITE LABEL</span></td><td><code>potential_unknown</code></td><td><strong>0.809</strong></td><td>[FOR potential_unknown] Rank-averaged novelty (mahalanobis, knn) = 3.052 exceeds calib threshold 1.208 (band +/-0.15). ; [FOR animal vocalization] Audio gate passed: p_noise=0.05, quality=0.97, wind_burst=0.01, duration=5.0s (3 windows).</td></tr>
+<tr><td>6</td><td><code>AUD_2-119161-A-8</code></td><td>Pykara <span class='badge proxy'>PROXY SITE LABEL</span></td><td><code>potential_unknown</code></td><td><strong>0.805</strong></td><td>[FOR potential_unknown] Rank-averaged novelty (mahalanobis, knn) = 2.614 exceeds calib threshold 1.208 (band +/-0.15). ; [FOR animal vocalization] Audio gate passed: p_noise=0.33, quality=0.99, wind_burst=0.00, duration=5.0s (3 windows).</td></tr>
+<tr><td>7</td><td><code>AUD_2-32515-A-4</code></td><td>Ooty_Shola <span class='badge proxy'>PROXY SITE LABEL</span></td><td><code>potential_unknown</code></td><td><strong>0.793</strong></td><td>[FOR potential_unknown] Rank-averaged novelty (mahalanobis, knn) = 2.926 exceeds calib threshold 1.208 (band +/-0.15). ; [FOR animal vocalization] Audio gate passed: p_noise=0.23, quality=0.86, wind_burst=0.00, duration=5.0s (3 windows).</td></tr>
+<tr><td>8</td><td><code>AUD_2-32515-C-4</code></td><td>Avalanche <span class='badge proxy'>PROXY SITE LABEL</span></td><td><code>potential_unknown</code></td><td><strong>0.786</strong></td><td>[FOR potential_unknown] Rank-averaged novelty (mahalanobis, knn) = 3.001 exceeds calib threshold 1.208 (band +/-0.15). ; [FOR animal vocalization] Audio gate passed: p_noise=0.08, quality=0.81, wind_burst=0.19, duration=5.0s (3 windows).</td></tr>
+<tr><td>9</td><td><code>AUD_2-125821-A-13</code></td><td>Coonoor <span class='badge proxy'>PROXY SITE LABEL</span></td><td><code>potential_unknown</code></td><td><strong>0.782</strong></td><td>[FOR potential_unknown] Rank-averaged novelty (mahalanobis, knn) = 2.997 exceeds calib threshold 1.208 (band +/-0.15). ; [FOR animal vocalization] Audio gate passed: p_noise=0.07, quality=0.92, wind_burst=0.00, duration=5.0s (3 windows).</td></tr>
+<tr><td>10</td><td><code>AUD_1-18755-A-4</code></td><td>Mudumalai <span class='badge proxy'>PROXY SITE LABEL</span></td><td><code>potential_unknown</code></td><td><strong>0.781</strong></td><td>[FOR potential_unknown] Rank-averaged novelty (mahalanobis, knn) = 2.345 exceeds calib threshold 1.208 (band +/-0.15). ; [FOR animal vocalization] Audio gate passed: p_noise=0.16, quality=0.84, wind_burst=0.02, duration=5.0s (3 windows).</td></tr></tbody>
+    </table>
+
+    <h2>Provenance &amp; Simulated Data Audit</h2>
+    <p><strong>Xeno-canto recordings (real, <code>simulated=false</code>):</strong> <code>42</code> (Real CC-no-ND recordings from Xeno-canto API v3 across 3 novel Western Ghats taxa (n=30) + 2 wild variant reference taxa (n=12); zero reference overlap.) |
+       <strong>Simulated degradations &amp; empty frames <span class='badge sim'>SIMULATED</span>:</strong> <code>20</code> |
+       <strong>Simulated overlaps <span class='badge sim'>SIMULATED</span>:</strong> <code>6</code> |
+       <strong>Simulated conflicting metadata <span class='badge sim'>SIMULATED</span>:</strong> <code>2</code> |
+       <strong>Synthetic text metadata rows:</strong> <code>30</code>.</p>
+    <table>
+      <thead><tr><th>Simulated Pair Obs ID</th><th>State</th><th>Site</th><th>Provenance Note</th></tr></thead>
+      <tbody><tr><td><code>PAIR_dog_00</code> <span class='badge sim'>SIMULATED</span></td><td>known</td><td>Pykara</td><td>explicit_link_id:PAIR_dog_00</td></tr>
+<tr><td><code>PAIR_dog_01</code> <span class='badge sim'>SIMULATED</span></td><td>known</td><td>Mudumalai</td><td>explicit_link_id:PAIR_dog_01</td></tr>
+<tr><td><code>PAIR_conflict_dog_cat</code> <span class='badge sim'>SIMULATED</span></td><td>known</td><td>Mudumalai</td><td>explicit_link_id:PAIR_conflict_dog_cat</td></tr>
+<tr><td><code>PAIR_cat_00</code> <span class='badge sim'>SIMULATED</span></td><td>known</td><td>Ooty_Shola</td><td>explicit_link_id:PAIR_cat_00</td></tr>
+<tr><td><code>PAIR_cat_01</code> <span class='badge sim'>SIMULATED</span></td><td>known</td><td>Coonoor</td><td>explicit_link_id:PAIR_cat_01</td></tr></tbody>
+    </table>
+
+    <h2>Adaption AI &amp; Limitations</h2>
+    <p>Adaption schema adaptation status: <code>succeeded</code> | Manifest completeness: <code>1.0</code>.</p>
+    <ul>
+      <li>Small sample warning: metrics with <code>n &lt; 30</code> are marked low-n, indicative.</li>
+      <li>Upstream pretrained encoders may have seen withheld proxy taxa; species remain strictly withheld from downstream heads, priors, thresholds, and incremental prototypes.</li>
+      <li>Full backbone extraction runtime (<code>1320.0 s</code>) is an ESTIMATE; incremental fit (<code>0.0102 s</code>) and full head retrain (<code>1.049 s</code>) were directly measured on CPU.</li>
+    </ul>
+  </div>
+</body>
+</html>

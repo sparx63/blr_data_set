@@ -1,0 +1,101 @@
+{
+  "raw_row_counts": {
+    "sites": 120,
+    "species": 10,
+    "habitat_by_wave": 492,
+    "surveys": 5864,
+    "detector_outputs": 58637,
+    "reference_occupancy": 2400
+  },
+  "normalisations": {
+    "sites_site_id_changed": 0,
+    "sites_region_changed": 0,
+    "species_id_changed": 0,
+    "species_guild_changed": 0,
+    "surveys_survey_id_changed": 103,
+    "surveys_site_id_changed": 100,
+    "surveys_wave_changed": 88,
+    "surveys_modality_changed": 89,
+    "surveys_firmware_changed": 113,
+    "surveys_time_of_day_changed": 55,
+    "surveys_id_component_mismatches": 0,
+    "habitat_site_id_changed": 16,
+    "habitat_wave_changed": 9,
+    "detector_survey_id_changed": 667,
+    "detector_species_id_changed": 728
+  },
+  "deduplication": {
+    "sites_exact_dropped": 0,
+    "species_exact_dropped": 0,
+    "reference_exact_dropped": 0,
+    "surveys_exact_dropped": 104,
+    "surveys_key_dropped": 0,
+    "habitat_exact_dropped": 12,
+    "habitat_key_dropped": 0,
+    "detector_exact_dropped": 1037,
+    "detector_key_dropped": 0,
+    "total_rows_dropped": 1153
+  },
+  "parsing_and_missing": {
+    "reported_detection": {
+      "mapped_true_str_to_1": 31,
+      "mapped_false_str_to_0": 182,
+      "kept_1": 8380,
+      "kept_0": 45245,
+      "blanks_or_na_to_missing": 4799,
+      "unrecognized_to_missing": 0
+    },
+    "model_score": {
+      "percent_strings_converted": 263,
+      "blanks_or_na_to_missing": 5184,
+      "out_of_range_set_missing": 200,
+      "unparseable_to_missing": 0,
+      "valid_parsed": 53253
+    },
+    "event_count": {
+      "blanks_or_na_to_missing": 4788,
+      "negative_set_missing": 138,
+      "unparseable_to_missing": 0,
+      "valid_parsed": 53711
+    },
+    "habitat_imputation": {
+      "imputed_cells_by_column": {
+        "canopy_fraction": 6,
+        "fragmentation": 14,
+        "disturbance_index": 10,
+        "water_availability": 14
+      },
+      "total_cells_imputed": 44,
+      "rows_with_any_imputation": 42,
+      "imputation_method": "within_site_linear_interpolation_with_CAL_only_median_fallback"
+    }
+  },
+  "effort_and_suspect": {
+    "surveys_total_clean": 5760,
+    "surveys_usable": 5241,
+    "surveys_did_not_run_excluded": 519,
+    "active_minutes_negative_clipped_to_0": 19,
+    "active_minutes_exceeded_scheduled_clipped_to_1": 15,
+    "detector_rows_on_unrun_surveys_excluded": 5190,
+    "suspect_detections_on_unrun_surveys": 130
+  },
+  "join_checks": {
+    "detector_rows_missing_survey_id": 0,
+    "detector_rows_missing_species_id": 0,
+    "surveys_missing_site_id": 0,
+    "survey_site_wave_missing_habitat": 0,
+    "joins_zero_loss_verified": true
+  },
+  "final_row_counts": {
+    "sites": 120,
+    "cal_sites": 60,
+    "blind_sites": 60,
+    "species": 10,
+    "habitat_by_wave": 480,
+    "surveys": 5760,
+    "usable_surveys": 5241,
+    "detector_outputs": 57600,
+    "usable_detector_rows": 52410,
+    "reference_occupancy": 2400
+  }
+}

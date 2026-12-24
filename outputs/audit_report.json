@@ -1,0 +1,235 @@
+{
+  "is_proxy_data": true,
+  "dataset_label": "PROXY_PUBLIC_PACK (ESC-50 + Caltech Camera Traps)",
+  "total_candidate_rows": 548,
+  "modality_summary": {
+    "audio": {
+      "count": 368,
+      "readable": 368,
+      "corrupt_count": 0,
+      "corrupt_files": [],
+      "sample_rates": {
+        "44100": 368
+      },
+      "channels": {
+        "1": 368
+      },
+      "duration_s": {
+        "min": 5.0,
+        "median": 5.0,
+        "max": 5.0,
+        "mean": 5.0
+      },
+      "rms": {
+        "min": 0.0036,
+        "median": 0.0908,
+        "max": 0.5698,
+        "mean": 0.1125
+      },
+      "silent_audio_count": 2,
+      "silent_audio_files": [
+        "audio/1-47819-C-5.wav",
+        "audio/1-80841-A-13.wav"
+      ]
+    },
+    "image": {
+      "count": 180,
+      "readable": 180,
+      "corrupt_count": 0,
+      "corrupt_files": [],
+      "top_resolutions": {
+        "2048x1494": 170,
+        "2048x1536": 4,
+        "2560x1920": 3,
+        "800x584": 3
+      },
+      "blur_var": {
+        "min": 86.35,
+        "median": 330.815,
+        "max": 7776.1,
+        "mean": 497.7485
+      },
+      "mean_brightness": {
+        "min": 17.31,
+        "median": 90.53,
+        "max": 152.37,
+        "mean": 88.2047
+      },
+      "all_black_count": 0,
+      "all_black_files": [],
+      "all_white_count": 0,
+      "all_white_files": []
+    },
+    "video": {
+      "count": 0,
+      "readable": 0,
+      "corrupt_count": 0,
+      "corrupt_files": [],
+      "duration_s": {
+        "min": null,
+        "median": null,
+        "max": null,
+        "mean": null
+      }
+    }
+  },
+  "exact_duplicates_count": 0,
+  "exact_duplicates": [],
+  "near_duplicates_count": 23,
+  "near_duplicates": [
+    {
+      "file_a": "images/59260ec9-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/58d16106-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 2
+    },
+    {
+      "file_a": "images/589959b4-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/5874d605-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 0
+    },
+    {
+      "file_a": "images/592de4ed-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/58732dc5-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 2
+    },
+    {
+      "file_a": "images/59673584-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/59641f56-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 1
+    },
+    {
+      "file_a": "images/59aadd01-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/5a2af5c7-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 1
+    },
+    {
+      "file_a": "images/59a7be57-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/5a217684-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 2
+    },
+    {
+      "file_a": "images/59bfdd89-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/5a263994-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 2
+    },
+    {
+      "file_a": "images/59da8c56-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/5a049408-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 1
+    },
+    {
+      "file_a": "images/595deccd-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/59d8ec72-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 2
+    },
+    {
+      "file_a": "images/59d0e251-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/59a7be1d-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 1
+    },
+    {
+      "file_a": "images/59d0e251-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/58e598ee-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 1
+    },
+    {
+      "file_a": "images/58bea805-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/5914eef3-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 2
+    },
+    {
+      "file_a": "images/58a6e743-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/585c0610-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 2
+    },
+    {
+      "file_a": "images/58a6e743-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/5858c214-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 2
+    },
+    {
+      "file_a": "images/58c662b9-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/59452b4e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 1
+    },
+    {
+      "file_a": "images/59fc7dcc-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/5987b2c3-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 0
+    },
+    {
+      "file_a": "images/59a7be1d-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/5a0e3586-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 2
+    },
+    {
+      "file_a": "images/59a7be1d-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/58e598ee-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 2
+    },
+    {
+      "file_a": "images/585c0610-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/5858c214-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 2
+    },
+    {
+      "file_a": "images/5858c214-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/59452b4e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 2
+    },
+    {
+      "file_a": "images/59be3ff1-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/5a015f1b-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 0
+    },
+    {
+      "file_a": "images/59b7a856-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/59849691-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 1
+    },
+    {
+      "file_a": "images/59247bd2-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "file_b": "images/590a0e71-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "hamming": 2
+    }
+  ],
+  "annotation_conflicts_count": 0,
+  "annotation_conflicts": [],
+  "files_with_no_label_count": 0,
+  "files_with_no_label_sample": [],
+  "rows_with_no_file_count": 0,
+  "rows_with_no_file_sample": [],
+  "missing_metadata_pct": {
+    "species_raw": 0.0,
+    "site": 0.0,
+    "device": 0.0,
+    "timestamp": 0.0,
+    "habitat": 0.0,
+    "elevation": 0.0
+  },
+  "label_distribution": {
+    "noise": 210,
+    "dog": 33,
+    "cat": 33,
+    "raccoon": 18,
+    "opossum": 18,
+    "bobcat": 18,
+    "deer": 18,
+    "coyote": 18,
+    "fox": 18,
+    "bird": 18,
+    "chirping_birds": 16,
+    "crow": 16,
+    "sheep": 16,
+    "frog": 16,
+    "cow": 16,
+    "insects": 16,
+    "hen": 16,
+    "pig": 16,
+    "rooster": 16,
+    "conflict": 2
+  },
+  "long_tail_labels": {
+    "conflict": 2
+  }
+}

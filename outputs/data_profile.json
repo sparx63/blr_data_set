@@ -1,0 +1,86 @@
+{
+  "root": "C:\\Users\\Bharaath\\OneDrive\\Desktop\\promptwars\\blr_data_set\\data\\raw\\working",
+  "is_proxy_data": true,
+  "counts": {
+    "audio_files": 368,
+    "image_files": 180,
+    "video_files": 0,
+    "table_files": 1,
+    "other_files": 0,
+    "candidate_rows": 548,
+    "unreferenced_media_files": 0,
+    "rows_without_existing_file": 0,
+    "table_read_errors": 0
+  },
+  "tables": [
+    {
+      "file": "proxy_observations.csv",
+      "sheet": "default",
+      "rows": 543,
+      "columns": [
+        "obs_id",
+        "timestamp",
+        "site",
+        "device",
+        "lat",
+        "lon",
+        "elevation_m",
+        "habitat",
+        "month",
+        "audio_file",
+        "image_file",
+        "species",
+        "is_noise",
+        "modality",
+        "source",
+        "pair_note",
+        "split",
+        "link_id"
+      ],
+      "mapped_roles": {
+        "obs_id": "obs_id",
+        "timestamp": "timestamp",
+        "site": "site",
+        "device": "device",
+        "lat": "lat",
+        "lon": "lon",
+        "elevation": "elevation_m",
+        "habitat": "habitat",
+        "audio_file": "audio_file",
+        "image_file": "image_file",
+        "species_label": "species",
+        "is_noise": "is_noise",
+        "source_dataset": "source",
+        "pair_note": "pair_note",
+        "split": "split",
+        "link_id": "link_id"
+      },
+      "inference_reasons": {
+        "obs_id": "obs_id (column_name)",
+        "timestamp": "timestamp (column_name)",
+        "site": "site (column_name)",
+        "device": "device (column_name)",
+        "lat": "lat (column_name)",
+        "lon": "lon (column_name)",
+        "elevation_m": "elevation (column_name)",
+        "habitat": "habitat (column_name)",
+        "audio_file": "audio_file (column_name)",
+        "image_file": "image_file (column_name)",
+        "species": "species_label (column_name)",
+        "is_noise": "is_noise (column_name)",
+        "source": "source_dataset (column_name)",
+        "pair_note": "pair_note (column_name)",
+        "split": "split (column_name)",
+        "link_id": "link_id (column_name)"
+      },
+      "unmapped_columns": [
+        "month",
+        "modality"
+      ]
+    }
+  ],
+  "table_errors": [],
+  "other_files_sample": [],
+  "unreferenced_media_sample": [],
+  "rows_without_file": []
+}

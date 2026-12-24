@@ -1,22 +1,471 @@
-numpy>=2,<2.3
-pandas<3
-scipy
-scikit-learn
-matplotlib
-fastapi
-uvicorn
-python-multipart
-python-dotenv
-tqdm
-requests
-torch
-torchvision
-transformers
-librosa
-soundfile
-umap-learn
-hdbscan
-huggingface_hub
-coverage>=7.6
-Pillow
-opencv-python-headless
+# Pinned dependencies for Beyond the Canopy v2 (Python 3.11+, CPU torch wheel)
+--extra-index-url https://download.pytorch.org/whl/cpu
+absl-py==2.5.1
+    # via tensorboard
+adaption==0.21.0
+    # via -r requirements.in
+ai-edge-litert==2.5.0
+    # via birdnet
+annotated-doc==0.0.7
+    # via fastapi
+annotated-types==0.8.0
+    # via pydantic
+anyio==4.16.0
+    # via
+    #   adaption
+    #   fastapi
+    #   httpx
+    #   starlette
+    #   watchfiles
+asttokens==3.0.2
+    # via stack-data
+audioread==3.1.0
+    # via librosa
+backports-strenum==1.3.1
+    # via ai-edge-litert
+birdnet==1.7.0
+    # via -r requirements.in
+certifi==2026.11.20
+    # via
+    #   httpcore
+    #   httpx
+    #   requests
+cffi==2.1.1
+    # via soundfile
+charset-normalizer==3.5.3
+    # via requests
+click==8.5.1
+    # via uvicorn
+clipboard==1.0.0
+    # via megadetector
+cloudpickle==3.1.3
+    # via joblib
+colorama==0.4.6
+    # via
+    #   ipython
+    #   pytest
+    #   tqdm
+contourpy==1.3.3
+    # via matplotlib
+cycler==0.12.1
+    # via matplotlib
+decorator==5.3.2
+    # via librosa
+dill==0.4.1
+    # via megadetector
+distro==1.9.0
+    # via adaption
+et-xmlfile==2.0.0
+    # via openpyxl
+executing==2.3.0
+    # via stack-data
+fastapi==0.168.3
+    # via -r requirements.in
+fastquadtree==2.4.2
+    # via megadetector
+filelock==4.7.0
+    # via
+    #   huggingface-hub
+    #   torch
+    #   transformers
+fire==0.7.1
+    # via ultralytics-yolov5
+flatbuffers==26.12.11
+    # via
+    #   ai-edge-litert
+    #   onnxruntime
+fonttools==4.69.1
+    # via matplotlib
+fsspec==2026.9.0
+    # via
+    #   huggingface-hub
+    #   torch
+ftfy==6.3.1
+    # via open-clip-torch
+grpcio==1.86.1
+    # via tensorboard
+h11==0.16.0
+    # via
+    #   httpcore
+    #   uvicorn
+hdbscan==0.8.44
+    # via -r requirements.in
+httpcore==1.0.9
+    # via httpx
+httptools==0.9.0
+    # via uvicorn
+httpx==0.29.0
+    # via
+    #   -r requirements.in
+    #   adaption
+huggingface-hub==0.36.2
+    # via
+    #   -r requirements.in
+    #   open-clip-torch
+    #   timm
+    #   tokenizers
+    #   transformers
+humanfriendly==10.1
+    # via megadetector
+idna==3.22
+    # via
+    #   anyio
+    #   httpx
+    #   requests
+iniconfig==2.3.1
+    # via pytest
+ipython==9.19.1
+    # via ultralytics-yolov5
+ipython-pygments-lexers==1.2.0
+    # via ipython
+jedi==0.20.2
+    # via ipython
+jinja2==3.1.6
+    # via torch
+joblib==1.6.0
+    # via
+    #   hdbscan
+    #   librosa
+    #   pynndescent
+    #   scikit-learn
+jsonpickle==4.1.4
+    # via megadetector
+kiwisolver==1.5.1
+    # via matplotlib
+lazy-loader==0.6
+    # via librosa
+librosa==0.11.0
+    # via -r requirements.in
+llvmlite==0.50.0
+    # via
+    #   numba
+    #   pynndescent
+markdown==3.11.4
+    # via tensorboard
+markupsafe==3.0.4
+    # via
+    #   jinja2
+    #   werkzeug
+matplotlib==3.11.2
+    # via
+    #   -r requirements.in
+    #   megadetector
+    #   seaborn
+    #   ultralytics-yolov5
+matplotlib-inline==0.2.2
+    # via ipython
+megadetector==10.0.29
+    # via -r requirements.in
+ml-dtypes==0.7.0
+    # via ai-edge-litert
+mpmath==1.3.0
+    # via sympy
+msgpack==1.2.4
+    # via librosa
+narwhals==2.31.0
+    # via scikit-learn
+networkx==3.6.1
+    # via torch
+numba==0.68.1
+    # via
+    #   librosa
+    #   pynndescent
+    #   umap-learn
+numpy==2.2.6
+    # via
+    #   -r requirements.in
+    #   ai-edge-litert
+    #   birdnet
+    #   contourpy
+    #   hdbscan
+    #   librosa
+    #   matplotlib
+    #   megadetector
+    #   ml-dtypes
+    #   numba
+    #   onnxruntime
+    #   opencv-python
+    #   opencv-python-headless
+    #   pandas
+    #   pynndescent
+    #   scikit-learn
+    #   scipy
+    #   seaborn
+    #   soundfile
+    #   soxr
+    #   tensorboard
+    #   torchvision
+    #   transformers
+    #   ultralytics-yolov5
+    #   umap-learn
+onnxruntime==1.26.0
+    # via birdnet
+openpyxl==3.1.5
+    # via -r requirements.in
+open-clip-torch==4.3.0
+    # via -r requirements.in
+opencv-python==5.1.0.95
+    # via
+    #   megadetector
+    #   ultralytics-yolov5
+opencv-python-headless==4.14.0.94
+    # via -r requirements.in
+opentelemetry-api==1.46.2
+    # via fastapi
+ordered-set==4.1.0
+    # via birdnet
+packaging==26.4
+    # via
+    #   huggingface-hub
+    #   lazy-loader
+    #   matplotlib
+    #   onnxruntime
+    #   pooch
+    #   pytest
+    #   tensorboard
+    #   transformers
+pandas==2.3.3
+    # via
+    #   -r requirements.in
+    #   birdnet
+    #   megadetector
+    #   seaborn
+    #   ultralytics-yolov5
+parso==0.8.8
+    # via jedi
+pillow==11.3.0
+    # via
+    #   -r requirements.in
+    #   matplotlib
+    #   megadetector
+    #   tensorboard
+    #   torchvision
+    #   ultralytics-yolov5
+platformdirs==4.16.0
+    # via pooch
+pluggy==1.7.0
+    # via pytest
+pooch==1.9.0
+    # via librosa
+prompt-toolkit==3.0.53
+    # via ipython
+protobuf==3.20.1
+    # via
+    #   ai-edge-litert
+    #   onnxruntime
+    #   tensorboard
+    #   ultralytics-yolov5
+psutil==7.2.2
+    # via
+    #   birdnet
+    #   ipython
+    #   ultralytics-yolov5
+pure-eval==0.2.4
+    # via stack-data
+pyarrow==26.0.1
+    # via birdnet
+pycparser==3.12
+    # via cffi
+pydantic==2.14.4
+    # via
+    #   -r requirements.in
+    #   adaption
+    #   fastapi
+pydantic-core==2.50.5
+    # via pydantic
+pygments==2.21.0
+    # via
+    #   ipython
+    #   ipython-pygments-lexers
+    #   pytest
+pynndescent==0.8.1
+    # via umap-learn
+pyparsing==3.3.4
+    # via matplotlib
+pyperclip==1.11.0
+    # via clipboard
+pyreadline3==3.6.1
+    # via humanfriendly
+pytest==8.4.2
+    # via
+    #   -r requirements.in
+    #   megadetector
+python-dateutil==4.0.0
+    # via
+    #   matplotlib
+    #   megadetector
+    #   pandas
+python-dotenv==1.2.4
+    # via
+    #   -r requirements.in
+    #   uvicorn
+python-multipart==0.0.37
+    # via -r requirements.in
+pytz==2026.6
+    # via pandas
+pyyaml==6.0.5
+    # via
+    #   -r requirements.in
+    #   huggingface-hub
+    #   timm
+    #   transformers
+    #   ultralytics-yolov5
+    #   uvicorn
+regex==2026.12.19
+    # via
+    #   open-clip-torch
+    #   tiktoken
+    #   transformers
+requests==2.34.2
+    # via
+    #   -r requirements.in
+    #   birdnet
+    #   huggingface-hub
+    #   megadetector
+    #   pooch
+    #   tiktoken
+    #   transformers
+    #   ultralytics-yolov5
+ruff==0.17.8
+    # via megadetector
+safetensors==0.8.0
+    # via
+    #   open-clip-torch
+    #   timm
+    #   transformers
+scikit-learn==1.9.1
+    # via
+    #   -r requirements.in
+    #   hdbscan
+    #   librosa
+    #   megadetector
+    #   pynndescent
+    #   umap-learn
+scipy==1.17.1
+    # via
+    #   -r requirements.in
+    #   birdnet
+    #   hdbscan
+    #   librosa
+    #   pynndescent
+    #   scikit-learn
+    #   ultralytics-yolov5
+    #   umap-learn
+seaborn==0.13.2
+    # via ultralytics-yolov5
+send2trash==2.2.0
+    # via megadetector
+setuptools==81.0.0
+    # via
+    #   megadetector
+    #   tensorboard
+sniffio==1.3.1
+    # via adaption
+soundfile==0.14.0
+    # via
+    #   -r requirements.in
+    #   birdnet
+    #   librosa
+soxr==1.2.0
+    # via librosa
+stack-data==0.6.3
+    # via ipython
+starlette==1.11.2
+    # via fastapi
+sympy==1.14.0
+    # via torch
+tensorboard==2.20.0
+    # via ultralytics-yolov5
+tensorboard-data-server==0.7.2
+    # via tensorboard
+termcolor==3.4.0
+    # via fire
+thop==0.1.1.post2209072238
+    # via ultralytics-yolov5
+threadpoolctl==3.8.0
+    # via
+    #   pynndescent
+    #   scikit-learn
+    #   umap-learn
+tiktoken==0.14.0
+    # via open-clip-torch
+timm==1.0.32
+    # via
+    #   -r requirements.in
+    #   open-clip-torch
+tokenizers==0.22.2
+    # via transformers
+torch==2.8.0+cpu
+    # via
+    #   -r requirements.in
+    #   open-clip-torch
+    #   thop
+    #   timm
+    #   torchvision
+    #   ultralytics-yolov5
+torchvision==0.23.0+cpu
+    # via
+    #   -r requirements.in
+    #   open-clip-torch
+    #   timm
+    #   ultralytics-yolov5
+tqdm==4.70.2
+    # via
+    #   -r requirements.in
+    #   ai-edge-litert
+    #   birdnet
+    #   huggingface-hub
+    #   megadetector
+    #   open-clip-torch
+    #   transformers
+    #   ultralytics-yolov5
+    #   umap-learn
+traitlets==5.16.1
+    # via
+    #   ipython
+    #   matplotlib-inline
+transformers==4.57.6
+    # via -r requirements.in
+typing-extensions==4.16.0
+    # via
+    #   adaption
+    #   ai-edge-litert
+    #   anyio
+    #   fastapi
+    #   grpcio
+    #   huggingface-hub
+    #   ipython
+    #   librosa
+    #   opentelemetry-api
+    #   pydantic
+    #   pydantic-core
+    #   soundfile
+    #   starlette
+    #   torch
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   fastapi
+    #   pydantic
+tzdata==2026.6
+    # via
+    #   pandas
+    #   python-dateutil
+ultralytics-yolov5==0.1.1
+    # via megadetector
+umap-learn==0.6.1
+    # via -r requirements.in
+urllib3==2.8.1
+    # via requests
+uvicorn==0.58.0
+    # via -r requirements.in
+watchfiles==1.3.0
+    # via uvicorn
+wcwidth==0.9.6
+    # via
+    #   ftfy
+    #   prompt-toolkit
+websockets==17.4
+    # via uvicorn
+werkzeug==3.1.9
+    # via tensorboard

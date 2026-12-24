@@ -1,0 +1,14 @@
+{
+  "source_mode": "outputs_predictions_v2",
+  "total_audited": 543,
+  "passed": 543,
+  "flagged_count": 0,
+  "pass_rate": 1.0,
+  "flagged_items": [],
+  "adaption_custom_eval": {
+    "status": "dry_run",
+    "reason": "dry_run",
+    "result_id_or_link": null,
+    "data": null
+  }
+}

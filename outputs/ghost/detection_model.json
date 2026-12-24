@@ -1,0 +1,226 @@
+{
+  "schema_version": "ghost_v1",
+  "cal_sites_count": 60,
+  "frozen_params_sha256": "1ec1f424c14f99ced0821cc45f22fd5d82f8f394b56c4ac23f5039378a79af34",
+  "p11_mean_abs_bin_error": 0.0087,
+  "p10_mean_abs_bin_error": 0.0069,
+  "p11_calibration": {
+    "n_total": 12995,
+    "observed_mean": 0.2559,
+    "predicted_mean": 0.2559,
+    "by_effort_bin": [
+      {
+        "effort_bin": "0.00-0.25",
+        "n": 477,
+        "observed_rate": 0.0797,
+        "predicted_mean": 0.1026,
+        "abs_error": 0.023
+      },
+      {
+        "effort_bin": "0.25-0.50",
+        "n": 2587,
+        "observed_rate": 0.1658,
+        "predicted_mean": 0.1684,
+        "abs_error": 0.0025
+      },
+      {
+        "effort_bin": "0.50-0.75",
+        "n": 4572,
+        "observed_rate": 0.2622,
+        "predicted_mean": 0.2553,
+        "abs_error": 0.0069
+      },
+      {
+        "effort_bin": "0.75-1.00",
+        "n": 5359,
+        "observed_rate": 0.3098,
+        "predicted_mean": 0.3123,
+        "abs_error": 0.0025
+      }
+    ],
+    "by_firmware_and_modality": [
+      {
+        "firmware": "F1",
+        "modality": "audio",
+        "n": 4681,
+        "observed_rate": 0.3048,
+        "predicted_mean": 0.3078,
+        "abs_error": 0.0029
+      },
+      {
+        "firmware": "F1",
+        "modality": "camera",
+        "n": 4759,
+        "observed_rate": 0.1809,
+        "predicted_mean": 0.1784,
+        "abs_error": 0.0025
+      },
+      {
+        "firmware": "F2",
+        "modality": "audio",
+        "n": 1769,
+        "observed_rate": 0.338,
+        "predicted_mean": 0.3304,
+        "abs_error": 0.0076
+      },
+      {
+        "firmware": "F2",
+        "modality": "camera",
+        "n": 1786,
+        "observed_rate": 0.2464,
+        "predicted_mean": 0.2527,
+        "abs_error": 0.0064
+      }
+    ]
+  },
+  "p10_calibration": {
+    "n_total": 13140,
+    "observed_mean": 0.0524,
+    "predicted_mean": 0.0523,
+    "by_effort_bin": [
+      {
+        "effort_bin": "0.00-0.25",
+        "n": 608,
+        "observed_rate": 0.0345,
+        "predicted_mean": 0.0538,
+        "abs_error": 0.0192
+      },
+      {
+        "effort_bin": "0.25-0.50",
+        "n": 2939,
+        "observed_rate": 0.0527,
+        "predicted_mean": 0.0523,
+        "abs_error": 0.0005
+      },
+      {
+        "effort_bin": "0.50-0.75",
+        "n": 4345,
+        "observed_rate": 0.0545,
+        "predicted_mean": 0.049,
+        "abs_error": 0.0056
+      },
+      {
+        "effort_bin": "0.75-1.00",
+        "n": 5248,
+        "observed_rate": 0.0526,
+        "predicted_mean": 0.055,
+        "abs_error": 0.0024
+      }
+    ],
+    "by_firmware_and_modality": [
+      {
+        "firmware": "F1",
+        "modality": "audio",
+        "n": 4738,
+        "observed_rate": 0.0365,
+        "predicted_mean": 0.0374,
+        "abs_error": 0.0009
+      },
+      {
+        "firmware": "F1",
+        "modality": "camera",
+        "n": 4739,
+        "observed_rate": 0.0401,
+        "predicted_mean": 0.0392,
+        "abs_error": 0.0009
+      },
+      {
+        "firmware": "F2",
+        "modality": "audio",
+        "n": 1825,
+        "observed_rate": 0.0893,
+        "predicted_mean": 0.0867,
+        "abs_error": 0.0027
+      },
+      {
+        "firmware": "F2",
+        "modality": "camera",
+        "n": 1838,
+        "observed_rate": 0.0887,
+        "predicted_mean": 0.0906,
+        "abs_error": 0.0019
+      }
+    ]
+  },
+  "model_score_ablation": {
+    "p11_cv_logloss_base": 0.50677,
+    "p10_cv_logloss_base": 0.19772,
+    "mean_score_given_y1_z1": 0.7554,
+    "mean_score_given_y1_z0": 0.7521,
+    "mean_score_given_y0_z1": 0.1878,
+    "mean_score_given_y0_z0": 0.1665,
+    "min_gain_threshold": 0.001,
+    "use_model_score_as_covariate": false,
+    "decision_reason": "reported_detection is deterministically derived from model_score (y=0 strictly <0.55 vs y=1 ~0.75); conditioning y on model_score leaks y inside Bayes ratio p11/p10 (y=1 mean 0.755 vs 0.752). Excluded raw model_score from p11/p10 covariates so Bayes likelihood remains unbiased."
+  },
+  "standardized_effects": [
+    {
+      "feature": "effort",
+      "p11_coef": 0.1676,
+      "p10_coef": 0.088
+    },
+    {
+      "feature": "is_audio",
+      "p11_coef": 0.0066,
+      "p10_coef": -0.0652
+    },
+    {
+      "feature": "active_suitability",
+      "p11_coef": 0.3118,
+      "p10_coef": -0.034
+    },
+    {
+      "feature": "noise_index",
+      "p11_coef": -0.0457,
+      "p10_coef": -0.0057
+    },
+    {
+      "feature": "obstruction_index",
+      "p11_coef": -0.0104,
+      "p10_coef": -0.0533
+    },
+    {
+      "feature": "rain_index",
+      "p11_coef": -0.2513,
+      "p10_coef": 0.0162
+    },
+    {
+      "feature": "firmware_f2",
+      "p11_coef": 0.2209,
+      "p10_coef": 0.4123
+    },
+    {
+      "feature": "time_dawn",
+      "p11_coef": 0.2165,
+      "p10_coef": -0.0238
+    },
+    {
+      "feature": "time_night",
+      "p11_coef": 0.0964,
+      "p10_coef": -0.0801
+    },
+    {
+      "feature": "audio_x_noise",
+      "p11_coef": -0.5122,
+      "p10_coef": 0.5508
+    },
+    {
+      "feature": "camera_x_obstruction",
+      "p11_coef": -0.5682,
+      "p10_coef": 0.511
+    },
+    {
+      "feature": "effort_x_suitability",
+      "p11_coef": 0.2728,
+      "p10_coef": 0.1056
+    }
+  ],
+  "conditional_independence_check": {
+    "assumption_statement": "Conditioned on true occupancy z_isw in {0,1} and survey covariates x_iswr, replicate detections y_iswr are modeled as independent Bernoulli(p11_r if z=1 else p10_r) trials.",
+    "n_cal_site_species_wave_groups": 2400,
+    "mean_replicates_per_group": 10.89,
+    "pearson_chi2_dispersion": 1.0815,
+    "approx_intraclass_residual_corr": 0.0082,
+    "passes_practical_independence": true
+  }
+}

@@ -1,0 +1,34 @@
+proxy_data: true
+known_species:
+- bird
+- cat
+- cow
+- coyote
+- crow
+- deer
+- dog
+- opossum
+- raccoon
+excluded_unknown_species:
+- bobcat
+- frog
+- sheep
+excluded_unknown_aliases:
+- amphibian
+- anuran
+- bobcat
+- frog
+- lynx_rufus
+- sheep
+allowed_aliases:
+  chirping_birds: bird
+  birds: bird
+  avian: bird
+  songbird: bird
+  domestic_dog: dog
+  canis_familiaris: dog
+  canis_lupus_familiaris: dog
+  domestic_cat: cat
+  felis_catus: cat
+  cattle: cow
+  bos_taurus: cow

@@ -1,0 +1,54 @@
+[project]
+name = "beyond-the-canopy"
+version = "2.1.0"
+description = "Multimodal biodiversity discovery, open-set recognition, and occupancy calibration platform"
+requires-python = ">=3.11,<3.12"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = [
+    ".venv",
+    ".tools_venv",
+    "beyond_the_canopy_clean",
+    "frontend/node_modules",
+    "frontend/dist",
+    "cache",
+    "data/raw",
+    "data/eval_pack",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "PIE", "BLE", "FURB", "RUF"]
+ignore = ["E501", "E402", "E712", "RUF001", "RUF046", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/server.py" = ["E402"]
+"app/mock_server.py" = ["E402"]
+"scripts/*.py" = ["E402"]
+"tests/*.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+files = ["src", "app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["src", "app"]
+omit = ["*/__pycache__/*", "src/evaluate.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.bandit]
+exclude_dirs = [".venv", ".tools_venv", "tests", "frontend"]
+skips = ["B101"]

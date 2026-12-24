@@ -1,0 +1,701 @@
+{
+  "generated_at": "2026-12-19T18:59:30.990905+00:00",
+  "seed": 42,
+  "proxy_data": true,
+  "disclosure": "IMPORTANT DISCLOSURE: Upstream frozen feature backbones (CLAP, BirdNET 3.0, BioCLIP 2, MegaDetector MDV5A) were pretrained on broad public bioacoustic and natural-history corpora that may include these species. Within Beyond the Canopy, held-out species and all matching taxonomy aliases are strictly unknown to our trained linear/MLP species heads, temperature calibrators, known-species inventory, open-set thresholds, ecological prior, and Adaption curation inputs. All benchmark packs use proxy public sources (ESC-50, LILA BC Caltech Camera Traps, iNaturalist Nilgiris CC); audio and camera-trap sensors were NEVER co-located.",
+  "models": {
+    "audio_backend": "clap",
+    "vision_backend": "bioclip_2",
+    "vision_crop_mode": "whole_frame"
+  },
+  "summary": {
+    "audio_camera_free_proxy": {
+      "n_runs": 4,
+      "auroc_fused": {
+        "mean": 0.9645,
+        "std": 0.0215,
+        "min": 0.9321,
+        "max": 0.9902
+      },
+      "unknown_flag_at_90pct_known_recall": {
+        "mean": 0.9024,
+        "std": 0.0798,
+        "min": 0.7812,
+        "max": 1.0
+      },
+      "detector_potential_unknown_rate": {
+        "mean": 0.7556,
+        "std": 0.1835,
+        "min": 0.5636,
+        "max": 1.0
+      },
+      "detector_non_known_rejection_rate": {
+        "mean": 0.9067,
+        "std": 0.0603,
+        "min": 0.8438,
+        "max": 1.0
+      },
+      "known_false_flag_unknown_rate": {
+        "mean": 0.0629,
+        "std": 0.0127,
+        "min": 0.0471,
+        "max": 0.0787
+      },
+      "forced_guess_known_accuracy": {
+        "mean": 0.997,
+        "std": 0.0051,
+        "min": 0.9882,
+        "max": 1.0
+      },
+      "forced_guess_unknown_accuracy": 0.0
+    },
+    "vision_camera_trap_only": {
+      "n_runs": 4,
+      "auroc_fused": {
+        "mean": 0.8379,
+        "std": 0.027,
+        "min": 0.7937,
+        "max": 0.8652
+      },
+      "unknown_flag_at_90pct_known_recall": {
+        "mean": 0.4231,
+        "std": 0.0425,
+        "min": 0.3846,
+        "max": 0.4872
+      },
+      "detector_potential_unknown_rate": {
+        "mean": 0.3397,
+        "std": 0.1078,
+        "min": 0.1795,
+        "max": 0.4615
+      },
+      "detector_non_known_rejection_rate": {
+        "mean": 0.6154,
+        "std": 0.1344,
+        "min": 0.4359,
+        "max": 0.7692
+      },
+      "known_false_flag_unknown_rate": {
+        "mean": 0.062,
+        "std": 0.0213,
+        "min": 0.0427,
+        "max": 0.094
+      },
+      "forced_guess_known_accuracy": {
+        "mean": 0.7585,
+        "std": 0.0071,
+        "min": 0.7521,
+        "max": 0.7692
+      },
+      "forced_guess_unknown_accuracy": 0.0
+    }
+  },
+  "runs": [
+    {
+      "run_id": "audio_set_1_amphibian_ungulate_insect",
+      "modality": "audio",
+      "image_style_scope": "audio_esc50_proxy",
+      "withheld_species": [
+        "frog",
+        "sheep",
+        "insects"
+      ],
+      "excluded_aliases_checked": [
+        "amphibian",
+        "anuran",
+        "frog",
+        "insects",
+        "sheep"
+      ],
+      "known_classes_count": 8,
+      "n_sizes": {
+        "train": 120,
+        "calib": 54,
+        "val_known": 45,
+        "test_known": 92,
+        "test_unknown": 110,
+        "test_noise": 61
+      },
+      "low_n_indicative": false,
+      "selected_methods": [
+        "mahalanobis",
+        "knn"
+      ],
+      "calib_threshold": 1.2913,
+      "auroc_fused": 0.9753,
+      "auroc_ci95": [
+        0.9567,
+        0.99
+      ],
+      "per_method_auroc": {
+        "msp": 0.9158,
+        "energy": 0.9002,
+        "knn": 0.9664,
+        "mahalanobis": 0.9824
+      },
+      "at_fixed_90pct_known_recall": {
+        "unknown_flag_rate": 0.9364,
+        "known_false_flag_rate": 0.0978
+      },
+      "detector_calib_threshold_results": {
+        "unknown_potential_unknown_rate": 0.5636,
+        "unknown_rejected_not_known_rate": 0.9182,
+        "unknown_forced_into_known_count": 9,
+        "known_wrongly_flagged_unknown_rate": 0.0543,
+        "known_non_known_rate": 0.1848,
+        "known_strict_recall": 0.8152,
+        "known_correct_end_to_end_rate": 0.8152,
+        "noise_rejected_rate": 0.9836
+      },
+      "forced_guess_baseline": {
+        "known_accuracy": 1.0,
+        "unknown_accuracy": 0.0,
+        "unknown_forced_into_known_count": 110,
+        "unknown_flag_rate": 0.0
+      },
+      "leakage_checks": {
+        "held_out_in_head": false,
+        "held_out_in_calib_or_train": false,
+        "held_out_in_eco_prior": false,
+        "held_out_in_adaption_curation": false
+      }
+    },
+    {
+      "run_id": "audio_set_2_avian_clade",
+      "modality": "audio",
+      "image_style_scope": "audio_esc50_proxy",
+      "withheld_species": [
+        "bird",
+        "crow",
+        "rooster"
+      ],
+      "excluded_aliases_checked": [
+        "avian",
+        "bird",
+        "birds",
+        "chirping_birds",
+        "crow",
+        "rooster",
+        "songbird"
+      ],
+      "known_classes_count": 8,
+      "n_sizes": {
+        "train": 111,
+        "calib": 53,
+        "val_known": 56,
+        "test_known": 84,
+        "test_unknown": 37,
+        "test_noise": 61
+      },
+      "low_n_indicative": false,
+      "selected_methods": [
+        "energy",
+        "msp"
+      ],
+      "calib_threshold": 1.2221,
+      "auroc_fused": 0.9603,
+      "auroc_ci95": [
+        0.9224,
+        0.9878
+      ],
+      "per_method_auroc": {
+        "msp": 0.9527,
+        "energy": 0.9691,
+        "knn": 0.9337,
+        "mahalanobis": 0.9411
+      },
+      "at_fixed_90pct_known_recall": {
+        "unknown_flag_rate": 0.8919,
+        "known_false_flag_rate": 0.1071
+      },
+      "detector_calib_threshold_results": {
+        "unknown_potential_unknown_rate": 0.8649,
+        "unknown_rejected_not_known_rate": 0.8649,
+        "unknown_forced_into_known_count": 5,
+        "known_wrongly_flagged_unknown_rate": 0.0714,
+        "known_non_known_rate": 0.2619,
+        "known_strict_recall": 0.7381,
+        "known_correct_end_to_end_rate": 0.7381,
+        "noise_rejected_rate": 0.9836
+      },
+      "forced_guess_baseline": {
+        "known_accuracy": 1.0,
+        "unknown_accuracy": 0.0,
+        "unknown_forced_into_known_count": 37,
+        "unknown_flag_rate": 0.0
+      },
+      "leakage_checks": {
+        "held_out_in_head": false,
+        "held_out_in_calib_or_train": false,
+        "held_out_in_eco_prior": false,
+        "held_out_in_adaption_curation": false
+      }
+    },
+    {
+      "run_id": "audio_set_3_livestock_galliform",
+      "modality": "audio",
+      "image_style_scope": "audio_esc50_proxy",
+      "withheld_species": [
+        "cow",
+        "pig",
+        "hen"
+      ],
+      "excluded_aliases_checked": [
+        "bos_taurus",
+        "cattle",
+        "chicken",
+        "cow",
+        "domestic_chicken",
+        "hen",
+        "pig",
+        "sus_scrofa",
+        "wild_boar"
+      ],
+      "known_classes_count": 8,
+      "n_sizes": {
+        "train": 107,
+        "calib": 58,
+        "val_known": 49,
+        "test_known": 89,
+        "test_unknown": 32,
+        "test_noise": 61
+      },
+      "low_n_indicative": false,
+      "selected_methods": [
+        "energy",
+        "mahalanobis"
+      ],
+      "calib_threshold": 1.2019,
+      "auroc_fused": 0.9321,
+      "auroc_ci95": [
+        0.8878,
+        0.9682
+      ],
+      "per_method_auroc": {
+        "msp": 0.7338,
+        "energy": 0.9322,
+        "knn": 0.848,
+        "mahalanobis": 0.9041
+      },
+      "at_fixed_90pct_known_recall": {
+        "unknown_flag_rate": 0.7812,
+        "known_false_flag_rate": 0.1011
+      },
+      "detector_calib_threshold_results": {
+        "unknown_potential_unknown_rate": 0.5938,
+        "unknown_rejected_not_known_rate": 0.8438,
+        "unknown_forced_into_known_count": 5,
+        "known_wrongly_flagged_unknown_rate": 0.0787,
+        "known_non_known_rate": 0.3258,
+        "known_strict_recall": 0.6742,
+        "known_correct_end_to_end_rate": 0.6742,
+        "noise_rejected_rate": 0.9836
+      },
+      "forced_guess_baseline": {
+        "known_accuracy": 1.0,
+        "unknown_accuracy": 0.0,
+        "unknown_forced_into_known_count": 32,
+        "unknown_flag_rate": 0.0
+      },
+      "leakage_checks": {
+        "held_out_in_head": false,
+        "held_out_in_calib_or_train": false,
+        "held_out_in_eco_prior": false,
+        "held_out_in_adaption_curation": false
+      }
+    },
+    {
+      "run_id": "audio_set_4_carnivores_cow",
+      "modality": "audio",
+      "image_style_scope": "audio_esc50_proxy",
+      "withheld_species": [
+        "cat",
+        "dog",
+        "cow"
+      ],
+      "excluded_aliases_checked": [
+        "bos_taurus",
+        "canis_familiaris",
+        "canis_lupus_familiaris",
+        "cat",
+        "cattle",
+        "cow",
+        "dog",
+        "domestic_cat",
+        "domestic_dog",
+        "felis_catus"
+      ],
+      "known_classes_count": 8,
+      "n_sizes": {
+        "train": 111,
+        "calib": 58,
+        "val_known": 53,
+        "test_known": 85,
+        "test_unknown": 36,
+        "test_noise": 61
+      },
+      "low_n_indicative": false,
+      "selected_methods": [
+        "energy",
+        "mahalanobis"
+      ],
+      "calib_threshold": 1.0369,
+      "auroc_fused": 0.9902,
+      "auroc_ci95": [
+        0.9745,
+        1.0
+      ],
+      "per_method_auroc": {
+        "msp": 0.9725,
+        "energy": 0.9882,
+        "knn": 0.968,
+        "mahalanobis": 0.9797
+      },
+      "at_fixed_90pct_known_recall": {
+        "unknown_flag_rate": 1.0,
+        "known_false_flag_rate": 0.1059
+      },
+      "detector_calib_threshold_results": {
+        "unknown_potential_unknown_rate": 1.0,
+        "unknown_rejected_not_known_rate": 1.0,
+        "unknown_forced_into_known_count": 0,
+        "known_wrongly_flagged_unknown_rate": 0.0471,
+        "known_non_known_rate": 0.3412,
+        "known_strict_recall": 0.6588,
+        "known_correct_end_to_end_rate": 0.6588,
+        "noise_rejected_rate": 0.9836
+      },
+      "forced_guess_baseline": {
+        "known_accuracy": 0.9882,
+        "unknown_accuracy": 0.0,
+        "unknown_forced_into_known_count": 36,
+        "unknown_flag_rate": 0.0
+      },
+      "leakage_checks": {
+        "held_out_in_head": false,
+        "held_out_in_calib_or_train": false,
+        "held_out_in_eco_prior": false,
+        "held_out_in_adaption_curation": false
+      }
+    },
+    {
+      "run_id": "vision_set_1_mesocarnivores",
+      "modality": "image",
+      "image_style_scope": "camera_trap_only",
+      "withheld_species": [
+        "bobcat",
+        "skunk",
+        "fox"
+      ],
+      "excluded_aliases_checked": [
+        "bobcat",
+        "fox",
+        "lynx_rufus",
+        "skunk",
+        "vulpes"
+      ],
+      "known_classes_count": 9,
+      "n_sizes": {
+        "train": 126,
+        "calib": 63,
+        "val_known": 54,
+        "test_known": 117,
+        "test_unknown": 39,
+        "test_noise": 46
+      },
+      "low_n_indicative": false,
+      "selected_methods": [
+        "energy",
+        "msp"
+      ],
+      "calib_threshold": 1.1307,
+      "auroc_fused": 0.8525,
+      "auroc_ci95": [
+        0.7933,
+        0.9132
+      ],
+      "per_method_auroc": {
+        "msp": 0.8446,
+        "energy": 0.8646,
+        "knn": 0.6616,
+        "mahalanobis": 0.7631
+      },
+      "at_fixed_90pct_known_recall": {
+        "unknown_flag_rate": 0.3846,
+        "known_false_flag_rate": 0.1026
+      },
+      "detector_calib_threshold_results": {
+        "unknown_potential_unknown_rate": 0.4615,
+        "unknown_rejected_not_known_rate": 0.7179,
+        "unknown_forced_into_known_count": 11,
+        "known_wrongly_flagged_unknown_rate": 0.0684,
+        "known_non_known_rate": 0.2393,
+        "known_strict_recall": 0.7607,
+        "known_correct_end_to_end_rate": 0.6923,
+        "noise_rejected_rate": 1.0
+      },
+      "forced_guess_baseline": {
+        "known_accuracy": 0.7521,
+        "unknown_accuracy": 0.0,
+        "unknown_forced_into_known_count": 39,
+        "unknown_flag_rate": 0.0
+      },
+      "leakage_checks": {
+        "held_out_in_head": false,
+        "held_out_in_calib_or_train": false,
+        "held_out_in_eco_prior": false,
+        "held_out_in_adaption_curation": false
+      }
+    },
+    {
+      "run_id": "vision_set_2_prey_avian",
+      "modality": "image",
+      "image_style_scope": "camera_trap_only",
+      "withheld_species": [
+        "bird",
+        "squirrel",
+        "rabbit"
+      ],
+      "excluded_aliases_checked": [
+        "avian",
+        "bird",
+        "birds",
+        "chirping_birds",
+        "rabbit",
+        "songbird",
+        "squirrel"
+      ],
+      "known_classes_count": 9,
+      "n_sizes": {
+        "train": 126,
+        "calib": 63,
+        "val_known": 54,
+        "test_known": 117,
+        "test_unknown": 39,
+        "test_noise": 46
+      },
+      "low_n_indicative": false,
+      "selected_methods": [
+        "mahalanobis",
+        "knn"
+      ],
+      "calib_threshold": 1.1333,
+      "auroc_fused": 0.8652,
+      "auroc_ci95": [
+        0.8063,
+        0.9176
+      ],
+      "per_method_auroc": {
+        "msp": 0.8188,
+        "energy": 0.8363,
+        "knn": 0.8407,
+        "mahalanobis": 0.8849
+      },
+      "at_fixed_90pct_known_recall": {
+        "unknown_flag_rate": 0.4872,
+        "known_false_flag_rate": 0.1026
+      },
+      "detector_calib_threshold_results": {
+        "unknown_potential_unknown_rate": 0.3077,
+        "unknown_rejected_not_known_rate": 0.7692,
+        "unknown_forced_into_known_count": 9,
+        "known_wrongly_flagged_unknown_rate": 0.0427,
+        "known_non_known_rate": 0.2137,
+        "known_strict_recall": 0.7863,
+        "known_correct_end_to_end_rate": 0.7009,
+        "noise_rejected_rate": 1.0
+      },
+      "forced_guess_baseline": {
+        "known_accuracy": 0.7607,
+        "unknown_accuracy": 0.0,
+        "unknown_forced_into_known_count": 39,
+        "unknown_flag_rate": 0.0
+      },
+      "leakage_checks": {
+        "held_out_in_head": false,
+        "held_out_in_calib_or_train": false,
+        "held_out_in_eco_prior": false,
+        "held_out_in_adaption_curation": false
+      }
+    },
+    {
+      "run_id": "vision_set_3_wild_medium_large",
+      "modality": "image",
+      "image_style_scope": "camera_trap_only",
+      "withheld_species": [
+        "coyote",
+        "deer",
+        "opossum"
+      ],
+      "excluded_aliases_checked": [
+        "coyote",
+        "deer",
+        "opossum"
+      ],
+      "known_classes_count": 9,
+      "n_sizes": {
+        "train": 126,
+        "calib": 63,
+        "val_known": 54,
+        "test_known": 117,
+        "test_unknown": 39,
+        "test_noise": 46
+      },
+      "low_n_indicative": false,
+      "selected_methods": [
+        "energy",
+        "msp"
+      ],
+      "calib_threshold": 1.1102,
+      "auroc_fused": 0.8403,
+      "auroc_ci95": [
+        0.78,
+        0.8957
+      ],
+      "per_method_auroc": {
+        "msp": 0.8302,
+        "energy": 0.8315,
+        "knn": 0.6237,
+        "mahalanobis": 0.634
+      },
+      "at_fixed_90pct_known_recall": {
+        "unknown_flag_rate": 0.4359,
+        "known_false_flag_rate": 0.0769
+      },
+      "detector_calib_threshold_results": {
+        "unknown_potential_unknown_rate": 0.4103,
+        "unknown_rejected_not_known_rate": 0.5385,
+        "unknown_forced_into_known_count": 18,
+        "known_wrongly_flagged_unknown_rate": 0.094,
+        "known_non_known_rate": 0.265,
+        "known_strict_recall": 0.735,
+        "known_correct_end_to_end_rate": 0.6667,
+        "noise_rejected_rate": 1.0
+      },
+      "forced_guess_baseline": {
+        "known_accuracy": 0.7521,
+        "unknown_accuracy": 0.0,
+        "unknown_forced_into_known_count": 39,
+        "unknown_flag_rate": 0.0
+      },
+      "leakage_checks": {
+        "held_out_in_head": false,
+        "held_out_in_calib_or_train": false,
+        "held_out_in_eco_prior": false,
+        "held_out_in_adaption_curation": false
+      }
+    },
+    {
+      "run_id": "vision_set_4_procyonid_domestic",
+      "modality": "image",
+      "image_style_scope": "camera_trap_only",
+      "withheld_species": [
+        "raccoon",
+        "cat",
+        "dog"
+      ],
+      "excluded_aliases_checked": [
+        "canis_familiaris",
+        "canis_lupus_familiaris",
+        "cat",
+        "dog",
+        "domestic_cat",
+        "domestic_dog",
+        "felis_catus",
+        "raccoon"
+      ],
+      "known_classes_count": 9,
+      "n_sizes": {
+        "train": 126,
+        "calib": 63,
+        "val_known": 54,
+        "test_known": 117,
+        "test_unknown": 39,
+        "test_noise": 46
+      },
+      "low_n_indicative": false,
+      "selected_methods": [
+        "energy",
+        "msp"
+      ],
+      "calib_threshold": 1.3093,
+      "auroc_fused": 0.7937,
+      "auroc_ci95": [
+        0.7168,
+        0.8565
+      ],
+      "per_method_auroc": {
+        "msp": 0.7852,
+        "energy": 0.801,
+        "knn": 0.7727,
+        "mahalanobis": 0.7289
+      },
+      "at_fixed_90pct_known_recall": {
+        "unknown_flag_rate": 0.3846,
+        "known_false_flag_rate": 0.1026
+      },
+      "detector_calib_threshold_results": {
+        "unknown_potential_unknown_rate": 0.1795,
+        "unknown_rejected_not_known_rate": 0.4359,
+        "unknown_forced_into_known_count": 22,
+        "known_wrongly_flagged_unknown_rate": 0.0427,
+        "known_non_known_rate": 0.1709,
+        "known_strict_recall": 0.8291,
+        "known_correct_end_to_end_rate": 0.7094,
+        "noise_rejected_rate": 1.0
+      },
+      "forced_guess_baseline": {
+        "known_accuracy": 0.7692,
+        "unknown_accuracy": 0.0,
+        "unknown_forced_into_known_count": 39,
+        "unknown_flag_rate": 0.0
+      },
+      "leakage_checks": {
+        "held_out_in_head": false,
+        "held_out_in_calib_or_train": false,
+        "held_out_in_eco_prior": false,
+        "held_out_in_adaption_curation": false
+      }
+    }
+  ],
+  "nilgiris_cc_extension_separate": {
+    "nilgiris_audio_inat": {
+      "n_test_known": 121,
+      "n_extension": 8,
+      "low_n_indicative": true,
+      "is_camera_trap": false,
+      "image_style": "audio_field_recording",
+      "auroc_fused": 0.798,
+      "species_sampled": [
+        "aegithina_tiphia",
+        "cyornis_tickelliae",
+        "eudynamys_scolopaceus",
+        "pellorneum_ruficeps",
+        "pomatorhinus_horsfieldii",
+        "prinia_socialis",
+        "pycnonotus_jocosus"
+      ],
+      "sources_licences": [
+        "iNaturalist_Nilgiris_CC (CC-BY)"
+      ]
+    },
+    "nilgiris_field_photo_inat_NON_CAMERA_TRAP": {
+      "n_test_known": 156,
+      "n_extension": 18,
+      "low_n_indicative": true,
+      "is_camera_trap": false,
+      "image_style": "naturalist_field_photo",
+      "auroc_fused": 0.9879,
+      "species_sampled": [
+        "dhole",
+        "indian_chevrotain",
+        "indian_giant_flying_squirrel",
+        "indian_leopard"
+      ],
+      "sources_licences": [
+        "iNaturalist_Nilgiris_CC (CC-BY)",
+        "iNaturalist_Nilgiris_CC (CC-BY-NC)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Beyond the Canopy: Multimodal Biodiversity Discovery and Occupancy Calibration"
+message: "If you use this software or evaluation benchmark, please cite this repository and respect underlying dataset licences."
+type: software
+version: "2.2.0"
+date-released: "2026-12-23"
+repository-code: "https://github.com/gititachihub/beyond-the-canopy"
+authors:
+  - name: "gititachihub"
+keywords:
+  - bioacoustics
+  - camera-trap
+  - open-set-recognition
+  - occupancy-modeling
+  - biodiversity
+license: "MIT"

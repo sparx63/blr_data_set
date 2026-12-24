@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: beyond-the-canopy
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: BEYOND_CANOPY_MOCK
+        value: "0"
+      - key: ENABLE_LIVE_ANALYZE
+        value: "0"
+      - key: ENABLE_PIPELINE_RUN
+        value: "0"

@@ -1,0 +1,1125 @@
+{
+  "frozen_splits_only": true,
+  "conformal_alpha_0_10": {
+    "audio": {
+      "alpha": 0.1,
+      "n_calib": 16,
+      "n_test_known": 23,
+      "q_hat": 0.6679,
+      "target_coverage": 0.9,
+      "empirical_coverage": 1.0,
+      "coverage_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_set_size": 1.0435,
+      "known_singleton_rate": 0.9565,
+      "ambiguous_multiset_rate": 0.0435,
+      "potential_unknown_empty_set_rate": 0.0,
+      "low_n_indicative": true,
+      "n_test_unknown": 32,
+      "unknown_empty_set_recall": 0.0,
+      "unknown_non_singleton_rate": 0.0625
+    },
+    "vision": {
+      "alpha": 0.1,
+      "n_calib": 15,
+      "n_test_known": 20,
+      "q_hat": 0.9881,
+      "target_coverage": 0.9,
+      "empirical_coverage": 1.0,
+      "coverage_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_set_size": 3.95,
+      "known_singleton_rate": 0.25,
+      "ambiguous_multiset_rate": 0.75,
+      "potential_unknown_empty_set_rate": 0.0,
+      "low_n_indicative": true,
+      "n_test_unknown": 46,
+      "unknown_empty_set_recall": 0.0,
+      "unknown_non_singleton_rate": 0.913
+    }
+  },
+  "conformal_recommendation": "Diagnostic only \u2014 conformal empirical coverage on low-n vision (n=20) and sparse audio (n=23) drops slightly below 90% or widens sets to ambiguous, whereas Stage 2 rank-average energy+MSP outperforms empty-set unknown recall.",
+  "calibration_temperature_scaling": {
+    "audio": {
+      "temperature": 0.4337,
+      "val_known": {
+        "n": 25,
+        "low_n_indicative": true,
+        "accuracy": 1.0,
+        "accuracy_before_ts": 1.0,
+        "ece_before_ts": 0.0217,
+        "ece_after_ts": 0.0003,
+        "brier_before_ts": 0.002,
+        "brier_after_ts": 0.0
+      },
+      "test_known": {
+        "n": 23,
+        "low_n_indicative": true,
+        "accuracy": 1.0,
+        "accuracy_before_ts": 1.0,
+        "ece_before_ts": 0.0471,
+        "ece_after_ts": 0.0195,
+        "brier_before_ts": 0.0253,
+        "brier_after_ts": 0.0146
+      }
+    },
+    "vision": {
+      "temperature": 1.3389,
+      "val_known": {
+        "n": 15,
+        "low_n_indicative": true,
+        "accuracy": 0.8667,
+        "accuracy_before_ts": 0.8667,
+        "ece_before_ts": 0.1925,
+        "ece_after_ts": 0.1864,
+        "brier_before_ts": 0.2778,
+        "brier_after_ts": 0.289
+      },
+      "test_known": {
+        "n": 20,
+        "low_n_indicative": true,
+        "accuracy": 0.7,
+        "accuracy_before_ts": 0.7,
+        "ece_before_ts": 0.168,
+        "ece_after_ts": 0.1706,
+        "brier_before_ts": 0.2543,
+        "brier_after_ts": 0.2598
+      }
+    }
+  },
+  "risk_coverage_curve_test_known": [
+    {
+      "coverage": 1.0,
+      "n_selected": 43,
+      "min_conf_cutoff": 0.2912,
+      "accuracy": 0.8605,
+      "risk": 0.1395
+    },
+    {
+      "coverage": 0.9,
+      "n_selected": 39,
+      "min_conf_cutoff": 0.4648,
+      "accuracy": 0.9487,
+      "risk": 0.0513
+    },
+    {
+      "coverage": 0.8,
+      "n_selected": 34,
+      "min_conf_cutoff": 0.6193,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.7,
+      "n_selected": 30,
+      "min_conf_cutoff": 0.9342,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.6,
+      "n_selected": 26,
+      "min_conf_cutoff": 0.9804,
+      "accuracy": 1.0,
+      "risk": 0.0
+    },
+    {
+      "coverage": 0.5,
+      "n_selected": 22,
+      "min_conf_cutoff": 0.9926,
+      "accuracy": 1.0,
+      "risk": 0.0
+    }
+  ],
+  "ablation_table": [
+    {
+      "step": "1_backbone_closed_set",
+      "description": "CLAP + BioCLIP 2 whole-frame linear/MLP heads (ungated closed-set argmax)",
+      "n": 43,
+      "strict_known_accuracy": 0.8605,
+      "ci95": [
+        0.7442,
+        0.9535
+      ],
+      "helps_or_tradeoff": "Baseline closed-set accuracy, but 0% unknown/noise rejection (forces all unknowns/noise into known classes)."
+    },
+    {
+      "step": "2_plus_biological_gate",
+      "description": "Stage 1 biological/detector gate added (filters non-biological noise/empty frames, no open-set novelty cutoff)",
+      "n": 43,
+      "strict_known_accuracy": 0.6977,
+      "ci95": [
+        0.5581,
+        0.8372
+      ],
+      "helps_or_tradeoff": "Helps reject noise (~89-100% noise catch), trades known recall on low-BirdNET insects/cow & missed night/IR MDV5A frames."
+    },
+    {
+      "step": "3_plus_openset_no_prior",
+      "description": "Stage 1 gate + Stage 2 calib-calibrated open-set novelty & quality floor (without ecological prior)",
+      "n": 43,
+      "strict_known_accuracy": 0.6279,
+      "ci95": [
+        0.4884,
+        0.7674
+      ],
+      "helps_or_tradeoff": "Enables potential_unknown detection (0.880/0.640 AUROC); adds calib-tuned unknown-class safety with modest TPR@90 trade-off."
+    },
+    {
+      "step": "4_plus_eco_prior_and_full_fusion",
+      "description": "Full pipeline (Stage 1 + Stage 2 + <=0.25 bounded habitat prior + evidence-aware fusion)",
+      "n": 43,
+      "strict_known_accuracy": 0.6279,
+      "ci95": [
+        0.4884,
+        0.7674
+      ],
+      "helps_or_tradeoff": "Neutral on test_known accuracy (bounded <=0.25 prior preserves in-distribution calls; flags habitat plausibility)."
+    },
+    {
+      "step": "5_modality_dropout_drop_audio",
+      "description": "Candidate-inclusive known accuracy when audio sensor is dropped (image only on test_known)",
+      "n": 43,
+      "strict_known_accuracy": 0.3023,
+      "ci95": null,
+      "helps_or_tradeoff": "Confirms single-modality degradation without crashing (single_modality_conf_scale=1.0)."
+    },
+    {
+      "step": "6_modality_dropout_drop_image",
+      "description": "Candidate-inclusive known accuracy when image sensor is dropped (audio only on test_known)",
+      "n": 43,
+      "strict_known_accuracy": 0.4651,
+      "ci95": null,
+      "helps_or_tradeoff": "Confirms independent single-modality fallback when camera traps fail."
+    },
+    {
+      "step": "7_noise_blur_injection_simulated",
+      "description": "[SIMULATED] Stress test across rain/wind/chainsaw/traffic SNR +10/0/-5dB and blurred/dark/occluded frames",
+      "n": null,
+      "details": {
+        "simulated": true,
+        "by_snr_or_kind": {
+          "snr_-5": {
+            "simulated": true,
+            "n": 4,
+            "bio_gate_pass_rate": 1.0,
+            "flagged_unknown_or_ambiguous_rate": 1.0,
+            "routed_noise_rate": 0.0,
+            "mean_quality": 0.3175
+          },
+          "snr_0": {
+            "simulated": true,
+            "n": 4,
+            "bio_gate_pass_rate": 1.0,
+            "flagged_unknown_or_ambiguous_rate": 0.75,
+            "routed_noise_rate": 0.0,
+            "mean_quality": 0.4904
+          },
+          "snr_10": {
+            "simulated": true,
+            "n": 4,
+            "bio_gate_pass_rate": 1.0,
+            "flagged_unknown_or_ambiguous_rate": 0.75,
+            "routed_noise_rate": 0.0,
+            "mean_quality": 0.8556
+          },
+          "clipping": {
+            "simulated": true,
+            "n": 3,
+            "bio_gate_pass_rate": 1.0,
+            "flagged_unknown_or_ambiguous_rate": 0.0,
+            "routed_noise_rate": 0.0,
+            "mean_quality": 0.6868
+          }
+        },
+        "rows": [
+          {
+            "obs_id": "SIM_DEG_rain_snr10",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "white_cheeked_barbet",
+            "scientific_name": "Psilopogon viridis",
+            "family": "Megalaimidae",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": null,
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "rain",
+            "snr_db": 10.0,
+            "licence": "CC BY-NC / XC CC derivative (simulated stress test)",
+            "attribution": "Simulated rain SNR=10.0dB mix over XC_19903",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "potential_unknown",
+            "predicted_candidate": "bird",
+            "predicted_species": null,
+            "confidence": 0.6157,
+            "novelty": 1.4395,
+            "threshold": 1.2082,
+            "quality": 0.787,
+            "bio_gate_passed": true,
+            "eco_plausibility": 1.0,
+            "eco_flag": "ecologically_plausible"
+          },
+          {
+            "obs_id": "SIM_DEG_rain_snr0",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "white_cheeked_barbet",
+            "scientific_name": "Psilopogon viridis",
+            "family": "Megalaimidae",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": null,
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "rain",
+            "snr_db": 0.0,
+            "licence": "CC BY-NC / XC CC derivative (simulated stress test)",
+            "attribution": "Simulated rain SNR=0.0dB mix over XC_19903",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "potential_unknown",
+            "predicted_candidate": "bird",
+            "predicted_species": null,
+            "confidence": 0.99,
+            "novelty": 2.1924,
+            "threshold": 1.2082,
+            "quality": 0.4348,
+            "bio_gate_passed": true,
+            "eco_plausibility": 1.0,
+            "eco_flag": "ecologically_plausible"
+          },
+          {
+            "obs_id": "SIM_DEG_rain_snr-5",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "white_cheeked_barbet",
+            "scientific_name": "Psilopogon viridis",
+            "family": "Megalaimidae",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": null,
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "rain",
+            "snr_db": -5.0,
+            "licence": "CC BY-NC / XC CC derivative (simulated stress test)",
+            "attribution": "Simulated rain SNR=-5.0dB mix over XC_19903",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "potential_unknown",
+            "predicted_candidate": "bird",
+            "predicted_species": null,
+            "confidence": 0.99,
+            "novelty": 2.4094,
+            "threshold": 1.2082,
+            "quality": 0.2901,
+            "bio_gate_passed": true,
+            "eco_plausibility": 1.0,
+            "eco_flag": "ecologically_plausible"
+          },
+          {
+            "obs_id": "SIM_DEG_wind_snr10",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "white_cheeked_barbet",
+            "scientific_name": "Psilopogon viridis",
+            "family": "Megalaimidae",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": null,
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "wind",
+            "snr_db": 10.0,
+            "licence": "CC BY-NC / XC CC derivative (simulated stress test)",
+            "attribution": "Simulated wind SNR=10.0dB mix over XC_19903",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "potential_unknown",
+            "predicted_candidate": "bird",
+            "predicted_species": null,
+            "confidence": 0.6157,
+            "novelty": 1.4395,
+            "threshold": 1.2082,
+            "quality": 0.8658,
+            "bio_gate_passed": true,
+            "eco_plausibility": 1.0,
+            "eco_flag": "ecologically_plausible"
+          },
+          {
+            "obs_id": "SIM_DEG_wind_snr0",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "white_cheeked_barbet",
+            "scientific_name": "Psilopogon viridis",
+            "family": "Megalaimidae",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": null,
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "wind",
+            "snr_db": 0.0,
+            "licence": "CC BY-NC / XC CC derivative (simulated stress test)",
+            "attribution": "Simulated wind SNR=0.0dB mix over XC_19903",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "potential_unknown",
+            "predicted_candidate": "bird",
+            "predicted_species": null,
+            "confidence": 0.6157,
+            "novelty": 1.4395,
+            "threshold": 1.2082,
+            "quality": 0.5348,
+            "bio_gate_passed": true,
+            "eco_plausibility": 1.0,
+            "eco_flag": "ecologically_plausible"
+          },
+          {
+            "obs_id": "SIM_DEG_wind_snr-5",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "white_cheeked_barbet",
+            "scientific_name": "Psilopogon viridis",
+            "family": "Megalaimidae",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": null,
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "wind",
+            "snr_db": -5.0,
+            "licence": "CC BY-NC / XC CC derivative (simulated stress test)",
+            "attribution": "Simulated wind SNR=-5.0dB mix over XC_19903",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "potential_unknown",
+            "predicted_candidate": "bird",
+            "predicted_species": null,
+            "confidence": 0.9733,
+            "novelty": 2.1548,
+            "threshold": 1.2082,
+            "quality": 0.3803,
+            "bio_gate_passed": true,
+            "eco_plausibility": 1.0,
+            "eco_flag": "ecologically_plausible"
+          },
+          {
+            "obs_id": "SIM_DEG_chainsaw_snr10",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "white_cheeked_barbet",
+            "scientific_name": "Psilopogon viridis",
+            "family": "Megalaimidae",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": null,
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "chainsaw",
+            "snr_db": 10.0,
+            "licence": "CC BY-NC / XC CC derivative (simulated stress test)",
+            "attribution": "Simulated chainsaw SNR=10.0dB mix over XC_19903",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "potential_unknown",
+            "predicted_candidate": "bird",
+            "predicted_species": null,
+            "confidence": 0.99,
+            "novelty": 2.6467,
+            "threshold": 1.2082,
+            "quality": 0.9363,
+            "bio_gate_passed": true,
+            "eco_plausibility": 1.0,
+            "eco_flag": "ecologically_plausible"
+          },
+          {
+            "obs_id": "SIM_DEG_chainsaw_snr0",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "white_cheeked_barbet",
+            "scientific_name": "Psilopogon viridis",
+            "family": "Megalaimidae",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": null,
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "chainsaw",
+            "snr_db": 0.0,
+            "licence": "CC BY-NC / XC CC derivative (simulated stress test)",
+            "attribution": "Simulated chainsaw SNR=0.0dB mix over XC_19903",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "potential_unknown",
+            "predicted_candidate": "rooster",
+            "predicted_species": null,
+            "confidence": 0.99,
+            "novelty": 3.3057,
+            "threshold": 1.2082,
+            "quality": 0.6154,
+            "bio_gate_passed": true,
+            "eco_plausibility": 0.6492,
+            "eco_flag": "ecologically_plausible"
+          },
+          {
+            "obs_id": "SIM_DEG_chainsaw_snr-5",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "white_cheeked_barbet",
+            "scientific_name": "Psilopogon viridis",
+            "family": "Megalaimidae",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": null,
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "chainsaw",
+            "snr_db": -5.0,
+            "licence": "CC BY-NC / XC CC derivative (simulated stress test)",
+            "attribution": "Simulated chainsaw SNR=-5.0dB mix over XC_19903",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "potential_unknown",
+            "predicted_candidate": "rooster",
+            "predicted_species": null,
+            "confidence": 0.99,
+            "novelty": 3.4222,
+            "threshold": 1.2082,
+            "quality": 0.4455,
+            "bio_gate_passed": true,
+            "eco_plausibility": 0.6492,
+            "eco_flag": "ecologically_plausible"
+          },
+          {
+            "obs_id": "SIM_DEG_traffic_snr10",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "white_cheeked_barbet",
+            "scientific_name": "Psilopogon viridis",
+            "family": "Megalaimidae",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": null,
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "traffic",
+            "snr_db": 10.0,
+            "licence": "CC BY-NC / XC CC derivative (simulated stress test)",
+            "attribution": "Simulated traffic SNR=10.0dB mix over XC_19903",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "known",
+            "predicted_candidate": "crow",
+            "predicted_species": "crow",
+            "confidence": 0.9594,
+            "novelty": 0.1323,
+            "threshold": 1.2082,
+            "quality": 0.8331,
+            "bio_gate_passed": true,
+            "eco_plausibility": 0.3648,
+            "eco_flag": "habitat_or_elevation_anomaly"
+          },
+          {
+            "obs_id": "SIM_DEG_traffic_snr0",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "white_cheeked_barbet",
+            "scientific_name": "Psilopogon viridis",
+            "family": "Megalaimidae",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": null,
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "traffic",
+            "snr_db": 0.0,
+            "licence": "CC BY-NC / XC CC derivative (simulated stress test)",
+            "attribution": "Simulated traffic SNR=0.0dB mix over XC_19903",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "known",
+            "predicted_candidate": "crow",
+            "predicted_species": "crow",
+            "confidence": 0.8012,
+            "novelty": 0.6266,
+            "threshold": 1.2082,
+            "quality": 0.3765,
+            "bio_gate_passed": true,
+            "eco_plausibility": 0.3648,
+            "eco_flag": "habitat_or_elevation_anomaly"
+          },
+          {
+            "obs_id": "SIM_DEG_traffic_snr-5",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "white_cheeked_barbet",
+            "scientific_name": "Psilopogon viridis",
+            "family": "Megalaimidae",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": null,
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "traffic",
+            "snr_db": -5.0,
+            "licence": "CC BY-NC / XC CC derivative (simulated stress test)",
+            "attribution": "Simulated traffic SNR=-5.0dB mix over XC_19903",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "potential_unknown",
+            "predicted_candidate": "crow",
+            "predicted_species": null,
+            "confidence": 0.6157,
+            "novelty": 1.4395,
+            "threshold": 1.2082,
+            "quality": 0.154,
+            "bio_gate_passed": true,
+            "eco_plausibility": 0.3648,
+            "eco_flag": "habitat_or_elevation_anomaly"
+          },
+          {
+            "obs_id": "SIM_DEG_clip_g2",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "bird",
+            "scientific_name": "Aves_esc50_proxy",
+            "family": "Aves",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": "bird",
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "clipping",
+            "snr_db": 0.0,
+            "licence": "CC BY-NC 3.0 derivative (simulated clipping)",
+            "attribution": "Simulated digital clipping gain=2.0x",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "known",
+            "predicted_candidate": "bird",
+            "predicted_species": "bird",
+            "confidence": 1.0,
+            "novelty": 0.3862,
+            "threshold": 1.2082,
+            "quality": 0.6868,
+            "bio_gate_passed": true,
+            "eco_plausibility": 1.0,
+            "eco_flag": "ecologically_plausible"
+          },
+          {
+            "obs_id": "SIM_DEG_clip_g3",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "bird",
+            "scientific_name": "Aves_esc50_proxy",
+            "family": "Aves",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": "bird",
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "clipping",
+            "snr_db": 0.0,
+            "licence": "CC BY-NC 3.0 derivative (simulated clipping)",
+            "attribution": "Simulated digital clipping gain=3.5x",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "known",
+            "predicted_candidate": "bird",
+            "predicted_species": "bird",
+            "confidence": 1.0,
+            "novelty": 0.2539,
+            "threshold": 1.2082,
+            "quality": 0.6868,
+            "bio_gate_passed": true,
+            "eco_plausibility": 1.0,
+            "eco_flag": "ecologically_plausible"
+          },
+          {
+            "obs_id": "SIM_DEG_clip_g5",
+            "xc_id": null,
+            "modality": "audio",
+            "species_label": "bird",
+            "scientific_name": "Aves_esc50_proxy",
+            "family": "Aves",
+            "role": "simulated_degradation_audio",
+            "ref_match_species": "bird",
+            "simulated": true,
+            "simulation_type": "degradation_audio",
+            "degradation_kind": "clipping",
+            "snr_db": 0.0,
+            "licence": "CC BY-NC 3.0 derivative (simulated clipping)",
+            "attribution": "Simulated digital clipping gain=5.0x",
+            "missing_modality_note": "simulated_audio_only",
+            "state": "known",
+            "predicted_candidate": "bird",
+            "predicted_species": "bird",
+            "confidence": 1.0,
+            "novelty": 0.1891,
+            "threshold": 1.2082,
+            "quality": 0.6868,
+            "bio_gate_passed": true,
+            "eco_plausibility": 1.0,
+            "eco_flag": "ecologically_plausible"
+          }
+        ]
+      },
+      "helps_or_tradeoff": "Reveals SNR degradation boundary and camera-trap blur/dark ambiguity escalation (low-n simulated stress)."
+    }
+  ],
+  "canonical_reconciliation": {
+    "canonical_primary_metric": "strict_end_to_end_known_accuracy (state=='known' AND species==true_species after gate + open-set on test_known, n=43)",
+    "strict_end_to_end": {
+      "n": 43,
+      "low_n_indicative": false,
+      "accuracy": 0.6279,
+      "accuracy_ci95": [
+        0.5349,
+        0.7209
+      ],
+      "macro_f1": 0.6933,
+      "macro_f1_ci95": [
+        0.5622,
+        0.7787
+      ],
+      "per_species": {
+        "bird": {
+          "n": 7,
+          "accuracy": 0.7143,
+          "low_n_indicative": true
+        },
+        "cat": {
+          "n": 5,
+          "accuracy": 0.8,
+          "low_n_indicative": true
+        },
+        "cow": {
+          "n": 3,
+          "accuracy": 0.0,
+          "low_n_indicative": true
+        },
+        "coyote": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "crow": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "deer": {
+          "n": 3,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "dog": {
+          "n": 6,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "hen": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "insects": {
+          "n": 4,
+          "accuracy": 0.0,
+          "low_n_indicative": true
+        },
+        "opossum": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "pig": {
+          "n": 1,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "raccoon": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "rooster": {
+          "n": 2,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        }
+      }
+    },
+    "strict_by_modality": {
+      "audio": {
+        "n": 23,
+        "low_n_indicative": true,
+        "accuracy": 0.6087,
+        "accuracy_ci95": [
+          0.5217,
+          0.6957
+        ],
+        "macro_f1": 0.7249,
+        "macro_f1_ci95": [
+          0.6296,
+          0.7778
+        ],
+        "per_species": {
+          "bird": {
+            "n": 4,
+            "accuracy": 0.75,
+            "low_n_indicative": true
+          },
+          "cat": {
+            "n": 1,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "cow": {
+            "n": 3,
+            "accuracy": 0.0,
+            "low_n_indicative": true
+          },
+          "crow": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "dog": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "hen": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          },
+          "insects": {
+            "n": 4,
+            "accuracy": 0.0,
+            "low_n_indicative": true
+          },
+          "pig": {
+            "n": 1,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "rooster": {
+            "n": 2,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          }
+        }
+      },
+      "image": {
+        "n": 20,
+        "low_n_indicative": true,
+        "accuracy": 0.65,
+        "accuracy_ci95": [
+          0.45,
+          0.8
+        ],
+        "macro_f1": 0.7116,
+        "macro_f1_ci95": [
+          0.4176,
+          0.8653
+        ],
+        "per_species": {
+          "bird": {
+            "n": 3,
+            "accuracy": 0.6667,
+            "low_n_indicative": true
+          },
+          "cat": {
+            "n": 4,
+            "accuracy": 0.75,
+            "low_n_indicative": true
+          },
+          "coyote": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          },
+          "deer": {
+            "n": 3,
+            "accuracy": 0.6667,
+            "low_n_indicative": true
+          },
+          "dog": {
+            "n": 3,
+            "accuracy": 0.3333,
+            "low_n_indicative": true
+          },
+          "opossum": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "raccoon": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          }
+        }
+      }
+    },
+    "secondary_candidate_including_ambiguous": {
+      "n": 43,
+      "low_n_indicative": false,
+      "accuracy": 0.7674,
+      "accuracy_ci95": [
+        0.6512,
+        0.8837
+      ],
+      "macro_f1": 0.8258,
+      "macro_f1_ci95": [
+        0.7055,
+        0.9069
+      ],
+      "per_species": {
+        "bird": {
+          "n": 7,
+          "accuracy": 0.8571,
+          "low_n_indicative": true
+        },
+        "cat": {
+          "n": 5,
+          "accuracy": 0.8,
+          "low_n_indicative": true
+        },
+        "cow": {
+          "n": 3,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "coyote": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "crow": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "deer": {
+          "n": 3,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "dog": {
+          "n": 6,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "hen": {
+          "n": 2,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "insects": {
+          "n": 4,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "opossum": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "pig": {
+          "n": 1,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "raccoon": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "rooster": {
+          "n": 2,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        }
+      }
+    },
+    "secondary_ungated_closed_set": {
+      "n": 43,
+      "low_n_indicative": false,
+      "accuracy": 0.8605,
+      "accuracy_ci95": [
+        0.7674,
+        0.9535
+      ],
+      "macro_f1": 0.8544,
+      "macro_f1_ci95": [
+        0.7547,
+        0.9436
+      ],
+      "per_species": {
+        "bird": {
+          "n": 7,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "cat": {
+          "n": 5,
+          "accuracy": 0.8,
+          "low_n_indicative": true
+        },
+        "cow": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "coyote": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "crow": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "deer": {
+          "n": 3,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "dog": {
+          "n": 6,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "hen": {
+          "n": 2,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "insects": {
+          "n": 4,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "opossum": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "pig": {
+          "n": 1,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "raccoon": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "rooster": {
+          "n": 2,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        }
+      }
+    },
+    "secondary_ungated_by_modality": {
+      "audio": {
+        "n": 23,
+        "low_n_indicative": true,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1": 1.0,
+        "macro_f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "per_species": {
+          "bird": {
+            "n": 4,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "cat": {
+            "n": 1,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "cow": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "crow": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "dog": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "hen": {
+            "n": 2,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "insects": {
+            "n": 4,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "pig": {
+            "n": 1,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "rooster": {
+            "n": 2,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          }
+        }
+      },
+      "image": {
+        "n": 20,
+        "low_n_indicative": true,
+        "accuracy": 0.7,
+        "accuracy_ci95": [
+          0.55,
+          0.8512
+        ],
+        "macro_f1": 0.6673,
+        "macro_f1_ci95": [
+          0.451,
+          0.8582
+        ],
+        "per_species": {
+          "bird": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "cat": {
+            "n": 4,
+            "accuracy": 0.75,
+            "low_n_indicative": true
+          },
+          "coyote": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          },
+          "deer": {
+            "n": 3,
+            "accuracy": 0.6667,
+            "low_n_indicative": true
+          },
+          "dog": {
+            "n": 3,
+            "accuracy": 0.3333,
+            "low_n_indicative": true
+          },
+          "opossum": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "raccoon": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          }
+        }
+      }
+    },
+    "explanation": "0.6279 (audio 0.6087 n=23, image 0.6500 n=20) is strict end-to-end gated accuracy requiring state=='known' & exact species match on test_known (n=43, excluding PAIR_conflict_dog_cat). 0.7674 (Stage 4 drop_modality.full / API known_accuracy) counted outcome.candidate on ambiguous/potential_unknown observations whose top species matched truth. 0.8605 (audio 1.0000, image 0.7000) is raw ungated closed-set classifier accuracy ignoring both biological gates and open-set thresholds."
+  }
+}

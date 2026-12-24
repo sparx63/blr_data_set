@@ -1,0 +1,444 @@
+{
+  "available": true,
+  "simulated": true,
+  "waveform_separation_claimed": false,
+  "scoring_backend": "BirdNET 3.0 multi-label ONNX (OpenSoundscape not installed in env; BirdNET ONNX provides native window multi-label logits)",
+  "window_s": 3.0,
+  "hop_s": 1.5,
+  "min_label_score": 0.25,
+  "iou_threshold": 0.3,
+  "n_files": 6,
+  "n_gt_intervals": 12,
+  "n_pred_intervals": 12,
+  "low_n_indicative": true,
+  "true_positives": 12,
+  "interval_precision": 1.0,
+  "interval_recall": 1.0,
+  "interval_f1": 1.0,
+  "mean_matched_iou": 0.7176,
+  "overlap_pair_detection_rate": 1.0,
+  "note": "Evaluated on 6 simulated 12s 2-call overlap mixes (n_gt=12 intervals, low-n indicative). Generic ESC-50 'bird' ground truth matches non-domestic avian BirdNET labels; no waveform separation claimed.",
+  "files": [
+    {
+      "obs_id": "SIM_OVL_barbet_bulbul_01",
+      "simulated": true,
+      "duration_s": 12.0,
+      "overlap_detected": true,
+      "ground_truth": [
+        {
+          "species_or_signature": "white_cheeked_barbet",
+          "start_s": 0.5,
+          "end_s": 5.5
+        },
+        {
+          "species_or_signature": "red_whiskered_bulbul",
+          "start_s": 4.0,
+          "end_s": 9.0
+        }
+      ],
+      "predicted_events": [
+        {
+          "event_id": "SIM_OVL_barbet_bulbul_01_ev_01",
+          "start_s": 0.0,
+          "end_s": 7.5,
+          "duration_s": 7.5,
+          "label": "Psilopogon viridis_White-cheeked Barbet",
+          "canonical_label": "white_cheeked_barbet",
+          "confidence": 0.8944,
+          "peak_score": 0.9293,
+          "mean_quality": 0.8599,
+          "bio_gate_passed": true,
+          "mean_p_biological": 0.9164,
+          "window_count": 4,
+          "window_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "evidence": "4 overlapping 3.0s window(s) [0.00s\u20137.50s], peak=0.929, mean_quality=0.86, p_bio=0.92; multi-label window scoring (no waveform separation).",
+          "waveform_separation_claimed": false
+        },
+        {
+          "event_id": "SIM_OVL_barbet_bulbul_01_ev_02",
+          "start_s": 3.0,
+          "end_s": 10.5,
+          "duration_s": 7.5,
+          "label": "Pycnonotus jocosus_Red-whiskered Bulbul",
+          "canonical_label": "red_whiskered_bulbul",
+          "confidence": 0.8578,
+          "peak_score": 0.9431,
+          "mean_quality": 0.8732,
+          "bio_gate_passed": true,
+          "mean_p_biological": 0.9219,
+          "window_count": 4,
+          "window_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "evidence": "4 overlapping 3.0s window(s) [3.00s\u201310.50s], peak=0.943, mean_quality=0.87, p_bio=0.92; multi-label window scoring (no waveform separation).",
+          "waveform_separation_claimed": false
+        }
+      ],
+      "matched_tp": 2,
+      "n_gt": 2,
+      "n_pred": 2,
+      "matched_ious": [
+        0.6667,
+        0.6667
+      ]
+    },
+    {
+      "obs_id": "SIM_OVL_barbet_crow_02",
+      "simulated": true,
+      "duration_s": 12.0,
+      "overlap_detected": true,
+      "ground_truth": [
+        {
+          "species_or_signature": "white_cheeked_barbet",
+          "start_s": 1.0,
+          "end_s": 6.0
+        },
+        {
+          "species_or_signature": "crow",
+          "start_s": 4.5,
+          "end_s": 9.5
+        }
+      ],
+      "predicted_events": [
+        {
+          "event_id": "SIM_OVL_barbet_crow_02_ev_01",
+          "start_s": 0.0,
+          "end_s": 7.5,
+          "duration_s": 7.5,
+          "label": "Psilopogon viridis_White-cheeked Barbet",
+          "canonical_label": "white_cheeked_barbet",
+          "confidence": 0.8904,
+          "peak_score": 0.9158,
+          "mean_quality": 0.9048,
+          "bio_gate_passed": true,
+          "mean_p_biological": 0.8888,
+          "window_count": 4,
+          "window_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "evidence": "4 overlapping 3.0s window(s) [0.00s\u20137.50s], peak=0.916, mean_quality=0.90, p_bio=0.89; multi-label window scoring (no waveform separation).",
+          "waveform_separation_claimed": false
+        },
+        {
+          "event_id": "SIM_OVL_barbet_crow_02_ev_02",
+          "start_s": 4.5,
+          "end_s": 12.0,
+          "duration_s": 7.5,
+          "label": "Corvus splendens_House Crow",
+          "canonical_label": "crow",
+          "confidence": 0.8526,
+          "peak_score": 0.9321,
+          "mean_quality": 0.8531,
+          "bio_gate_passed": true,
+          "mean_p_biological": 0.8698,
+          "window_count": 4,
+          "window_indices": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "evidence": "4 overlapping 3.0s window(s) [4.50s\u201312.00s], peak=0.932, mean_quality=0.85, p_bio=0.87; multi-label window scoring (no waveform separation).",
+          "waveform_separation_claimed": false
+        }
+      ],
+      "matched_tp": 2,
+      "n_gt": 2,
+      "n_pred": 2,
+      "matched_ious": [
+        0.6667,
+        0.6667
+      ]
+    },
+    {
+      "obs_id": "SIM_OVL_bird_crow_03",
+      "simulated": true,
+      "duration_s": 12.0,
+      "overlap_detected": true,
+      "ground_truth": [
+        {
+          "species_or_signature": "bird",
+          "start_s": 0.5,
+          "end_s": 5.5
+        },
+        {
+          "species_or_signature": "crow",
+          "start_s": 3.5,
+          "end_s": 8.5
+        }
+      ],
+      "predicted_events": [
+        {
+          "event_id": "SIM_OVL_bird_crow_03_ev_01",
+          "start_s": 0.0,
+          "end_s": 6.0,
+          "duration_s": 6.0,
+          "label": "Meliphaga lewinii_Lewin's Honeyeater",
+          "canonical_label": "lewin_s_honeyeater",
+          "confidence": 0.7293,
+          "peak_score": 0.7952,
+          "mean_quality": 0.8006,
+          "bio_gate_passed": true,
+          "mean_p_biological": 0.7967,
+          "window_count": 3,
+          "window_indices": [
+            0,
+            1,
+            2
+          ],
+          "evidence": "3 overlapping 3.0s window(s) [0.00s\u20136.00s], peak=0.795, mean_quality=0.80, p_bio=0.80; multi-label window scoring (no waveform separation).",
+          "waveform_separation_claimed": false
+        },
+        {
+          "event_id": "SIM_OVL_bird_crow_03_ev_02",
+          "start_s": 1.5,
+          "end_s": 10.5,
+          "duration_s": 9.0,
+          "label": "Corvus splendens_House Crow",
+          "canonical_label": "crow",
+          "confidence": 0.8588,
+          "peak_score": 0.8974,
+          "mean_quality": 0.8517,
+          "bio_gate_passed": true,
+          "mean_p_biological": 0.843,
+          "window_count": 5,
+          "window_indices": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "evidence": "5 overlapping 3.0s window(s) [1.50s\u201310.50s], peak=0.897, mean_quality=0.85, p_bio=0.84; multi-label window scoring (no waveform separation).",
+          "waveform_separation_claimed": false
+        }
+      ],
+      "matched_tp": 2,
+      "n_gt": 2,
+      "n_pred": 2,
+      "matched_ious": [
+        0.8333,
+        0.5556
+      ]
+    },
+    {
+      "obs_id": "SIM_OVL_bulbul_bird_04",
+      "simulated": true,
+      "duration_s": 12.0,
+      "overlap_detected": true,
+      "ground_truth": [
+        {
+          "species_or_signature": "red_whiskered_bulbul",
+          "start_s": 1.5,
+          "end_s": 6.5
+        },
+        {
+          "species_or_signature": "bird",
+          "start_s": 5.0,
+          "end_s": 10.0
+        }
+      ],
+      "predicted_events": [
+        {
+          "event_id": "SIM_OVL_bulbul_bird_04_ev_01",
+          "start_s": 1.5,
+          "end_s": 7.5,
+          "duration_s": 6.0,
+          "label": "Pycnonotus jocosus_Red-whiskered Bulbul",
+          "canonical_label": "red_whiskered_bulbul",
+          "confidence": 0.8128,
+          "peak_score": 0.9282,
+          "mean_quality": 0.8363,
+          "bio_gate_passed": true,
+          "mean_p_biological": 0.8502,
+          "window_count": 3,
+          "window_indices": [
+            1,
+            2,
+            3
+          ],
+          "evidence": "3 overlapping 3.0s window(s) [1.50s\u20137.50s], peak=0.928, mean_quality=0.84, p_bio=0.85; multi-label window scoring (no waveform separation).",
+          "waveform_separation_claimed": false
+        },
+        {
+          "event_id": "SIM_OVL_bulbul_bird_04_ev_02",
+          "start_s": 4.5,
+          "end_s": 10.5,
+          "duration_s": 6.0,
+          "label": "Meliphaga lewinii_Lewin's Honeyeater",
+          "canonical_label": "lewin_s_honeyeater",
+          "confidence": 0.8087,
+          "peak_score": 0.8333,
+          "mean_quality": 0.8705,
+          "bio_gate_passed": true,
+          "mean_p_biological": 0.8249,
+          "window_count": 3,
+          "window_indices": [
+            3,
+            4,
+            5
+          ],
+          "evidence": "3 overlapping 3.0s window(s) [4.50s\u201310.50s], peak=0.833, mean_quality=0.87, p_bio=0.82; multi-label window scoring (no waveform separation).",
+          "waveform_separation_claimed": false
+        }
+      ],
+      "matched_tp": 2,
+      "n_gt": 2,
+      "n_pred": 2,
+      "matched_ious": [
+        0.8333,
+        0.8333
+      ]
+    },
+    {
+      "obs_id": "SIM_OVL_crow_barbet_05",
+      "simulated": true,
+      "duration_s": 12.0,
+      "overlap_detected": true,
+      "ground_truth": [
+        {
+          "species_or_signature": "crow",
+          "start_s": 0.5,
+          "end_s": 4.5
+        },
+        {
+          "species_or_signature": "white_cheeked_barbet",
+          "start_s": 3.0,
+          "end_s": 8.0
+        }
+      ],
+      "predicted_events": [
+        {
+          "event_id": "SIM_OVL_crow_barbet_05_ev_01",
+          "start_s": 0.0,
+          "end_s": 4.5,
+          "duration_s": 4.5,
+          "label": "Corvus splendens_House Crow",
+          "canonical_label": "crow",
+          "confidence": 0.7611,
+          "peak_score": 0.9134,
+          "mean_quality": 0.9607,
+          "bio_gate_passed": true,
+          "mean_p_biological": 0.8942,
+          "window_count": 2,
+          "window_indices": [
+            0,
+            1
+          ],
+          "evidence": "2 overlapping 3.0s window(s) [0.00s\u20134.50s], peak=0.913, mean_quality=0.96, p_bio=0.89; multi-label window scoring (no waveform separation).",
+          "waveform_separation_claimed": false
+        },
+        {
+          "event_id": "SIM_OVL_crow_barbet_05_ev_02",
+          "start_s": 1.5,
+          "end_s": 9.0,
+          "duration_s": 7.5,
+          "label": "Psilopogon viridis_White-cheeked Barbet",
+          "canonical_label": "white_cheeked_barbet",
+          "confidence": 0.8941,
+          "peak_score": 0.924,
+          "mean_quality": 0.916,
+          "bio_gate_passed": true,
+          "mean_p_biological": 0.8915,
+          "window_count": 4,
+          "window_indices": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "evidence": "4 overlapping 3.0s window(s) [1.50s\u20139.00s], peak=0.924, mean_quality=0.92, p_bio=0.89; multi-label window scoring (no waveform separation).",
+          "waveform_separation_claimed": false
+        }
+      ],
+      "matched_tp": 2,
+      "n_gt": 2,
+      "n_pred": 2,
+      "matched_ious": [
+        0.8889,
+        0.6667
+      ]
+    },
+    {
+      "obs_id": "SIM_OVL_bird_barbet_06",
+      "simulated": true,
+      "duration_s": 12.0,
+      "overlap_detected": true,
+      "ground_truth": [
+        {
+          "species_or_signature": "bird",
+          "start_s": 1.0,
+          "end_s": 5.0
+        },
+        {
+          "species_or_signature": "white_cheeked_barbet",
+          "start_s": 4.0,
+          "end_s": 9.0
+        }
+      ],
+      "predicted_events": [
+        {
+          "event_id": "SIM_OVL_bird_barbet_06_ev_01",
+          "start_s": 0.0,
+          "end_s": 6.0,
+          "duration_s": 6.0,
+          "label": "Meliphaga lewinii_Lewin's Honeyeater",
+          "canonical_label": "lewin_s_honeyeater",
+          "confidence": 0.8321,
+          "peak_score": 0.8671,
+          "mean_quality": 0.8917,
+          "bio_gate_passed": true,
+          "mean_p_biological": 0.8667,
+          "window_count": 3,
+          "window_indices": [
+            0,
+            1,
+            2
+          ],
+          "evidence": "3 overlapping 3.0s window(s) [0.00s\u20136.00s], peak=0.867, mean_quality=0.89, p_bio=0.87; multi-label window scoring (no waveform separation).",
+          "waveform_separation_claimed": false
+        },
+        {
+          "event_id": "SIM_OVL_bird_barbet_06_ev_02",
+          "start_s": 3.0,
+          "end_s": 10.5,
+          "duration_s": 7.5,
+          "label": "Psilopogon viridis_White-cheeked Barbet",
+          "canonical_label": "white_cheeked_barbet",
+          "confidence": 0.8961,
+          "peak_score": 0.9146,
+          "mean_quality": 0.9447,
+          "bio_gate_passed": true,
+          "mean_p_biological": 0.9076,
+          "window_count": 4,
+          "window_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "evidence": "4 overlapping 3.0s window(s) [3.00s\u201310.50s], peak=0.915, mean_quality=0.94, p_bio=0.91; multi-label window scoring (no waveform separation).",
+          "waveform_separation_claimed": false
+        }
+      ],
+      "matched_tp": 2,
+      "n_gt": 2,
+      "n_pred": 2,
+      "matched_ious": [
+        0.6667,
+        0.6667
+      ]
+    }
+  ]
+}

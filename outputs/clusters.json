@@ -1,0 +1,262 @@
+{
+  "associations": {
+    "audio": {
+      "device": {
+        "v": 0.3153,
+        "chi2": 7.5561,
+        "p_value": 0.672104,
+        "flag": false
+      },
+      "site": {
+        "v": 0.468,
+        "chi2": 16.648,
+        "p_value": 0.082526,
+        "flag": false
+      },
+      "hour": {
+        "v": 0.6906,
+        "chi2": 36.242,
+        "p_value": 0.364426,
+        "flag": false
+      }
+    },
+    "image": {
+      "device": {
+        "v": 1.0,
+        "chi2": 5.0,
+        "p_value": 0.171797,
+        "flag": false
+      },
+      "site": {
+        "v": 0.25,
+        "chi2": 0.3125,
+        "p_value": 0.57615,
+        "flag": false
+      },
+      "hour": {
+        "v": 0.0,
+        "chi2": 0.0,
+        "p_value": 1.0,
+        "flag": false
+      }
+    }
+  },
+  "clusters": [
+    {
+      "cluster_id": "aud_0",
+      "modality_space": "audio",
+      "size": 12,
+      "coherence": 0.781,
+      "stability_ari": 0.8988,
+      "artefact_flag": false,
+      "reasons": [],
+      "nearest_known_species": "cow",
+      "nearest_known_distance": 0.1439,
+      "representative_obs_ids": [
+        "AUD_1-49409-B-8",
+        "AUD_1-75190-A-8",
+        "AUD_1-49409-A-8"
+      ],
+      "media_refs": [
+        "/media/spectrogram/AUD_1-49409-B-8.png",
+        "/media/spectrogram/AUD_1-75190-A-8.png",
+        "/media/spectrogram/AUD_1-49409-A-8.png"
+      ],
+      "habitats": [
+        "shola_grassland",
+        "montane_grassland",
+        "moist_deciduous"
+      ],
+      "top_sites": [
+        "Pykara",
+        "Avalanche",
+        "Mudumalai"
+      ],
+      "sample_obs_ids": [
+        "AUD_1-121951-A-8",
+        "AUD_1-196660-B-8",
+        "AUD_1-49409-A-8",
+        "AUD_1-49409-B-8",
+        "AUD_1-57795-A-8",
+        "AUD_1-75190-A-8",
+        "AUD_2-104877-A-3",
+        "AUD_2-119161-A-8"
+      ]
+    },
+    {
+      "cluster_id": "aud_1",
+      "modality_space": "audio",
+      "size": 15,
+      "coherence": 0.8456,
+      "stability_ari": 0.8988,
+      "artefact_flag": false,
+      "reasons": [],
+      "nearest_known_species": "pig",
+      "nearest_known_distance": 0.4445,
+      "representative_obs_ids": [
+        "AUD_2-32515-D-4",
+        "AUD_2-32515-C-4",
+        "AUD_2-32834-A-4"
+      ],
+      "media_refs": [
+        "/media/spectrogram/AUD_2-32515-D-4.png",
+        "/media/spectrogram/AUD_2-32515-C-4.png",
+        "/media/spectrogram/AUD_2-32834-A-4.png"
+      ],
+      "habitats": [
+        "dry_deciduous",
+        "montane_grassland",
+        "moist_deciduous"
+      ],
+      "top_sites": [
+        "Sigur",
+        "Avalanche",
+        "Mudumalai"
+      ],
+      "sample_obs_ids": [
+        "AUD_1-15689-A-4",
+        "AUD_1-15689-B-4",
+        "AUD_1-17970-A-4",
+        "AUD_1-18755-A-4",
+        "AUD_1-18755-B-4",
+        "AUD_1-18757-A-4",
+        "AUD_1-31836-A-4",
+        "AUD_1-31836-B-4"
+      ]
+    },
+    {
+      "cluster_id": "aud_2",
+      "modality_space": "audio",
+      "size": 11,
+      "coherence": 0.6794,
+      "stability_ari": 0.8988,
+      "artefact_flag": false,
+      "reasons": [],
+      "nearest_known_species": "insects",
+      "nearest_known_distance": 0.3969,
+      "representative_obs_ids": [
+        "AUD_1-57318-A-13",
+        "AUD_2-125875-A-13",
+        "AUD_2-96033-A-13"
+      ],
+      "media_refs": [
+        "/media/spectrogram/AUD_1-57318-A-13.png",
+        "/media/spectrogram/AUD_2-125875-A-13.png",
+        "/media/spectrogram/AUD_2-96033-A-13.png"
+      ],
+      "habitats": [
+        "tea_forest_edge",
+        "moist_deciduous",
+        "montane_grassland"
+      ],
+      "top_sites": [
+        "Coonoor",
+        "Mudumalai",
+        "Avalanche"
+      ],
+      "sample_obs_ids": [
+        "AUD_1-57316-A-13",
+        "AUD_1-57318-A-13",
+        "AUD_1-59102-A-13",
+        "AUD_1-80840-A-13",
+        "AUD_2-106019-A-13",
+        "AUD_2-110613-A-13",
+        "AUD_2-125821-A-13",
+        "AUD_2-125875-A-13"
+      ]
+    },
+    {
+      "cluster_id": "img_0",
+      "modality_space": "image",
+      "size": 2,
+      "coherence": 0.8042,
+      "stability_ari": 0.6891,
+      "artefact_flag": false,
+      "reasons": [],
+      "nearest_known_species": "dog",
+      "nearest_known_distance": 0.1147,
+      "representative_obs_ids": [
+        "IMG_591e421a-23d2-11e8-a6a3-ec086b02610b",
+        "IMG_58857dd0-23d2-11e8-a6a3-ec086b02610b"
+      ],
+      "media_refs": [
+        "/media/crop/IMG_591e421a-23d2-11e8-a6a3-ec086b02610b.jpg",
+        "/media/crop/IMG_58857dd0-23d2-11e8-a6a3-ec086b02610b.jpg"
+      ],
+      "habitats": [
+        "moist_deciduous"
+      ],
+      "top_sites": [
+        "Mudumalai"
+      ],
+      "sample_obs_ids": [
+        "IMG_58857dd0-23d2-11e8-a6a3-ec086b02610b",
+        "IMG_591e421a-23d2-11e8-a6a3-ec086b02610b"
+      ]
+    },
+    {
+      "cluster_id": "img_1",
+      "modality_space": "image",
+      "size": 3,
+      "coherence": 0.8147,
+      "stability_ari": 0.6891,
+      "artefact_flag": false,
+      "reasons": [],
+      "nearest_known_species": "bird",
+      "nearest_known_distance": 0.0825,
+      "representative_obs_ids": [
+        "IMG_592f7321-23d2-11e8-a6a3-ec086b02610b",
+        "IMG_5a07cc66-23d2-11e8-a6a3-ec086b02610b",
+        "IMG_58e598ee-23d2-11e8-a6a3-ec086b02610b"
+      ],
+      "media_refs": [
+        "/media/crop/IMG_592f7321-23d2-11e8-a6a3-ec086b02610b.jpg",
+        "/media/crop/IMG_5a07cc66-23d2-11e8-a6a3-ec086b02610b.jpg",
+        "/media/crop/IMG_58e598ee-23d2-11e8-a6a3-ec086b02610b.jpg"
+      ],
+      "habitats": [
+        "montane_grassland",
+        "moist_deciduous"
+      ],
+      "top_sites": [
+        "Avalanche",
+        "Mudumalai"
+      ],
+      "sample_obs_ids": [
+        "IMG_58e598ee-23d2-11e8-a6a3-ec086b02610b",
+        "IMG_592f7321-23d2-11e8-a6a3-ec086b02610b",
+        "IMG_5a07cc66-23d2-11e8-a6a3-ec086b02610b"
+      ]
+    }
+  ],
+  "evaluation": {
+    "audio": {
+      "quality": {
+        "silhouette": 0.5011,
+        "stability_ari": 0.8988,
+        "mean_coherence": 0.7687
+      },
+      "held_out_eval": {
+        "n_labelled": 33,
+        "purity": 0.963,
+        "ari": 0.8279,
+        "nmi": 0.7642,
+        "low_n_warning": null
+      }
+    },
+    "image": {
+      "quality": {
+        "silhouette": 0.1237,
+        "stability_ari": 0.6891,
+        "mean_coherence": 0.8095
+      },
+      "held_out_eval": {
+        "n_labelled": 6,
+        "purity": 0.8,
+        "ari": 0.3182,
+        "nmi": 0.6853,
+        "low_n_warning": "low-n, indicative (n=6 < 30)"
+      }
+    }
+  }
+}

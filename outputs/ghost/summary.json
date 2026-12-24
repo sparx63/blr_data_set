@@ -1,0 +1,113 @@
+{
+  "run_id": "ghost_20261223_172315",
+  "generated_at": "2026-12-23T17:23:15+00:00",
+  "offline_only": true,
+  "adaption_extra_enabled": false,
+  "epistemic_note": "All occupancy estimates, credible intervals, trend classifications, and driver attributions reflect probabilistic model estimates and observed covariate associations rather than confirmed causal proof.",
+  "splits": {
+    "CENTRAL": {
+      "cal": 20,
+      "blind": 20,
+      "total": 40
+    },
+    "NORTH": {
+      "cal": 20,
+      "blind": 20,
+      "total": 40
+    },
+    "SOUTH": {
+      "cal": 20,
+      "blind": 20,
+      "total": 40
+    }
+  },
+  "cleaning_highlights": {
+    "rows_dropped": 1153,
+    "suspect_detections_on_unrun_surveys": 130,
+    "joins_zero_loss_verified": true
+  },
+  "cal_validation": {
+    "bayesian_oof_cv": {
+      "brier_score": 0.09029,
+      "log_loss": 0.29058,
+      "auroc": 0.94607,
+      "ece": 0.01493,
+      "mean_site_wave_rmse": 0.09769
+    },
+    "naive_raw_detection_baseline": {
+      "brier_score": 0.29202,
+      "auroc": 0.88828,
+      "ece": 0.34456,
+      "mean_site_wave_rmse": 0.37069
+    },
+    "interval_coverage": {
+      "species_x_wave_95_coverage": {
+        "groups": "species_id/wave",
+        "n_groups": 40,
+        "covered": 40,
+        "coverage_95": 1.0
+      },
+      "region_x_wave_95_coverage": {
+        "groups": "region/wave",
+        "n_groups": 12,
+        "covered": 12,
+        "coverage_95": 1.0
+      },
+      "mean_credible_width": 0.1326
+    },
+    "trend_accuracy_bayes_vs_naive": {
+      "bayes_accuracy": 0.7667,
+      "naive_accuracy": 0.5383
+    },
+    "optimizer_loss_capture_bayes_vs_greedy_naive_random": {
+      "milp_posterior": 0.3489,
+      "greedy_posterior": 0.3489,
+      "naive_trend_milp": 0.3741,
+      "random_feasible_mean": 0.1674
+    }
+  },
+  "blind_results": {
+    "n_blind_sites": 60,
+    "n_site_species_wave_estimates": 2400,
+    "mean_psi": 0.5108,
+    "trend_class_counts": {
+      "STABLE": 195,
+      "GENUINE_LOSS": 132,
+      "FALSE_INCREASE": 113,
+      "GHOST_DECLINE": 92,
+      "GENUINE_GAIN": 68
+    },
+    "masked_by_false_positives_count": 2,
+    "selected_sites_count": 20,
+    "selected_total_cost": 30,
+    "selected_region_counts": {
+      "CENTRAL": 6,
+      "NORTH": 9,
+      "SOUTH": 5
+    },
+    "selected_site_ids": [
+      "SITE-113",
+      "SITE-031",
+      "SITE-062",
+      "SITE-073",
+      "SITE-015",
+      "SITE-047",
+      "SITE-039",
+      "SITE-040",
+      "SITE-096",
+      "SITE-074",
+      "SITE-041",
+      "SITE-026",
+      "SITE-001",
+      "SITE-114",
+      "SITE-009",
+      "SITE-088",
+      "SITE-004",
+      "SITE-099",
+      "SITE-044",
+      "SITE-077"
+    ]
+  },
+  "audit_trail_appended": 0,
+  "frozen_params_sha256": "1ec1f424c14f99ced0821cc45f22fd5d82f8f394b56c4ac23f5039378a79af34"
+}

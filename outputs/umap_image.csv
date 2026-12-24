@@ -1,0 +1,7 @@
+obs_id,modality_space,x,y,cluster_id,artefact_flag,state,priority
+IMG_58857dd0-23d2-11e8-a6a3-ec086b02610b,image,-2.23023,-13.11139,img_0,False,potential_unknown,0.6548
+IMG_58c7ef9e-23d2-11e8-a6a3-ec086b02610b,image,-2.94776,-13.6938,,False,potential_unknown,0.5577
+IMG_58e598ee-23d2-11e8-a6a3-ec086b02610b,image,-1.38971,-14.41722,img_1,False,potential_unknown,0.5762
+IMG_591e421a-23d2-11e8-a6a3-ec086b02610b,image,-1.47973,-13.49642,img_0,False,potential_unknown,0.6572
+IMG_592f7321-23d2-11e8-a6a3-ec086b02610b,image,-2.41801,-14.52393,img_1,False,potential_unknown,0.5921
+IMG_5a07cc66-23d2-11e8-a6a3-ec086b02610b,image,-1.96456,-15.14053,img_1,False,potential_unknown,0.6679

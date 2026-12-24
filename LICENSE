@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2026 Beyond the Canopy Contributors (Ooty Hacks 2026, Mission 02)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+DATA & MODEL SOURCE LICENCE NOTICE
+-------------------------------------------------------------------------------
+This MIT licence covers project source code only. Third-party datasets,
+curated media clips/thumbnails, and pretrained model weights retain their
+respective upstream licences:
+
+1. ESC-50 (Karol J. Piczak / Freesound): Dataset-wide CC BY-NC 3.0; individual
+   clips CC0 / CC BY (see data/demo_pack/MANIFEST.csv and media/ATTRIBUTION.csv).
+2. Caltech Camera Traps (Beery et al. / NPS / USGS via LILA BC):
+   Community Data License Agreement - Permissive 1.0 (CDLA-Permissive-1.0).
+3. iNaturalist Nilgiris Research-Grade Extension: Individual observation CC0,
+   CC BY, CC BY-NC, or CC BY-SA with observer attribution (see docs/DATA_SOURCES.md).
+4. MODIS / Open-Meteo / SoIB 2026 / Western Ghats catalog tables: Open public
+   scientific releases documented in catalog/README.md.
+5. Upstream models: CLAP (MIT/CC0), BirdNET 3.0 (MIT code / Apache-2.0 weights),
+   MegaDetector v5 (MIT), BioCLIP 2 (MIT).

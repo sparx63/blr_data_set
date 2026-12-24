@@ -1,0 +1,20 @@
+review_required: true
+status: dry_run
+reason: dry_run
+note: Review and merge approved entries manually into configs/taxonomy_aliases.yaml
+  before re-running Stage 2.
+unseen_labels_inspected:
+- raccoon
+- opossum
+- deer
+- coyote
+- crow
+- insects
+- conflict
+unmapped_columns_inspected:
+- table: proxy_observations.csv
+  column: month
+- table: proxy_observations.csv
+  column: modality
+proposed_synonyms: {}
+proposed_column_roles: {}

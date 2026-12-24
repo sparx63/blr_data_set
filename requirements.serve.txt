@@ -1,0 +1,13 @@
+# Pinned minimal runtime requirements for serving precomputed v2 API + curated dashboard media bundle
+fastapi==0.168.3
+uvicorn[standard]==0.58.0
+starlette==1.11.2
+pydantic==2.14.4
+python-multipart==0.0.37
+python-dotenv==1.2.4
+PyYAML==6.0.5
+pandas==2.3.3
+numpy==2.2.6
+requests==2.34.2
+scikit-learn==1.9.1
+joblib==1.6.0

@@ -1,0 +1,4737 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Beyond the Canopy v2 API",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Root Index",
+        "operationId": "root_index__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pipeline/status": {
+      "get": {
+        "summary": "Run Status",
+        "operationId": "run_status_api_pipeline_status_get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PipelineStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/run/status": {
+      "get": {
+        "summary": "Run Status",
+        "operationId": "run_status_api_run_status_get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PipelineStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pipeline/run": {
+      "post": {
+        "summary": "Trigger Pipeline",
+        "operationId": "trigger_pipeline_api_pipeline_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PipelineRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PipelineRunResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/predictions": {
+      "get": {
+        "summary": "List Predictions",
+        "operationId": "list_predictions_api_predictions_get",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "known",
+                    "potential_unknown",
+                    "noise",
+                    "ambiguous"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State"
+            }
+          },
+          {
+            "name": "site",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Site"
+            }
+          },
+          {
+            "name": "modality",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "audio",
+                    "image",
+                    "both"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Modality"
+            }
+          },
+          {
+            "name": "cluster_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cluster Id"
+            }
+          },
+          {
+            "name": "min_priority",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Priority"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "priority",
+                "confidence",
+                "timestamp"
+              ],
+              "type": "string",
+              "default": "priority",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionsPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/predictions/{obs_id}": {
+      "get": {
+        "summary": "Get Prediction",
+        "operationId": "get_prediction_api_predictions__obs_id__get",
+        "parameters": [
+          {
+            "name": "obs_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+              "title": "Obs Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationPrediction"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/metrics": {
+      "get": {
+        "summary": "Get Metrics",
+        "operationId": "get_metrics_api_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/unknown-proof": {
+      "get": {
+        "summary": "Get Unknown Proof",
+        "operationId": "get_unknown_proof_api_unknown_proof_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Unknown Proof Api Unknown Proof Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/adaption": {
+      "get": {
+        "summary": "Get Adaption",
+        "description": "Serve Adaption AI usage log, curation quality scores, and explanation audit summary.",
+        "operationId": "get_adaption_api_adaption_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Adaption Api Adaption Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/before-after": {
+      "get": {
+        "summary": "Get Before After",
+        "operationId": "get_before_after_api_before_after_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Before After Api Before After Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/twist-u1": {
+      "get": {
+        "summary": "Get Twist U1",
+        "operationId": "get_twist_u1_api_twist_u1_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Twist U1 Api Twist U1 Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/xc-openset": {
+      "get": {
+        "summary": "Get Xc Openset",
+        "description": "Serve multi-split real Xeno-canto same-family wildlife open-set benchmark.",
+        "operationId": "get_xc_openset_api_xc_openset_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Xc Openset Api Xc Openset Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/events": {
+      "get": {
+        "summary": "Get Events",
+        "description": "Serve per-observation timed acoustic events and simulated 2-call overlap evaluation.",
+        "operationId": "get_events_api_events_get",
+        "parameters": [
+          {
+            "name": "obs_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Obs Id"
+            }
+          },
+          {
+            "name": "include_simulated",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Include Simulated"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Events Api Events Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/registry": {
+      "get": {
+        "summary": "Get Registry",
+        "operationId": "get_registry_api_registry_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Registry Api Registry Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/report": {
+      "get": {
+        "summary": "Get Investigation Report",
+        "operationId": "get_investigation_report_api_report_get",
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "json",
+                "html"
+              ],
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clusters": {
+      "get": {
+        "summary": "Get Clusters",
+        "operationId": "get_clusters_api_clusters_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClustersResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/umap": {
+      "get": {
+        "summary": "Get Umap",
+        "operationId": "get_umap_api_umap_get",
+        "parameters": [
+          {
+            "name": "modality_space",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "audio",
+                    "image"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Modality Space"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UmapPoint"
+                  },
+                  "title": "Response Get Umap Api Umap Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/audit": {
+      "get": {
+        "summary": "Get Audit",
+        "operationId": "get_audit_api_audit_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/habitat/sites": {
+      "get": {
+        "summary": "Get Habitat Sites",
+        "operationId": "get_habitat_sites_api_habitat_sites_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HabitatSitesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/whatif/{obs_id}": {
+      "get": {
+        "summary": "Whatif",
+        "operationId": "whatif_api_whatif__obs_id__get",
+        "parameters": [
+          {
+            "name": "obs_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+              "title": "Obs Id"
+            }
+          },
+          {
+            "name": "drop",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "audio",
+                "image"
+              ],
+              "type": "string",
+              "default": "audio",
+              "title": "Drop"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatIfResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analyze": {
+      "post": {
+        "summary": "Analyze Upload",
+        "description": "Single-observation live inference if models fit & are enabled; else clear unavailable flag.",
+        "operationId": "analyze_upload_api_analyze_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_analyze_upload_api_analyze_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Analyze Upload Api Analyze Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/speak": {
+      "post": {
+        "summary": "Speak",
+        "operationId": "speak_api_speak_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpeakRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeakResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/observations/{obs_id}/review": {
+      "post": {
+        "summary": "Review Observation",
+        "operationId": "review_observation_api_observations__obs_id__review_post",
+        "parameters": [
+          {
+            "name": "obs_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+              "title": "Obs Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/observations/{obs_id}/history": {
+      "get": {
+        "summary": "Observation History",
+        "operationId": "observation_history_api_observations__obs_id__history_get",
+        "parameters": [
+          {
+            "name": "obs_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+              "title": "Obs Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationHistoryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/review/queue": {
+      "get": {
+        "summary": "Review Queue",
+        "operationId": "review_queue_api_review_queue_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "include_reviewed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Include Reviewed"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "known",
+                    "potential_unknown",
+                    "noise",
+                    "ambiguous"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State"
+            }
+          },
+          {
+            "name": "include_artefacts",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Include Artefacts"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewQueueResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews/export": {
+      "get": {
+        "summary": "Export Reviews",
+        "operationId": "export_reviews_api_reviews_export_get",
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ghost/summary": {
+      "get": {
+        "summary": "Ghost Summary",
+        "operationId": "ghost_summary_api_ghost_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Ghost Summary Api Ghost Summary Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ghost/audit": {
+      "get": {
+        "summary": "Ghost Audit",
+        "operationId": "ghost_audit_api_ghost_audit_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Ghost Audit Api Ghost Audit Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ghost/cal-validation": {
+      "get": {
+        "summary": "Ghost Cal Validation",
+        "operationId": "ghost_cal_validation_api_ghost_cal_validation_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Ghost Cal Validation Api Ghost Cal Validation Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ghost/detection-model": {
+      "get": {
+        "summary": "Ghost Detection Model",
+        "operationId": "ghost_detection_model_api_ghost_detection_model_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Ghost Detection Model Api Ghost Detection Model Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ghost/sites": {
+      "get": {
+        "summary": "Ghost Sites",
+        "operationId": "ghost_sites_api_ghost_sites_get",
+        "parameters": [
+          {
+            "name": "split",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Split"
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          },
+          {
+            "name": "site_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Site Id"
+            }
+          },
+          {
+            "name": "species_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Species Id"
+            }
+          },
+          {
+            "name": "wave",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Wave"
+            }
+          },
+          {
+            "name": "min_psi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Psi"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 5000,
+              "minimum": 1,
+              "default": 200,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GhostPsiPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ghost/trends": {
+      "get": {
+        "summary": "Ghost Trends",
+        "operationId": "ghost_trends_api_ghost_trends_get",
+        "parameters": [
+          {
+            "name": "split",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Split"
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          },
+          {
+            "name": "species_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Species Id"
+            }
+          },
+          {
+            "name": "guild",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Guild"
+            }
+          },
+          {
+            "name": "trend_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Trend Class"
+            }
+          },
+          {
+            "name": "masked_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Masked Only"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2000,
+              "minimum": 1,
+              "default": 200,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GhostTrendsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ghost/optimizer": {
+      "get": {
+        "summary": "Ghost Optimizer",
+        "operationId": "ghost_optimizer_api_ghost_optimizer_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Ghost Optimizer Api Ghost Optimizer Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/media/attribution": {
+      "get": {
+        "summary": "Media Attribution",
+        "operationId": "media_attribution_api_media_attribution_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Media Attribution Api Media Attribution Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/media/status/{obs_id}": {
+      "get": {
+        "summary": "Media Status",
+        "operationId": "media_status_api_media_status__obs_id__get",
+        "parameters": [
+          {
+            "name": "obs_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+              "title": "Obs Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Media Status Api Media Status  Obs Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/media/{kind}/{name}": {
+      "get": {
+        "summary": "Serve Media",
+        "operationId": "serve_media_media__kind___name__get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/media/{kind}/{name}": {
+      "get": {
+        "summary": "Serve Media",
+        "operationId": "serve_media_api_media__kind___name__get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AudioDetail": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "title": "File"
+          },
+          "sample_rate_hz": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Sample Rate Hz"
+          },
+          "duration_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Duration S"
+          },
+          "windows": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Windows"
+          },
+          "bio_gate_passed": {
+            "type": "boolean",
+            "title": "Bio Gate Passed"
+          },
+          "is_noise": {
+            "type": "boolean",
+            "title": "Is Noise"
+          },
+          "p_noise": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "P Noise"
+          },
+          "noise_ratio": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Noise Ratio"
+          },
+          "wind_burst_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Wind Burst Score"
+          },
+          "overlap_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Overlap Count"
+          },
+          "quality": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Quality"
+          },
+          "novelty": {
+            "type": "number",
+            "title": "Novelty"
+          },
+          "top_species": {
+            "items": {
+              "$ref": "#/components/schemas/SpeciesProb"
+            },
+            "type": "array",
+            "title": "Top Species"
+          },
+          "birdnet_top_hints": {
+            "items": {
+              "$ref": "#/components/schemas/FoundationHint"
+            },
+            "type": "array",
+            "title": "Birdnet Top Hints"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/AudioEventInterval"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "spectrogram_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spectrogram Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "sample_rate_hz",
+          "duration_s",
+          "windows",
+          "bio_gate_passed",
+          "is_noise",
+          "p_noise",
+          "noise_ratio",
+          "wind_burst_score",
+          "overlap_count",
+          "quality",
+          "novelty"
+        ],
+        "title": "AudioDetail"
+      },
+      "AudioEventInterval": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "start_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Start S"
+          },
+          "end_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "End S"
+          },
+          "duration_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Duration S"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "canonical_label": {
+            "type": "string",
+            "title": "Canonical Label"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "peak_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Peak Score"
+          },
+          "mean_quality": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Mean Quality"
+          },
+          "bio_gate_passed": {
+            "type": "boolean",
+            "title": "Bio Gate Passed"
+          },
+          "mean_p_biological": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Mean P Biological"
+          },
+          "window_count": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Window Count"
+          },
+          "window_indices": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Window Indices"
+          },
+          "evidence": {
+            "type": "string",
+            "title": "Evidence"
+          },
+          "waveform_separation_claimed": {
+            "type": "boolean",
+            "const": false,
+            "title": "Waveform Separation Claimed",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id",
+          "start_s",
+          "end_s",
+          "duration_s",
+          "label",
+          "canonical_label",
+          "confidence",
+          "peak_score",
+          "mean_quality",
+          "bio_gate_passed",
+          "mean_p_biological",
+          "window_count",
+          "evidence"
+        ],
+        "title": "AudioEventInterval"
+      },
+      "AuditResponse": {
+        "properties": {
+          "rows": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Rows"
+          },
+          "dupe_rows": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Dupe Rows"
+          },
+          "missing_pct": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Missing Pct"
+          },
+          "splits": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Splits"
+          },
+          "species": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Species"
+          },
+          "missing_audio_files": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Missing Audio Files"
+          },
+          "missing_image_files": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Missing Image Files"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rows",
+          "dupe_rows",
+          "missing_audio_files",
+          "missing_image_files"
+        ],
+        "title": "AuditResponse"
+      },
+      "Body_analyze_upload_api_analyze_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "site": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Site",
+            "default": "Ooty_Shola"
+          },
+          "device": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Device",
+            "default": "UPLOAD_01"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_analyze_upload_api_analyze_post"
+      },
+      "ClusterInfo": {
+        "properties": {
+          "cluster_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cluster Id"
+          },
+          "modality_space": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "audio",
+                  "image"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modality Space"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Size",
+            "default": 0
+          },
+          "artefact_flag": {
+            "type": "boolean",
+            "title": "Artefact Flag",
+            "default": false
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          }
+        },
+        "type": "object",
+        "title": "ClusterInfo"
+      },
+      "ClusterSummary": {
+        "properties": {
+          "cluster_id": {
+            "type": "string",
+            "title": "Cluster Id"
+          },
+          "modality_space": {
+            "type": "string",
+            "enum": [
+              "audio",
+              "image"
+            ],
+            "title": "Modality Space"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Size"
+          },
+          "coherence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coherence"
+          },
+          "stability_ari": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stability Ari"
+          },
+          "artefact_flag": {
+            "type": "boolean",
+            "title": "Artefact Flag",
+            "default": false
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "nearest_known_species": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nearest Known Species"
+          },
+          "nearest_known_distance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nearest Known Distance"
+          },
+          "representative_obs_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Representative Obs Ids"
+          },
+          "media_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Media Refs"
+          },
+          "habitats": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Habitats"
+          },
+          "top_sites": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Top Sites"
+          },
+          "sample_obs_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sample Obs Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cluster_id",
+          "modality_space",
+          "size"
+        ],
+        "title": "ClusterSummary"
+      },
+      "ClustersResponse": {
+        "properties": {
+          "associations": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Associations"
+          },
+          "clusters": {
+            "items": {
+              "$ref": "#/components/schemas/ClusterSummary"
+            },
+            "type": "array",
+            "title": "Clusters"
+          }
+        },
+        "type": "object",
+        "title": "ClustersResponse"
+      },
+      "EventIntervalAnnotation": {
+        "properties": {
+          "start_s": {
+            "type": "number",
+            "maximum": 36000.0,
+            "minimum": 0.0,
+            "title": "Start S"
+          },
+          "end_s": {
+            "type": "number",
+            "maximum": 36000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "End S"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Label"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start_s",
+          "end_s",
+          "label"
+        ],
+        "title": "EventIntervalAnnotation"
+      },
+      "EvidenceItem": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "nearest_reference",
+              "foundation_hint",
+              "acoustic_feature",
+              "detector_crop",
+              "habitat_prior",
+              "conflict_alert",
+              "artefact_alert",
+              "association_evidence"
+            ],
+            "title": "Kind"
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "audio",
+              "image",
+              "habitat",
+              "fusion"
+            ],
+            "title": "Modality"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "distance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance"
+          },
+          "ref_obs_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref Obs Id"
+          },
+          "media_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Media Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "modality",
+          "summary"
+        ],
+        "title": "EvidenceItem"
+      },
+      "FoundationHint": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "score"
+        ],
+        "title": "FoundationHint"
+      },
+      "FusionDetail": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "known",
+              "potential_unknown",
+              "noise",
+              "ambiguous"
+            ],
+            "title": "State"
+          },
+          "species": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Species"
+          },
+          "candidate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "modalities_used": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "audio",
+                "image"
+              ]
+            },
+            "type": "array",
+            "title": "Modalities Used"
+          },
+          "association_type": {
+            "type": "string",
+            "enum": [
+              "single_modality",
+              "independent_same_habitat",
+              "supporting_same_event",
+              "contradictory_same_subject"
+            ],
+            "title": "Association Type",
+            "default": "single_modality"
+          },
+          "association_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Association Reason"
+          },
+          "associated_taxa": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Associated Taxa"
+          },
+          "missing_optional_modality_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Missing Optional Modality Note"
+          },
+          "conflict": {
+            "type": "boolean",
+            "title": "Conflict",
+            "default": false
+          },
+          "conflict_detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conflict Detail"
+          },
+          "plausibility": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Plausibility"
+          },
+          "openset_scores": {
+            "$ref": "#/components/schemas/OpenSetScores"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "confidence",
+          "plausibility",
+          "openset_scores"
+        ],
+        "title": "FusionDetail"
+      },
+      "GhostPsiItem": {
+        "properties": {
+          "split": {
+            "type": "string",
+            "enum": [
+              "CAL",
+              "BLIND"
+            ],
+            "title": "Split"
+          },
+          "site_id": {
+            "type": "string",
+            "title": "Site Id"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "elevation_m": {
+            "type": "number",
+            "title": "Elevation M"
+          },
+          "audit_cost": {
+            "type": "integer",
+            "title": "Audit Cost"
+          },
+          "species_id": {
+            "type": "string",
+            "title": "Species Id"
+          },
+          "guild": {
+            "type": "string",
+            "title": "Guild"
+          },
+          "conservation_weight": {
+            "type": "number",
+            "title": "Conservation Weight"
+          },
+          "wave": {
+            "type": "string",
+            "title": "Wave"
+          },
+          "psi0": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Psi0"
+          },
+          "psi": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Psi"
+          },
+          "psi_low": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Psi Low"
+          },
+          "psi_high": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Psi High"
+          },
+          "posterior_epistemic_var": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Posterior Epistemic Var"
+          },
+          "posterior_variance": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Posterior Variance"
+          },
+          "n_usable_surveys": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Usable Surveys"
+          },
+          "total_effort": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Total Effort"
+          },
+          "raw_det_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Raw Det Count"
+          },
+          "raw_detection_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Raw Detection Rate"
+          },
+          "any_habitat_imputed": {
+            "type": "boolean",
+            "title": "Any Habitat Imputed",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "split",
+          "site_id",
+          "region",
+          "elevation_m",
+          "audit_cost",
+          "species_id",
+          "guild",
+          "conservation_weight",
+          "wave",
+          "psi0",
+          "psi",
+          "psi_low",
+          "psi_high",
+          "posterior_epistemic_var",
+          "posterior_variance",
+          "n_usable_surveys",
+          "total_effort",
+          "raw_det_count",
+          "raw_detection_rate"
+        ],
+        "title": "GhostPsiItem"
+      },
+      "GhostPsiPage": {
+        "properties": {
+          "generated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated At"
+          },
+          "frozen_params_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Frozen Params Sha256"
+          },
+          "epistemic_note": {
+            "type": "string",
+            "title": "Epistemic Note"
+          },
+          "cal_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Cal Count"
+          },
+          "blind_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Blind Count"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/GhostPsiItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "epistemic_note",
+          "cal_count",
+          "blind_count",
+          "total"
+        ],
+        "title": "GhostPsiPage"
+      },
+      "GhostTrendItem": {
+        "properties": {
+          "split": {
+            "type": "string",
+            "enum": [
+              "CAL",
+              "BLIND"
+            ],
+            "title": "Split"
+          },
+          "site_id": {
+            "type": "string",
+            "title": "Site Id"
+          },
+          "species_id": {
+            "type": "string",
+            "title": "Species Id"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "guild": {
+            "type": "string",
+            "title": "Guild"
+          },
+          "conservation_weight": {
+            "type": "number",
+            "title": "Conservation Weight"
+          },
+          "n_usable_early": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Usable Early"
+          },
+          "n_usable_late": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Usable Late"
+          },
+          "naive_early": {
+            "type": "number",
+            "title": "Naive Early"
+          },
+          "naive_late": {
+            "type": "number",
+            "title": "Naive Late"
+          },
+          "naive_delta": {
+            "type": "number",
+            "title": "Naive Delta"
+          },
+          "psi_early": {
+            "type": "number",
+            "title": "Psi Early"
+          },
+          "psi_late": {
+            "type": "number",
+            "title": "Psi Late"
+          },
+          "delta_psi": {
+            "type": "number",
+            "title": "Delta Psi"
+          },
+          "delta_psi_low": {
+            "type": "number",
+            "title": "Delta Psi Low"
+          },
+          "delta_psi_high": {
+            "type": "number",
+            "title": "Delta Psi High"
+          },
+          "delta_psi_std": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Delta Psi Std"
+          },
+          "prob_genuine_loss": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Prob Genuine Loss"
+          },
+          "prob_genuine_gain": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Prob Genuine Gain"
+          },
+          "trend_disagreement": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Trend Disagreement"
+          },
+          "trend_class": {
+            "type": "string",
+            "enum": [
+              "GENUINE_LOSS",
+              "GHOST_DECLINE",
+              "FALSE_INCREASE",
+              "STABLE",
+              "GENUINE_GAIN",
+              "insufficient_data"
+            ],
+            "title": "Trend Class"
+          },
+          "flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Flags"
+          },
+          "masked_by_false_positives": {
+            "type": "boolean",
+            "title": "Masked By False Positives",
+            "default": false
+          },
+          "driver_attribution": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Driver Attribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "split",
+          "site_id",
+          "species_id",
+          "region",
+          "guild",
+          "conservation_weight",
+          "n_usable_early",
+          "n_usable_late",
+          "naive_early",
+          "naive_late",
+          "naive_delta",
+          "psi_early",
+          "psi_late",
+          "delta_psi",
+          "delta_psi_low",
+          "delta_psi_high",
+          "delta_psi_std",
+          "prob_genuine_loss",
+          "prob_genuine_gain",
+          "trend_disagreement",
+          "trend_class"
+        ],
+        "title": "GhostTrendItem"
+      },
+      "GhostTrendsResponse": {
+        "properties": {
+          "generated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated At"
+          },
+          "epistemic_note": {
+            "type": "string",
+            "title": "Epistemic Note"
+          },
+          "cal_validation_summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Cal Validation Summary"
+          },
+          "cal_aggregates": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Cal Aggregates"
+          },
+          "blind_aggregates": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Blind Aggregates"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/GhostTrendItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "epistemic_note",
+          "total"
+        ],
+        "title": "GhostTrendsResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HabitatContext": {
+        "properties": {
+          "habitat": {
+            "type": "string",
+            "title": "Habitat"
+          },
+          "elevation_m": {
+            "type": "number",
+            "title": "Elevation M"
+          },
+          "lst_c": {
+            "type": "number",
+            "title": "Lst C"
+          },
+          "ndvi": {
+            "type": "number",
+            "title": "Ndvi"
+          },
+          "evi": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evi"
+          },
+          "season": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season"
+          },
+          "plausibility": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Plausibility"
+          },
+          "eco_anomaly": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Eco Anomaly"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "can_detect_animals": {
+            "type": "boolean",
+            "const": false,
+            "title": "Can Detect Animals",
+            "default": false
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "habitat",
+          "elevation_m",
+          "lst_c",
+          "ndvi",
+          "plausibility",
+          "eco_anomaly",
+          "source",
+          "note"
+        ],
+        "title": "HabitatContext"
+      },
+      "HabitatSiteInfo": {
+        "properties": {
+          "site": {
+            "type": "string",
+            "title": "Site"
+          },
+          "site_is_proxy": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Site Is Proxy"
+          },
+          "site_label_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Site Label Note"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "elevation_m": {
+            "type": "number",
+            "title": "Elevation M"
+          },
+          "habitat": {
+            "type": "string",
+            "title": "Habitat"
+          },
+          "lst_c": {
+            "type": "number",
+            "title": "Lst C"
+          },
+          "ndvi": {
+            "type": "number",
+            "title": "Ndvi"
+          },
+          "evi": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evi"
+          }
+        },
+        "type": "object",
+        "required": [
+          "site",
+          "lat",
+          "lon",
+          "elevation_m",
+          "habitat",
+          "lst_c",
+          "ndvi"
+        ],
+        "title": "HabitatSiteInfo"
+      },
+      "HabitatSitesResponse": {
+        "properties": {
+          "can_detect_animals": {
+            "type": "boolean",
+            "const": false,
+            "title": "Can Detect Animals",
+            "default": false
+          },
+          "sites": {
+            "items": {
+              "$ref": "#/components/schemas/HabitatSiteInfo"
+            },
+            "type": "array",
+            "title": "Sites"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sites"
+        ],
+        "title": "HabitatSitesResponse"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "data_mode": {
+            "type": "string",
+            "title": "Data Mode"
+          },
+          "mock_mode": {
+            "type": "boolean",
+            "title": "Mock Mode"
+          },
+          "git_commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Git Commit"
+          },
+          "data_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Run Id"
+          },
+          "ghost_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ghost Run Id"
+          },
+          "report_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Run Id"
+          },
+          "dashboard_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dashboard Url"
+          },
+          "models": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Models"
+          },
+          "last_run_at": {
+            "type": "string",
+            "title": "Last Run At"
+          },
+          "record_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Record Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "data_mode",
+          "mock_mode",
+          "models",
+          "last_run_at",
+          "record_count"
+        ],
+        "title": "HealthResponse"
+      },
+      "ImageDetail": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "title": "File"
+          },
+          "crop_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crop Url"
+          },
+          "quality": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Quality"
+          },
+          "blur_var": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Blur Var"
+          },
+          "brightness": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Brightness"
+          },
+          "bio_gate_passed": {
+            "type": "boolean",
+            "title": "Bio Gate Passed"
+          },
+          "animal_found": {
+            "type": "boolean",
+            "title": "Animal Found"
+          },
+          "detector_category": {
+            "type": "string",
+            "enum": [
+              "animal",
+              "person",
+              "vehicle",
+              "empty"
+            ],
+            "title": "Detector Category"
+          },
+          "detector_confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Detector Confidence"
+          },
+          "bbox_xywh_norm": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array",
+                "maxItems": 4,
+                "minItems": 4
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bbox Xywh Norm"
+          },
+          "is_noise": {
+            "type": "boolean",
+            "title": "Is Noise"
+          },
+          "p_noise": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "P Noise"
+          },
+          "novelty": {
+            "type": "number",
+            "title": "Novelty"
+          },
+          "top_species": {
+            "items": {
+              "$ref": "#/components/schemas/SpeciesProb"
+            },
+            "type": "array",
+            "title": "Top Species"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "quality",
+          "blur_var",
+          "brightness",
+          "bio_gate_passed",
+          "animal_found",
+          "detector_category",
+          "detector_confidence",
+          "is_noise",
+          "p_noise",
+          "novelty"
+        ],
+        "title": "ImageDetail"
+      },
+      "MetricsResponse": {
+        "properties": {
+          "n_records": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Records"
+          },
+          "known_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Known Accuracy"
+          },
+          "known_macro_f1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Known Macro F1"
+          },
+          "candidate_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Accuracy"
+          },
+          "candidate_macro_f1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Macro F1"
+          },
+          "strict_end_to_end": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strict End To End"
+          },
+          "candidate_including_ambiguous": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Including Ambiguous"
+          },
+          "ungated_closed_set": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ungated Closed Set"
+          },
+          "accuracy_reconciliation": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Accuracy Reconciliation"
+          },
+          "openset_auroc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Openset Auroc"
+          },
+          "openset_auroc_by_method": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Openset Auroc By Method"
+          },
+          "unknown_recall": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unknown Recall"
+          },
+          "noise_f1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Noise F1"
+          },
+          "state_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "known",
+                "potential_unknown",
+                "noise",
+                "ambiguous"
+              ]
+            },
+            "type": "object",
+            "title": "State Counts"
+          },
+          "thresholds": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Thresholds"
+          },
+          "artefact": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Artefact"
+          },
+          "dataset": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Dataset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "n_records"
+        ],
+        "title": "MetricsResponse"
+      },
+      "MissingModalityFlags": {
+        "properties": {
+          "audio_missing": {
+            "type": "boolean",
+            "title": "Audio Missing"
+          },
+          "image_missing": {
+            "type": "boolean",
+            "title": "Image Missing"
+          },
+          "audio_unreadable": {
+            "type": "boolean",
+            "title": "Audio Unreadable",
+            "default": false
+          },
+          "image_unreadable": {
+            "type": "boolean",
+            "title": "Image Unreadable",
+            "default": false
+          },
+          "video_missing": {
+            "type": "boolean",
+            "title": "Video Missing",
+            "default": true
+          },
+          "single_modality_fallback": {
+            "type": "boolean",
+            "title": "Single Modality Fallback"
+          }
+        },
+        "type": "object",
+        "required": [
+          "audio_missing",
+          "image_missing",
+          "single_modality_fallback"
+        ],
+        "title": "MissingModalityFlags"
+      },
+      "ObservationHistoryResponse": {
+        "properties": {
+          "obs_id": {
+            "type": "string",
+            "title": "Obs Id"
+          },
+          "original_ai_output": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Original Ai Output"
+          },
+          "audit_trail": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Audit Trail"
+          },
+          "reassessments": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Reassessments"
+          },
+          "human_reviews": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewActionRecord"
+            },
+            "type": "array",
+            "title": "Human Reviews"
+          },
+          "ai_output_mutated": {
+            "type": "boolean",
+            "const": false,
+            "title": "Ai Output Mutated",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "obs_id",
+          "original_ai_output"
+        ],
+        "title": "ObservationHistoryResponse"
+      },
+      "ObservationPrediction": {
+        "properties": {
+          "obs_id": {
+            "type": "string",
+            "title": "Obs Id"
+          },
+          "timestamp": {
+            "type": "string",
+            "title": "Timestamp"
+          },
+          "site": {
+            "type": "string",
+            "title": "Site"
+          },
+          "site_is_proxy": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Site Is Proxy"
+          },
+          "site_label_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Site Label Note"
+          },
+          "device": {
+            "type": "string",
+            "title": "Device"
+          },
+          "split": {
+            "type": "string",
+            "title": "Split"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "true_species": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "True Species"
+          },
+          "pair_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pair Note"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "known",
+              "potential_unknown",
+              "noise",
+              "ambiguous"
+            ],
+            "title": "State"
+          },
+          "species": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Species"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "investigation_priority": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Investigation Priority"
+          },
+          "priority_breakdown": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PriorityBreakdown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cluster_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cluster Id"
+          },
+          "missing_modality_flags": {
+            "$ref": "#/components/schemas/MissingModalityFlags"
+          },
+          "audio": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AudioDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "habitat": {
+            "$ref": "#/components/schemas/HabitatContext"
+          },
+          "fusion": {
+            "$ref": "#/components/schemas/FusionDetail"
+          },
+          "cluster": {
+            "$ref": "#/components/schemas/ClusterInfo"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceItem"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "review_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReviewStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "obs_id",
+          "timestamp",
+          "site",
+          "device",
+          "split",
+          "lat",
+          "lon",
+          "state",
+          "confidence",
+          "investigation_priority",
+          "missing_modality_flags",
+          "habitat",
+          "fusion",
+          "cluster",
+          "explanation"
+        ],
+        "title": "ObservationPrediction"
+      },
+      "OpenSetScores": {
+        "properties": {
+          "novelty_fused": {
+            "type": "number",
+            "title": "Novelty Fused"
+          },
+          "threshold_applied": {
+            "type": "number",
+            "title": "Threshold Applied"
+          },
+          "band": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Band"
+          },
+          "scoring_methods_used": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Scoring Methods Used"
+          },
+          "msp_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Msp Score"
+          },
+          "energy_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Energy Score"
+          },
+          "knn_cosine_dist": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Knn Cosine Dist"
+          },
+          "mahalanobis_dist": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mahalanobis Dist"
+          },
+          "embedder_disagreement": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Embedder Disagreement"
+          }
+        },
+        "type": "object",
+        "required": [
+          "novelty_fused",
+          "threshold_applied",
+          "band"
+        ],
+        "title": "OpenSetScores"
+      },
+      "PipelineRunRequest": {
+        "properties": {
+          "config_path": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Config Path",
+            "default": "configs/default.yaml"
+          },
+          "input_csv": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Csv"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PipelineRunRequest"
+      },
+      "PipelineRunResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "running",
+              "succeeded",
+              "failed"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "status"
+        ],
+        "title": "PipelineRunResponse"
+      },
+      "PipelineStatusResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "running",
+              "succeeded",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "progress": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Progress"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "status",
+          "stage",
+          "progress"
+        ],
+        "title": "PipelineStatusResponse"
+      },
+      "PredictionsPage": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total"
+          },
+          "counts_by_state": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "known",
+                "potential_unknown",
+                "noise",
+                "ambiguous"
+              ]
+            },
+            "type": "object",
+            "title": "Counts By State"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ObservationPrediction"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "counts_by_state",
+          "items"
+        ],
+        "title": "PredictionsPage"
+      },
+      "PriorityBreakdown": {
+        "properties": {
+          "novelty_term": {
+            "type": "number",
+            "title": "Novelty Term"
+          },
+          "cluster_support_term": {
+            "type": "number",
+            "title": "Cluster Support Term"
+          },
+          "quality_term": {
+            "type": "number",
+            "title": "Quality Term"
+          },
+          "eco_anomaly_term": {
+            "type": "number",
+            "title": "Eco Anomaly Term"
+          },
+          "agreement_term": {
+            "type": "number",
+            "title": "Agreement Term"
+          },
+          "rarity_term": {
+            "type": "number",
+            "title": "Rarity Term"
+          },
+          "penalties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Penalties"
+          }
+        },
+        "type": "object",
+        "required": [
+          "novelty_term",
+          "cluster_support_term",
+          "quality_term",
+          "eco_anomaly_term",
+          "agreement_term",
+          "rarity_term"
+        ],
+        "title": "PriorityBreakdown"
+      },
+      "ReviewActionRecord": {
+        "properties": {
+          "review_id": {
+            "type": "string",
+            "title": "Review Id"
+          },
+          "obs_id": {
+            "type": "string",
+            "title": "Obs Id"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "confirm",
+              "reject",
+              "correct_species",
+              "mark_uncertain",
+              "annotate_event_interval",
+              "review_cluster"
+            ],
+            "title": "Action"
+          },
+          "mapped_status": {
+            "type": "string",
+            "enum": [
+              "unreviewed",
+              "confirmed",
+              "reassigned",
+              "flagged_noise",
+              "novel_candidate"
+            ],
+            "title": "Mapped Status"
+          },
+          "reviewer": {
+            "type": "string",
+            "title": "Reviewer"
+          },
+          "timestamp": {
+            "type": "string",
+            "title": "Timestamp"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason",
+            "default": ""
+          },
+          "corrected_species": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corrected Species"
+          },
+          "event_interval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EventIntervalAnnotation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cluster_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cluster Id"
+          },
+          "cluster_verdict": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "confirm_candidate",
+                  "mark_artefact",
+                  "merge",
+                  "split"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cluster Verdict"
+          },
+          "ai_state_snapshot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "known",
+                  "potential_unknown",
+                  "noise",
+                  "ambiguous"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai State Snapshot"
+          },
+          "ai_species_snapshot": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Species Snapshot"
+          }
+        },
+        "type": "object",
+        "required": [
+          "review_id",
+          "obs_id",
+          "action",
+          "mapped_status",
+          "reviewer",
+          "timestamp"
+        ],
+        "title": "ReviewActionRecord"
+      },
+      "ReviewQueueItem": {
+        "properties": {
+          "obs_id": {
+            "type": "string",
+            "title": "Obs Id"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "known",
+              "potential_unknown",
+              "noise",
+              "ambiguous"
+            ],
+            "title": "State"
+          },
+          "species": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Species"
+          },
+          "candidate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "investigation_priority": {
+            "type": "number",
+            "title": "Investigation Priority"
+          },
+          "cluster_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cluster Id"
+          },
+          "artefact_flag": {
+            "type": "boolean",
+            "title": "Artefact Flag",
+            "default": false
+          },
+          "registry_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registry Id"
+          },
+          "site": {
+            "type": "string",
+            "title": "Site"
+          },
+          "timestamp": {
+            "type": "string",
+            "title": "Timestamp"
+          },
+          "association_type": {
+            "type": "string",
+            "enum": [
+              "single_modality",
+              "independent_same_habitat",
+              "supporting_same_event",
+              "contradictory_same_subject"
+            ],
+            "title": "Association Type",
+            "default": "single_modality"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "review_count": {
+            "type": "integer",
+            "title": "Review Count",
+            "default": 0
+          },
+          "latest_review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReviewActionRecord"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "obs_id",
+          "state",
+          "confidence",
+          "investigation_priority",
+          "site",
+          "timestamp",
+          "explanation"
+        ],
+        "title": "ReviewQueueItem"
+      },
+      "ReviewQueueResponse": {
+        "properties": {
+          "total_candidates": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Candidates"
+          },
+          "unreviewed_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Unreviewed Count"
+          },
+          "ephemeral_storage_note": {
+            "type": "string",
+            "title": "Ephemeral Storage Note"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewQueueItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_candidates",
+          "unreviewed_count",
+          "ephemeral_storage_note"
+        ],
+        "title": "ReviewQueueResponse"
+      },
+      "ReviewRequest": {
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "unreviewed",
+                  "confirmed",
+                  "reassigned",
+                  "flagged_noise",
+                  "novel_candidate"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "action": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "confirm",
+                  "reject",
+                  "correct_species",
+                  "mark_uncertain",
+                  "annotate_event_interval",
+                  "review_cluster"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action"
+          },
+          "reviewer": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Reviewer",
+            "default": "ecologist"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "reviewer_species": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer Species"
+          },
+          "corrected_species": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corrected Species"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "event_interval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EventIntervalAnnotation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cluster_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cluster Id"
+          },
+          "cluster_verdict": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "confirm_candidate",
+                  "mark_artefact",
+                  "merge",
+                  "split"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cluster Verdict"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ReviewRequest"
+      },
+      "ReviewResponse": {
+        "properties": {
+          "obs_id": {
+            "type": "string",
+            "title": "Obs Id"
+          },
+          "review_status": {
+            "$ref": "#/components/schemas/ReviewStatus"
+          },
+          "action_record": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReviewActionRecord"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "obs_id",
+          "review_status"
+        ],
+        "title": "ReviewResponse"
+      },
+      "ReviewStatus": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "unreviewed",
+              "confirmed",
+              "reassigned",
+              "flagged_noise",
+              "novel_candidate"
+            ],
+            "title": "Status",
+            "default": "unreviewed"
+          },
+          "reviewer_species": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer Species"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "title": "ReviewStatus"
+      },
+      "SpeakRequest": {
+        "properties": {
+          "obs_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+            "title": "Obs Id"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "obs_id"
+        ],
+        "title": "SpeakRequest"
+      },
+      "SpeakResponse": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "elevenlabs",
+              "browser"
+            ],
+            "title": "Mode"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "synthesized",
+              "cached",
+              "disabled"
+            ],
+            "title": "Status",
+            "default": "disabled"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "text"
+        ],
+        "title": "SpeakResponse"
+      },
+      "SpeciesProb": {
+        "properties": {
+          "species": {
+            "type": "string",
+            "title": "Species"
+          },
+          "prob": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Prob"
+          }
+        },
+        "type": "object",
+        "required": [
+          "species",
+          "prob"
+        ],
+        "title": "SpeciesProb"
+      },
+      "UmapPoint": {
+        "properties": {
+          "obs_id": {
+            "type": "string",
+            "title": "Obs Id"
+          },
+          "modality_space": {
+            "type": "string",
+            "enum": [
+              "audio",
+              "image"
+            ],
+            "title": "Modality Space"
+          },
+          "x": {
+            "type": "number",
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "title": "Y"
+          },
+          "cluster_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cluster Id"
+          },
+          "artefact_flag": {
+            "type": "boolean",
+            "title": "Artefact Flag",
+            "default": false
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "known",
+              "potential_unknown",
+              "noise",
+              "ambiguous"
+            ],
+            "title": "State"
+          },
+          "priority": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Priority"
+          }
+        },
+        "type": "object",
+        "required": [
+          "obs_id",
+          "modality_space",
+          "x",
+          "y",
+          "state",
+          "priority"
+        ],
+        "title": "UmapPoint"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WhatIfResponse": {
+        "properties": {
+          "obs_id": {
+            "type": "string",
+            "title": "Obs Id"
+          },
+          "dropped": {
+            "type": "string",
+            "enum": [
+              "audio",
+              "image"
+            ],
+            "title": "Dropped"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "known",
+              "potential_unknown",
+              "noise",
+              "ambiguous"
+            ],
+            "title": "State"
+          },
+          "species": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Species"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "modalities_used": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "audio",
+                "image"
+              ]
+            },
+            "type": "array",
+            "title": "Modalities Used"
+          },
+          "conflict": {
+            "type": "boolean",
+            "title": "Conflict",
+            "default": false
+          },
+          "openset_scores": {
+            "$ref": "#/components/schemas/OpenSetScores"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "obs_id",
+          "dropped",
+          "state",
+          "confidence",
+          "modalities_used",
+          "openset_scores",
+          "note"
+        ],
+        "title": "WhatIfResponse"
+      }
+    }
+  }
+}

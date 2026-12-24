@@ -34,6 +34,20 @@
     <button class="tab" data-tab="priority">Priority</button>
   </nav>
 
+  <section id="status-strip" class="status-strip" aria-live="polite">
+    <div class="status-left">
+      <span id="status-pill" class="status-pill waking">Connecting to API...</span>
+      <span id="status-meta" class="muted">Checking /api/health</span>
+    </div>
+    <div class="quick-links">
+      <a href="/docs">/docs</a>
+      <a href="/api/health">/api/health</a>
+      <a href="/api/report?format=html">/api/report</a>
+      <a href="/api/registry">/api/registry</a>
+      <a id="dashboard-link" href="#" target="_blank" rel="noopener" hidden>Open the dashboard</a>
+    </div>
+  </section>
+
   <main>
     <section id="overview" class="panel active"></section>
     <section id="species" class="panel"></section>

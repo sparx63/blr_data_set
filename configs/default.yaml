@@ -1,0 +1,311 @@
+# Beyond the Canopy v2 — Unified Pipeline & Server Configuration
+project:
+  name: "Beyond the Canopy"
+  version: "2.0.0"
+  data_mode: "working" # working | official
+  seed: 42
+
+paths:
+  raw_dir: "data/raw"
+  clean_dir: "data/clean"
+  cache_dir: "cache"
+  outputs_dir: "outputs"
+  catalog_dir: "catalog"
+  observations_csv: "data/clean/observations.csv"
+  manifest_parquet: "data/clean/observations_manifest.parquet"
+  manifest_csv: "data/clean/observations_manifest.csv"
+  splits_json: "data/clean/splits.json"
+  dataset_summary_json: "data/clean/dataset_summary.json"
+  reviews_json: "outputs/reviews.json"
+  predictions_json: "outputs/predictions.json"
+  metrics_json: "outputs/metrics.json"
+  audit_json: "outputs/audit.json"
+  data_profile_json: "outputs/data_profile.json"
+  audit_report_json: "outputs/audit_report.json"
+  cleaning_log_json: "outputs/cleaning_log.json"
+  data_audit_md: "docs/DATA_AUDIT.md"
+  taxonomy_aliases_yaml: "configs/taxonomy_aliases.yaml"
+  taxonomy_aliases_proposed_yaml: "configs/taxonomy_aliases_proposed.yaml"
+  adaption_usage_log_jsonl: "outputs/adaption_usage_log.jsonl"
+  adaption_quality_json: "outputs/adaption_quality.json"
+  adaption_curated_csv: "outputs/adaption_curated_cards.csv"
+  adaption_explanations_audit_json: "outputs/adaption_explanations_audit.json"
+  adaption_synthetic_csv: "data/clean/synthetic_edge_cases.csv"
+  umap_csv: "outputs/umap_novel.csv"
+  clusters_json: "outputs/clusters.json"
+
+input:
+  supported_audio_ext: [".wav", ".flac", ".ogg", ".mp3"]
+  supported_image_ext: [".jpg", ".jpeg", ".png", ".webp"]
+  supported_video_ext: [".mp4", ".avi", ".mov", ".mkv"]
+  supported_table_ext: [".csv", ".tsv", ".json", ".jsonl", ".xlsx", ".parquet"]
+  explicit_link_columns: ["obs_id", "link_id"]
+  timestamp_link_window_s: 120
+  require_same_site_for_link: true
+  allow_unpaired_single_modality: true
+
+data:
+  exclude_dirs: [".git", ".venv", "__pycache__", "outputs", "cache", "node_modules", ".pytest_cache"]
+  audio_silence_rms_max: 0.005
+  image_all_black_mean_max: 5.0
+  image_all_white_mean_min: 250.0
+  near_dup_ahash_hamming_max: 2
+  dedupe_strategy: "keep_labelled_then_first"
+  infer_label_from_parent_dir: false
+  proxy_source_tags: ["ESC-50", "Caltech Camera Traps", "working_proxy_pack"]
+  splits:
+    held_out_unknown_species: ["sheep", "frog", "fox", "bobcat"]
+    ratios:
+      train: 0.55
+      calib: 0.15
+      val_known: 0.15
+      test_known: 0.15
+    noise_ratios:
+      train: 0.50
+      calib: 0.15
+      val_known: 0.10
+      test_noise: 0.25
+    group_by_columns: ["link_id", "sequence_id", "recording_stem", "content_hash"]
+
+audio:
+  primary:
+    enabled: true
+    backend: "clap" # clap | birdnet_3_0 | birdnet_plus_clap (Stage 4.5 winner: clap)
+    runtime: "onnx"
+    precision: "fp32" # fp32 | fp16
+    clap_model_id: "laion/clap-htsat-unfused"
+    sample_rate: 32000
+    window_s: 3.0
+    hop_s: 1.5
+    max_windows_per_clip: 40
+    embedding_dim: 512
+  secondary:
+    enabled: false # set true to enable CLAP/PANNs disagreement novelty feature
+    backend: "clap" # clap | panns
+    model_id: "laion/clap-htsat-unfused"
+    sample_rate: 48000
+    window_s: 3.0
+    hop_s: 1.5
+    embedding_dim: 512
+    disagreement_weight: 1.0
+  preprocessing:
+    highpass_hz: 80
+    pcen_enabled: true
+    wind_low_freq_hz: 250
+    wind_burst_threshold: 0.45
+    empty_rms_threshold: 0.015
+    denoise_enabled: false
+    denoise_snr_threshold_db: 5.0
+    clipping_threshold: 0.99
+    clipping_ratio_warn: 0.01
+    bio_band_low_hz: 300
+    bio_band_high_hz: 8000
+    n_mels: 64
+    n_fft: 1024
+    hop_length: 320
+    fmin_hz: 50
+    fmax_hz: 14000
+  events:
+    enabled: true
+    window_s: 3.0
+    hop_s: 1.5
+    min_label_score: 0.25
+    merge_gap_s: 0.5
+    top_k_per_window: 3
+    eval_iou_threshold: 0.30
+    waveform_separation_claimed: false
+
+vision:
+  detector:
+    enabled: true
+    backend: "megadetector"
+    model_variant: "MDV5A"
+    input_size: 640
+    animal_conf_min: 0.25
+    borderline_conf_min: 0.15
+    person_vehicle_as_noise: true
+    max_crops_per_image: 1
+  encoder:
+    backend: "bioclip_2" # bioclip_2 | dinov2_small
+    model_id: "hf-hub:imageomics/bioclip-2"
+    crop_mode: "whole_frame" # whole_frame | crop (Stage 4.5 winner: whole_frame)
+    fallback_backend: "dinov2_small"
+    fallback_model_id: "facebook/dinov2-small"
+    use_fast_fallback: false
+    input_size: 224
+    embedding_dim: 768
+    fallback_embedding_dim: 384
+  quality:
+    q_min: 0.22
+    blur_ref: 150.0
+  video:
+    sample_fps: 1.0
+    max_frames: 8
+
+gates:
+  audio_bio_threshold: 0.34
+  audio_borderline_min: 0.25
+  image_bio_threshold: 0.25
+  noise_threshold: 0.55
+
+openset:
+  methods: ["msp", "energy", "knn", "mahalanobis"]
+  selection_strategy: "best_k_rank_average"
+  top_k_methods: 2
+  energy_temperature: 1.0
+  knn_k: 5
+  knn_metric: "cosine"
+  mahalanobis_shrinkage: "ledoit_wolf"
+  mahalanobis_min_samples_per_class: 5
+  calibration_tpr_known: 0.90
+  novelty_band: 0.15
+  fallback_novelty_threshold: 0.85
+
+fusion:
+  audio_weight: 0.5
+  image_weight: 0.5
+  min_quality_floor: 0.15
+  audio_min_quality_floor: 0.04 # calib-only tuned (0.7368 -> 0.8947 on calib; prevents sparse chirp rejection after bio_gate pass)
+  conflict_conf_threshold: 0.30
+  single_modality_conf_scale: 1.0
+  same_event_window_s: 30.0
+  habitat_cooccurrence_window_s: 3600.0
+  penalize_only_contradictory_same_subject: true
+  habitat_prior_weight: 0.25
+
+clustering:
+  separate_modality_spaces: true
+  pca_n_components: 16
+  include_ambiguous: false
+  bootstrap_iters: 20
+  umap_n_components_cluster: 10
+  umap_n_components_plot: 2
+  umap_n_neighbors: 15
+  umap_metric: "cosine"
+  hdbscan_min_cluster_size: 5
+  hdbscan_min_samples: 2
+  artefact_cramers_v_threshold: 0.60
+  artefact_dominance_share: 0.85
+  artefact_p_value_max: 0.05
+
+priority:
+  weights:
+    novelty: 0.30
+    cluster_support: 0.20
+    quality: 0.15
+    eco_anomaly: 0.15
+    agreement: 0.10
+    rarity: 0.10
+  penalties:
+    artefact: 0.30
+    noise: 0.15
+    known: 0.35
+
+taxonomy:
+  canonical_aliases:
+    chirping_birds: "bird"
+    bird: "bird"
+    domestic_dog: "dog"
+    domestic_cat: "cat"
+
+integrations:
+  adaption:
+    enabled: false
+    dry_run: false
+    api_key_env: "ADAPTION_API_KEY"
+    offline_fallback: true
+    max_retries: 3
+    backoff_base_s: 1.0
+    max_credit_budget: 25.0
+    max_free_credit_fraction: 0.10
+    max_curate_rows: 100
+    max_synthetic_rows: 30
+    response_model: "qwen4-35b-a3b"
+  elevenlabs:
+    enabled: false
+    api_key_env: "ELEVENLABS_API_KEY"
+    voice_id_env: "ELEVENLABS_VOICE_ID"
+    default_voice_id: "JBFqnCBsd6RMkjVDRZzb"
+    model_id: "eleven_multilingual_v2"
+    offline_fallback: true
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  dashboard_url: "https://beyond-the-canopy-frontend-roan.vercel.app"
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://localhost:3000"
+    - "http://localhost:4173"
+    - "http://127.0.0.1:5173"
+    - "http://127.0.0.1:3000"
+    - "http://127.0.0.1:4173"
+    - "https://beyond-the-canopy.onrender.com"
+    - "https://beyond-the-canopy-frontend-roan.vercel.app"
+  cors_origin_regex: "^https://beyond-the-canopy(-(frontend|ui))?(-[a-z0-9-]+)?\\.vercel\\.app$"
+  mock_mode: false
+
+models:
+  lr_c: 1.0
+  lr_max_iter: 1000
+  mlp_enabled: true
+  mlp_hidden_dims: [256]
+  mlp_max_iter: 300
+  mlp_min_gain: 0.005
+  ece_bins: 10
+  low_quality_threshold: 0.45
+  bundle_path: "outputs/models_bundle.joblib"
+  experiments_md: "docs/EXPERIMENTS.md"
+
+twist:
+  batch_manifest: "data/eval_pack/eval_manifest.parquet"
+  promotion:
+    min_recurrence: 6
+    min_coherence: 0.74
+    min_stability_ari: 0.75
+    min_bio_share: 0.75
+    require_no_artefact: true
+    min_prototype_sim: 0.65
+    support_radius_scale: 0.82
+    max_promoted_per_run: 5
+  incremental:
+    method: "nearest_prototype" # nearest_prototype | replay_logreg
+    replay_samples_per_class: 20
+    max_forgetting_drop: 0.03
+    prototype_margin: 0.05
+    full_retrain_estimate_backbone_s: 1320.0
+  paths:
+    registry_json: "outputs/unknown_registry.json"
+    snapshot_before_json: "outputs/snapshot_before.json"
+    reassessment_history_jsonl: "outputs/reassessment_history.jsonl"
+    predictions_after_json: "outputs/predictions_after.json"
+    before_after_json: "outputs/before_after.json"
+    investigation_report_html: "outputs/investigation_report.html"
+    investigation_report_md: "outputs/investigation_report.md"
+    adaption_twist_json: "outputs/adaption_twist_audit.json"
+
+ghost:
+  raw_dir: "data/ghost_raw"
+  outputs_dir: "outputs/ghost"
+  frozen_params_json: "outputs/ghost/frozen_params.json"
+  n_folds: 5
+  n_bootstrap: 150
+  posterior_draws: 400
+  detection_l2_c: 1.0
+  prior_l2_c: 1.0
+  score_logloss_min_gain: 0.001
+  min_usable_surveys_per_period: 3
+  adaption_extra_enabled: false
+  trends:
+    early_waves: ["W0", "W1"]
+    late_waves: ["W2", "W3"]
+    naive_flat_tol: 0.05
+    min_delta_magnitude: 0.05
+    credible_level: 0.95
+  optimizer:
+    budget: 30
+    min_per_region: 2
+    candidate_split: "BLIND"
+    loss_prob_weight: 0.70
+    uncertainty_weight: 0.15
+    disagreement_weight: 0.15

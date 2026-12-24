@@ -1,0 +1,1248 @@
+{
+  "run_id": "r2_20261223_082829",
+  "timestamp_utc": "2026-12-23T08:28:57+00:00",
+  "method": "nearest_prototype",
+  "before_hashes": {
+    "bundle_and_thresholds_sha256": "532daa5a9ba13b00991cc0966df552c4d3e3ddb94e4cede5d983e14d9221db0f",
+    "audio_coef_sha256": "5abd904e0715cdcc",
+    "vision_coef_sha256": "e368573f22d54baa"
+  },
+  "registry_summary": {
+    "total": 5,
+    "promoted": 2,
+    "candidates_kept": 3,
+    "promoted_ids": [
+      "UNKNOWN-AUD-02",
+      "UNKNOWN-AUD-01"
+    ]
+  },
+  "accuracy_reconciliation": {
+    "canonical_primary_metric": "strict_end_to_end_known_accuracy (state=='known' AND species==true_species after gate + open-set on test_known, n=43)",
+    "strict_end_to_end": {
+      "n": 43,
+      "low_n_indicative": false,
+      "accuracy": 0.6279,
+      "accuracy_ci95": [
+        0.5349,
+        0.7209
+      ],
+      "macro_f1": 0.6933,
+      "macro_f1_ci95": [
+        0.5622,
+        0.7787
+      ],
+      "per_species": {
+        "bird": {
+          "n": 7,
+          "accuracy": 0.7143,
+          "low_n_indicative": true
+        },
+        "cat": {
+          "n": 5,
+          "accuracy": 0.8,
+          "low_n_indicative": true
+        },
+        "cow": {
+          "n": 3,
+          "accuracy": 0.0,
+          "low_n_indicative": true
+        },
+        "coyote": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "crow": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "deer": {
+          "n": 3,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "dog": {
+          "n": 6,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "hen": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "insects": {
+          "n": 4,
+          "accuracy": 0.0,
+          "low_n_indicative": true
+        },
+        "opossum": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "pig": {
+          "n": 1,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "raccoon": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "rooster": {
+          "n": 2,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        }
+      }
+    },
+    "strict_by_modality": {
+      "audio": {
+        "n": 23,
+        "low_n_indicative": true,
+        "accuracy": 0.6087,
+        "accuracy_ci95": [
+          0.5217,
+          0.6957
+        ],
+        "macro_f1": 0.7249,
+        "macro_f1_ci95": [
+          0.6296,
+          0.7778
+        ],
+        "per_species": {
+          "bird": {
+            "n": 4,
+            "accuracy": 0.75,
+            "low_n_indicative": true
+          },
+          "cat": {
+            "n": 1,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "cow": {
+            "n": 3,
+            "accuracy": 0.0,
+            "low_n_indicative": true
+          },
+          "crow": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "dog": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "hen": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          },
+          "insects": {
+            "n": 4,
+            "accuracy": 0.0,
+            "low_n_indicative": true
+          },
+          "pig": {
+            "n": 1,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "rooster": {
+            "n": 2,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          }
+        }
+      },
+      "image": {
+        "n": 20,
+        "low_n_indicative": true,
+        "accuracy": 0.65,
+        "accuracy_ci95": [
+          0.45,
+          0.8
+        ],
+        "macro_f1": 0.7116,
+        "macro_f1_ci95": [
+          0.4176,
+          0.8653
+        ],
+        "per_species": {
+          "bird": {
+            "n": 3,
+            "accuracy": 0.6667,
+            "low_n_indicative": true
+          },
+          "cat": {
+            "n": 4,
+            "accuracy": 0.75,
+            "low_n_indicative": true
+          },
+          "coyote": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          },
+          "deer": {
+            "n": 3,
+            "accuracy": 0.6667,
+            "low_n_indicative": true
+          },
+          "dog": {
+            "n": 3,
+            "accuracy": 0.3333,
+            "low_n_indicative": true
+          },
+          "opossum": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "raccoon": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          }
+        }
+      }
+    },
+    "secondary_candidate_including_ambiguous": {
+      "n": 43,
+      "low_n_indicative": false,
+      "accuracy": 0.7674,
+      "accuracy_ci95": [
+        0.6512,
+        0.8837
+      ],
+      "macro_f1": 0.8258,
+      "macro_f1_ci95": [
+        0.7055,
+        0.9069
+      ],
+      "per_species": {
+        "bird": {
+          "n": 7,
+          "accuracy": 0.8571,
+          "low_n_indicative": true
+        },
+        "cat": {
+          "n": 5,
+          "accuracy": 0.8,
+          "low_n_indicative": true
+        },
+        "cow": {
+          "n": 3,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "coyote": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "crow": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "deer": {
+          "n": 3,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "dog": {
+          "n": 6,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "hen": {
+          "n": 2,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "insects": {
+          "n": 4,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "opossum": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "pig": {
+          "n": 1,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "raccoon": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "rooster": {
+          "n": 2,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        }
+      }
+    },
+    "secondary_ungated_closed_set": {
+      "n": 43,
+      "low_n_indicative": false,
+      "accuracy": 0.8605,
+      "accuracy_ci95": [
+        0.7674,
+        0.9535
+      ],
+      "macro_f1": 0.8544,
+      "macro_f1_ci95": [
+        0.7547,
+        0.9436
+      ],
+      "per_species": {
+        "bird": {
+          "n": 7,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "cat": {
+          "n": 5,
+          "accuracy": 0.8,
+          "low_n_indicative": true
+        },
+        "cow": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "coyote": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "crow": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "deer": {
+          "n": 3,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "dog": {
+          "n": 6,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "hen": {
+          "n": 2,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "insects": {
+          "n": 4,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "opossum": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "pig": {
+          "n": 1,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "raccoon": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "rooster": {
+          "n": 2,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        }
+      }
+    },
+    "secondary_ungated_by_modality": {
+      "audio": {
+        "n": 23,
+        "low_n_indicative": true,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1": 1.0,
+        "macro_f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "per_species": {
+          "bird": {
+            "n": 4,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "cat": {
+            "n": 1,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "cow": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "crow": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "dog": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "hen": {
+            "n": 2,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "insects": {
+            "n": 4,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "pig": {
+            "n": 1,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "rooster": {
+            "n": 2,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          }
+        }
+      },
+      "image": {
+        "n": 20,
+        "low_n_indicative": true,
+        "accuracy": 0.7,
+        "accuracy_ci95": [
+          0.55,
+          0.8512
+        ],
+        "macro_f1": 0.6673,
+        "macro_f1_ci95": [
+          0.451,
+          0.8582
+        ],
+        "per_species": {
+          "bird": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "cat": {
+            "n": 4,
+            "accuracy": 0.75,
+            "low_n_indicative": true
+          },
+          "coyote": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          },
+          "deer": {
+            "n": 3,
+            "accuracy": 0.6667,
+            "low_n_indicative": true
+          },
+          "dog": {
+            "n": 3,
+            "accuracy": 0.3333,
+            "low_n_indicative": true
+          },
+          "opossum": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "raccoon": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          }
+        }
+      }
+    },
+    "explanation": "0.6279 (audio 0.6087 n=23, image 0.6500 n=20) is strict end-to-end gated accuracy requiring state=='known' & exact species match on test_known (n=43, excluding PAIR_conflict_dog_cat). 0.7674 (Stage 4 drop_modality.full / API known_accuracy) counted outcome.candidate on ambiguous/potential_unknown observations whose top species matched truth. 0.8605 (audio 1.0000, image 0.7000) is raw ungated closed-set classifier accuracy ignoring both biological gates and open-set thresholds."
+  },
+  "old_test_known": {
+    "before": {
+      "n": 43,
+      "low_n_indicative": false,
+      "accuracy": 0.6279,
+      "accuracy_ci95": [
+        0.5349,
+        0.7209
+      ],
+      "macro_f1": 0.6933,
+      "macro_f1_ci95": [
+        0.5622,
+        0.7787
+      ],
+      "per_species": {
+        "bird": {
+          "n": 7,
+          "accuracy": 0.7143,
+          "low_n_indicative": true
+        },
+        "cat": {
+          "n": 5,
+          "accuracy": 0.8,
+          "low_n_indicative": true
+        },
+        "cow": {
+          "n": 3,
+          "accuracy": 0.0,
+          "low_n_indicative": true
+        },
+        "coyote": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "crow": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "deer": {
+          "n": 3,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "dog": {
+          "n": 6,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "hen": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "insects": {
+          "n": 4,
+          "accuracy": 0.0,
+          "low_n_indicative": true
+        },
+        "opossum": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "pig": {
+          "n": 1,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "raccoon": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "rooster": {
+          "n": 2,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        }
+      }
+    },
+    "after": {
+      "n": 43,
+      "low_n_indicative": false,
+      "accuracy": 0.6279,
+      "accuracy_ci95": [
+        0.5349,
+        0.7209
+      ],
+      "macro_f1": 0.6933,
+      "macro_f1_ci95": [
+        0.5622,
+        0.7787
+      ],
+      "per_species": {
+        "bird": {
+          "n": 7,
+          "accuracy": 0.7143,
+          "low_n_indicative": true
+        },
+        "cat": {
+          "n": 5,
+          "accuracy": 0.8,
+          "low_n_indicative": true
+        },
+        "cow": {
+          "n": 3,
+          "accuracy": 0.0,
+          "low_n_indicative": true
+        },
+        "coyote": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "crow": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "deer": {
+          "n": 3,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "dog": {
+          "n": 6,
+          "accuracy": 0.6667,
+          "low_n_indicative": true
+        },
+        "hen": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "insects": {
+          "n": 4,
+          "accuracy": 0.0,
+          "low_n_indicative": true
+        },
+        "opossum": {
+          "n": 3,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "pig": {
+          "n": 1,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        },
+        "raccoon": {
+          "n": 2,
+          "accuracy": 0.5,
+          "low_n_indicative": true
+        },
+        "rooster": {
+          "n": 2,
+          "accuracy": 1.0,
+          "low_n_indicative": true
+        }
+      }
+    },
+    "by_modality_before": {
+      "audio": {
+        "n": 23,
+        "low_n_indicative": true,
+        "accuracy": 0.6087,
+        "accuracy_ci95": [
+          0.5217,
+          0.6957
+        ],
+        "macro_f1": 0.7249,
+        "macro_f1_ci95": [
+          0.6296,
+          0.7778
+        ],
+        "per_species": {
+          "bird": {
+            "n": 4,
+            "accuracy": 0.75,
+            "low_n_indicative": true
+          },
+          "cat": {
+            "n": 1,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "cow": {
+            "n": 3,
+            "accuracy": 0.0,
+            "low_n_indicative": true
+          },
+          "crow": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "dog": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "hen": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          },
+          "insects": {
+            "n": 4,
+            "accuracy": 0.0,
+            "low_n_indicative": true
+          },
+          "pig": {
+            "n": 1,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "rooster": {
+            "n": 2,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          }
+        }
+      },
+      "image": {
+        "n": 20,
+        "low_n_indicative": true,
+        "accuracy": 0.65,
+        "accuracy_ci95": [
+          0.45,
+          0.8
+        ],
+        "macro_f1": 0.7116,
+        "macro_f1_ci95": [
+          0.4176,
+          0.8653
+        ],
+        "per_species": {
+          "bird": {
+            "n": 3,
+            "accuracy": 0.6667,
+            "low_n_indicative": true
+          },
+          "cat": {
+            "n": 4,
+            "accuracy": 0.75,
+            "low_n_indicative": true
+          },
+          "coyote": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          },
+          "deer": {
+            "n": 3,
+            "accuracy": 0.6667,
+            "low_n_indicative": true
+          },
+          "dog": {
+            "n": 3,
+            "accuracy": 0.3333,
+            "low_n_indicative": true
+          },
+          "opossum": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "raccoon": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          }
+        }
+      }
+    },
+    "by_modality_after": {
+      "audio": {
+        "n": 23,
+        "low_n_indicative": true,
+        "accuracy": 0.6087,
+        "accuracy_ci95": [
+          0.5217,
+          0.6957
+        ],
+        "macro_f1": 0.7249,
+        "macro_f1_ci95": [
+          0.6296,
+          0.7778
+        ],
+        "per_species": {
+          "bird": {
+            "n": 4,
+            "accuracy": 0.75,
+            "low_n_indicative": true
+          },
+          "cat": {
+            "n": 1,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "cow": {
+            "n": 3,
+            "accuracy": 0.0,
+            "low_n_indicative": true
+          },
+          "crow": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "dog": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "hen": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          },
+          "insects": {
+            "n": 4,
+            "accuracy": 0.0,
+            "low_n_indicative": true
+          },
+          "pig": {
+            "n": 1,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "rooster": {
+            "n": 2,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          }
+        }
+      },
+      "image": {
+        "n": 20,
+        "low_n_indicative": true,
+        "accuracy": 0.65,
+        "accuracy_ci95": [
+          0.45,
+          0.8
+        ],
+        "macro_f1": 0.7116,
+        "macro_f1_ci95": [
+          0.4176,
+          0.8653
+        ],
+        "per_species": {
+          "bird": {
+            "n": 3,
+            "accuracy": 0.6667,
+            "low_n_indicative": true
+          },
+          "cat": {
+            "n": 4,
+            "accuracy": 0.75,
+            "low_n_indicative": true
+          },
+          "coyote": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          },
+          "deer": {
+            "n": 3,
+            "accuracy": 0.6667,
+            "low_n_indicative": true
+          },
+          "dog": {
+            "n": 3,
+            "accuracy": 0.3333,
+            "low_n_indicative": true
+          },
+          "opossum": {
+            "n": 3,
+            "accuracy": 1.0,
+            "low_n_indicative": true
+          },
+          "raccoon": {
+            "n": 2,
+            "accuracy": 0.5,
+            "low_n_indicative": true
+          }
+        }
+      }
+    },
+    "forgetting_accuracy_drop": 0.0,
+    "forgetting_macro_f1_drop": 0.0,
+    "max_forgetting_tolerance": 0.03,
+    "forgetting_within_tolerance": true
+  },
+  "new_class_intrusion": {
+    "old_test_known_total": 43,
+    "old_known_intruded_into_unknown_count": 0,
+    "old_known_intruded_into_unknown_rate": 0.0,
+    "old_known_intruded_records": [],
+    "unseen_batch_known_total": 370,
+    "unseen_batch_known_intruded_count": 0,
+    "unseen_batch_known_intruded_rate": 0.0,
+    "promoted_pattern_mislabelled_old_count": 3,
+    "promoted_pattern_mislabelled_old_rate": 0.0625
+  },
+  "held_out_recording_eval": {
+    "n_splits": 3,
+    "split_granularity": "source_recording (esc50_src_file) \u2014 zero window/clip leakage across fit vs held-out",
+    "runs": [
+      {
+        "split_name": "recording_split_1",
+        "n_fit_recordings": 20,
+        "n_held_out_recordings": 21,
+        "n_held_out_target_clips": 41,
+        "n_held_out_known_distractor_clips": 187,
+        "low_n_indicative": false,
+        "zero_recording_leakage_verified": true,
+        "before": {
+          "flagged_potential_unknown_rate": 0.8537,
+          "rejected_non_known_rate": 0.9024,
+          "wrongly_forced_into_old_known_rate": 0.0976
+        },
+        "after": {
+          "recall": 0.8537,
+          "recall_ci95": [
+            0.7561,
+            0.9512
+          ],
+          "precision": 1.0,
+          "ari": 0.7775,
+          "ari_ci95": [
+            0.6228,
+            0.9676
+          ],
+          "covered_match_or_unknown_rate": 0.878,
+          "mislabelled_as_old_species_count": 4,
+          "distractor_intrusion_count": 0
+        }
+      },
+      {
+        "split_name": "recording_split_2",
+        "n_fit_recordings": 20,
+        "n_held_out_recordings": 21,
+        "n_held_out_target_clips": 42,
+        "n_held_out_known_distractor_clips": 179,
+        "low_n_indicative": false,
+        "zero_recording_leakage_verified": true,
+        "before": {
+          "flagged_potential_unknown_rate": 0.8095,
+          "rejected_non_known_rate": 0.9048,
+          "wrongly_forced_into_old_known_rate": 0.0952
+        },
+        "after": {
+          "recall": 0.8571,
+          "recall_ci95": [
+            0.7619,
+            0.9524
+          ],
+          "precision": 1.0,
+          "ari": 0.7476,
+          "ari_ci95": [
+            0.5784,
+            0.9072
+          ],
+          "covered_match_or_unknown_rate": 0.881,
+          "mislabelled_as_old_species_count": 4,
+          "distractor_intrusion_count": 0
+        }
+      },
+      {
+        "split_name": "recording_split_3",
+        "n_fit_recordings": 20,
+        "n_held_out_recordings": 21,
+        "n_held_out_target_clips": 43,
+        "n_held_out_known_distractor_clips": 168,
+        "low_n_indicative": false,
+        "zero_recording_leakage_verified": true,
+        "before": {
+          "flagged_potential_unknown_rate": 0.7907,
+          "rejected_non_known_rate": 0.9302,
+          "wrongly_forced_into_old_known_rate": 0.0698
+        },
+        "after": {
+          "recall": 0.8372,
+          "recall_ci95": [
+            0.7209,
+            0.9535
+          ],
+          "precision": 1.0,
+          "ari": 0.7149,
+          "ari_ci95": [
+            0.5503,
+            0.9072
+          ],
+          "covered_match_or_unknown_rate": 0.8372,
+          "mislabelled_as_old_species_count": 3,
+          "distractor_intrusion_count": 0
+        }
+      }
+    ],
+    "summary": {
+      "before_flagged_potential_unknown": {
+        "mean": 0.818,
+        "std": 0.0264,
+        "min": 0.7907,
+        "max": 0.8537
+      },
+      "before_rejected_non_known": {
+        "mean": 0.9125,
+        "std": 0.0126,
+        "min": 0.9024,
+        "max": 0.9302
+      },
+      "before_forced_into_old_known": {
+        "mean": 0.0875,
+        "std": 0.0126,
+        "min": 0.0698,
+        "max": 0.0976
+      },
+      "after_recall": {
+        "mean": 0.8493,
+        "std": 0.0087,
+        "min": 0.8372,
+        "max": 0.8571
+      },
+      "after_precision": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "after_ari": {
+        "mean": 0.7467,
+        "std": 0.0256,
+        "min": 0.7149,
+        "max": 0.7775
+      }
+    }
+  },
+  "new_promoted_patterns_batch_in_sample_secondary": {
+    "label": "Secondary in-sample unseen-batch check (batch recordings overlap ESC-50 source sessions with working clusters; use held_out_recording_eval as primary)",
+    "n_batch_target_items": 48,
+    "low_n_indicative": false,
+    "before_flagged_potential_unknown_rate": 0.8333,
+    "before_rejected_non_known_rate": 0.9375,
+    "before_forced_into_old_known_rate": 0.0625,
+    "after_precision": 1.0,
+    "after_recall": 0.8542,
+    "per_unknown_id": {
+      "UNKNOWN-AUD-02": {
+        "proxy_cluster_species": "frog",
+        "n_batch_true": 24,
+        "n_predicted": 22,
+        "tp": 22,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.9167,
+        "low_n_indicative": true
+      },
+      "UNKNOWN-AUD-01": {
+        "proxy_cluster_species": "sheep",
+        "n_batch_true": 24,
+        "n_predicted": 19,
+        "tp": 19,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.7917,
+        "low_n_indicative": true
+      }
+    }
+  },
+  "batch_openset_auroc": {
+    "audio": {
+      "n_total": 216,
+      "n_novel": 0,
+      "n_known": 216,
+      "low_n_indicative": false,
+      "before_auroc": null,
+      "before_ci95": null,
+      "after_auroc": null,
+      "after_ci95": null
+    },
+    "image": {
+      "n_total": 321,
+      "n_novel": 167,
+      "n_known": 154,
+      "low_n_indicative": false,
+      "before_auroc": 0.768,
+      "before_ci95": [
+        0.7136,
+        0.8178
+      ],
+      "after_auroc": 0.768,
+      "after_ci95": [
+        0.7136,
+        0.8178
+      ]
+    }
+  },
+  "reassessment": {
+    "earlier_flagged_inspected": 89,
+    "earlier_predictions_changed": 26,
+    "twist_batch_inspected": 669,
+    "twist_batch_changed": 41,
+    "total_history_events_appended": 67,
+    "history_file": "C:\\Users\\Bharaath\\OneDrive\\Desktop\\promptwars\\blr_data_set\\outputs\\reassessment_history.jsonl"
+  },
+  "runtime": {
+    "incremental_prototype_fit_measured_s": 0.0102,
+    "incremental_core_measured_s": 54.395,
+    "full_heads_retrain_measured_s": 1.049,
+    "total_pipeline_with_3split_and_adaption_s": 83.879,
+    "full_backbone_extraction_estimate_s": 1320.0,
+    "is_backbone_time_estimate": true,
+    "notes": "Measured directly on same CPU hardware from cached embeddings: prototype registry fit=0.0102s, full closed-set head+scorer retrain from scratch=1.049s, incremental end-to-end load+reassess=54.395s. Full raw-audio/image backbone extraction (1320.0s) is an ESTIMATE from Stage 3/5A runs."
+  },
+  "adaption_twist_status": "succeeded",
+  "twist_u1_real_and_stress": {
+    "available": true,
+    "counts": {
+      "total": 70,
+      "real_xeno_canto": 42,
+      "simulated": 28,
+      "by_role": {
+        "real_novel_species": 30,
+        "simulated_degradation_audio": 15,
+        "real_known_variant": 12,
+        "simulated_overlap_mix": 6,
+        "simulated_degradation_image": 3,
+        "simulated_empty_frame": 2,
+        "simulated_conflicting_metadata": 2
+      }
+    },
+    "real_novel_wildlife": {
+      "n": 30,
+      "flagged_potential_unknown_count": 13,
+      "flagged_potential_unknown_rate": 0.4333,
+      "rejected_non_known_count": 17,
+      "rejected_non_known_rate": 0.5667,
+      "forced_known_count": 13,
+      "per_species": {
+        "coppersmith_barbet": {
+          "n": 10,
+          "low_n_indicative": true,
+          "scientific_name": "Psilopogon haemacephalus",
+          "family": "Megalaimidae",
+          "potential_unknown_count": 8,
+          "potential_unknown_rate": 0.8,
+          "non_known_rate": 0.9,
+          "ambiguous_count": 1,
+          "noise_count": 0,
+          "known_count": 1
+        },
+        "red_whiskered_bulbul": {
+          "n": 10,
+          "low_n_indicative": true,
+          "scientific_name": "Pycnonotus jocosus",
+          "family": "Pycnonotidae",
+          "potential_unknown_count": 1,
+          "potential_unknown_rate": 0.1,
+          "non_known_rate": 0.4,
+          "ambiguous_count": 3,
+          "noise_count": 0,
+          "known_count": 6
+        },
+        "white_cheeked_barbet": {
+          "n": 10,
+          "low_n_indicative": true,
+          "scientific_name": "Psilopogon viridis",
+          "family": "Megalaimidae",
+          "potential_unknown_count": 4,
+          "potential_unknown_rate": 0.4,
+          "non_known_rate": 0.4,
+          "ambiguous_count": 0,
+          "noise_count": 0,
+          "known_count": 6
+        }
+      },
+      "clustering": {
+        "n_recordings": 30,
+        "n_clusters": 2,
+        "purity": 0.5185,
+        "ari": 0.1083,
+        "nmi": 0.2694,
+        "note": "Evaluates 30 distinct Xeno-canto recordings (no same-recording clip splits). Two Megalaimidae barbets cluster nearby vs Pycnonotidae bulbul.",
+        "held_out_3split_signature_acc_mean": 0.6667,
+        "held_out_3split_signature_acc_std": 0.0544,
+        "held_out_3split_ari_mean": 0.2636
+      }
+    },
+    "variant_vs_candidate": {
+      "crow": {
+        "n": 6,
+        "low_n_indicative": true,
+        "scientific_name": "Corvus splendens",
+        "ref_match_species": "crow",
+        "accepted_as_known_count": 4,
+        "matched_exact_ref_candidate_count": 5,
+        "flagged_ambiguous_count": 0,
+        "flagged_potential_unknown_count": 2,
+        "flagged_noise_count": 0,
+        "mean_novelty": 0.3723
+      },
+      "rooster": {
+        "n": 6,
+        "low_n_indicative": true,
+        "scientific_name": "Gallus sonneratii",
+        "ref_match_species": "rooster",
+        "accepted_as_known_count": 4,
+        "matched_exact_ref_candidate_count": 1,
+        "flagged_ambiguous_count": 1,
+        "flagged_potential_unknown_count": 1,
+        "flagged_noise_count": 0,
+        "mean_novelty": 0.7832
+      }
+    },
+    "simulated_degradation_summary": {
+      "snr_-5": {
+        "simulated": true,
+        "n": 4,
+        "bio_gate_pass_rate": 1.0,
+        "flagged_unknown_or_ambiguous_rate": 1.0,
+        "routed_noise_rate": 0.0,
+        "mean_quality": 0.3175
+      },
+      "snr_0": {
+        "simulated": true,
+        "n": 4,
+        "bio_gate_pass_rate": 1.0,
+        "flagged_unknown_or_ambiguous_rate": 0.75,
+        "routed_noise_rate": 0.0,
+        "mean_quality": 0.4904
+      },
+      "snr_10": {
+        "simulated": true,
+        "n": 4,
+        "bio_gate_pass_rate": 1.0,
+        "flagged_unknown_or_ambiguous_rate": 0.75,
+        "routed_noise_rate": 0.0,
+        "mean_quality": 0.8556
+      },
+      "clipping": {
+        "simulated": true,
+        "n": 3,
+        "bio_gate_pass_rate": 1.0,
+        "flagged_unknown_or_ambiguous_rate": 0.0,
+        "routed_noise_rate": 0.0,
+        "mean_quality": 0.6868
+      }
+    },
+    "missing_modality_note": "All 42 Xeno-canto recordings & simulated audio clips carry missing image flags (image_missing_single_audio) without cross-modal penalty."
+  }
+}

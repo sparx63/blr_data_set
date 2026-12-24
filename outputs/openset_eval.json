@@ -1,0 +1,330 @@
+{
+  "stage": "stage_4_openset_fusion_ecology",
+  "timestamp_utc": "2026-12-23T08:25:38+00:00",
+  "n_predictions": 543,
+  "state_counts": {
+    "known": 246,
+    "potential_unknown": 56,
+    "noise": 208,
+    "ambiguous": 33
+  },
+  "conflicts_detected": 0,
+  "openset": {
+    "audio": {
+      "status": "evaluated",
+      "n_test_known": 23,
+      "n_test_unknown": 32,
+      "mahalanobis_mode": "ledoit_wolf",
+      "methods": {
+        "msp": {
+          "auroc": 0.9212,
+          "aupr": 0.9165,
+          "fpr_at_95_tpr": 0.2174
+        },
+        "energy": {
+          "auroc": 0.913,
+          "aupr": 0.9082,
+          "fpr_at_95_tpr": 0.2609
+        },
+        "knn": {
+          "auroc": 0.9497,
+          "aupr": 0.9631,
+          "fpr_at_95_tpr": 0.2174
+        },
+        "mahalanobis": {
+          "auroc": 0.9647,
+          "aupr": 0.9709,
+          "fpr_at_95_tpr": 0.1304
+        }
+      },
+      "selected_methods": [
+        "mahalanobis",
+        "knn"
+      ],
+      "fused": {
+        "auroc": 0.9552,
+        "aupr": 0.9617,
+        "fpr_at_95_tpr": 0.1739
+      },
+      "calib_threshold": 1.2082,
+      "novelty_band": 0.15,
+      "known_below_threshold_rate": 0.8696,
+      "unknown_flagged_rate_strict": 0.875,
+      "unknown_flagged_rate_at_threshold": 0.875
+    },
+    "vision": {
+      "status": "evaluated",
+      "n_test_known": 20,
+      "n_test_unknown": 36,
+      "mahalanobis_mode": "ledoit_wolf",
+      "methods": {
+        "msp": {
+          "auroc": 0.6514,
+          "aupr": 0.7066,
+          "fpr_at_95_tpr": 0.55
+        },
+        "energy": {
+          "auroc": 0.6653,
+          "aupr": 0.7236,
+          "fpr_at_95_tpr": 0.5
+        },
+        "knn": {
+          "auroc": 0.55,
+          "aupr": 0.6602,
+          "fpr_at_95_tpr": 0.7
+        },
+        "mahalanobis": {
+          "auroc": 0.5653,
+          "aupr": 0.6407,
+          "fpr_at_95_tpr": 0.65
+        }
+      },
+      "selected_methods": [
+        "energy",
+        "msp"
+      ],
+      "fused": {
+        "auroc": 0.6403,
+        "aupr": 0.6969,
+        "fpr_at_95_tpr": 0.65
+      },
+      "calib_threshold": 1.3444,
+      "novelty_band": 0.15,
+      "known_below_threshold_rate": 0.9,
+      "unknown_flagged_rate_strict": 0.0833,
+      "unknown_flagged_rate_at_threshold": 0.1389
+    }
+  },
+  "noise_vs_bio": {
+    "audio": {
+      "n_total": 103,
+      "n_noise": 47,
+      "auroc": 0.9611,
+      "aupr": 0.9365,
+      "fpr_at_95_tpr": 0.1607
+    },
+    "vision": {
+      "n_total": 73,
+      "n_noise": 6,
+      "auroc": 0.9328,
+      "aupr": 0.4,
+      "fpr_at_95_tpr": 0.1343
+    }
+  },
+  "drop_modality": {
+    "full": {
+      "n_test_known": 43,
+      "accuracy": 0.7674,
+      "macro_f1": 0.7668,
+      "n_paired_known": 3,
+      "paired_accuracy": 1.0
+    },
+    "drop_audio": {
+      "n_test_known": 43,
+      "accuracy": 0.3023,
+      "macro_f1": 0.2955,
+      "n_paired_known": 3,
+      "paired_accuracy": 1.0
+    },
+    "drop_image": {
+      "n_test_known": 43,
+      "accuracy": 0.4651,
+      "macro_f1": 0.5139,
+      "n_paired_known": 3,
+      "paired_accuracy": 1.0
+    }
+  },
+  "withheld_experiment": {
+    "runs": [
+      {
+        "set_name": "config_held_out",
+        "withheld_species": [
+          "frog",
+          "sheep",
+          "bobcat",
+          "fox"
+        ],
+        "modalities": {
+          "audio": {
+            "n_known_test": 23,
+            "n_withheld_test": 32,
+            "selected_methods": [
+              "mahalanobis",
+              "knn"
+            ],
+            "auroc": 0.9552,
+            "aupr": 0.9617,
+            "fpr_at_95_tpr": 0.1739,
+            "calib_threshold": 1.2082,
+            "known_recall_observed": 0.8696,
+            "withheld_flagged_at_threshold": 0.875,
+            "withheld_flagged_strict_band": 0.875
+          },
+          "vision": {
+            "n_known_test": 20,
+            "n_withheld_test": 36,
+            "selected_methods": [
+              "energy",
+              "msp"
+            ],
+            "auroc": 0.6403,
+            "aupr": 0.6969,
+            "fpr_at_95_tpr": 0.65,
+            "calib_threshold": 1.3444,
+            "known_recall_observed": 0.9,
+            "withheld_flagged_at_threshold": 0.1389,
+            "withheld_flagged_strict_band": 0.0833
+          }
+        }
+      },
+      {
+        "set_name": "withheld_set_1",
+        "withheld_species": [
+          "cow",
+          "insects",
+          "coyote",
+          "opossum"
+        ],
+        "modalities": {
+          "audio": {
+            "n_known_test": 16,
+            "n_withheld_test": 13,
+            "selected_methods": [
+              "knn",
+              "mahalanobis"
+            ],
+            "auroc": 1.0,
+            "aupr": 1.0,
+            "fpr_at_95_tpr": 0.0,
+            "calib_threshold": 1.2004,
+            "known_recall_observed": 0.8125,
+            "withheld_flagged_at_threshold": 1.0,
+            "withheld_flagged_strict_band": 1.0
+          },
+          "vision": {
+            "n_known_test": 15,
+            "n_withheld_test": 9,
+            "selected_methods": [
+              "energy",
+              "msp"
+            ],
+            "auroc": 0.637,
+            "aupr": 0.4552,
+            "fpr_at_95_tpr": 0.7333,
+            "calib_threshold": 1.1655,
+            "known_recall_observed": 0.8667,
+            "withheld_flagged_at_threshold": 0.0,
+            "withheld_flagged_strict_band": 0.0
+          }
+        }
+      },
+      {
+        "set_name": "withheld_set_2",
+        "withheld_species": [
+          "crow",
+          "pig",
+          "deer",
+          "raccoon"
+        ],
+        "modalities": {
+          "audio": {
+            "n_known_test": 19,
+            "n_withheld_test": 10,
+            "selected_methods": [
+              "mahalanobis",
+              "knn"
+            ],
+            "auroc": 0.9737,
+            "aupr": 0.943,
+            "fpr_at_95_tpr": 0.0526,
+            "calib_threshold": 1.1873,
+            "known_recall_observed": 0.8947,
+            "withheld_flagged_at_threshold": 1.0,
+            "withheld_flagged_strict_band": 1.0
+          },
+          "vision": {
+            "n_known_test": 15,
+            "n_withheld_test": 11,
+            "selected_methods": [
+              "energy",
+              "msp"
+            ],
+            "auroc": 0.7667,
+            "aupr": 0.6005,
+            "fpr_at_95_tpr": 0.4,
+            "calib_threshold": 1.3806,
+            "known_recall_observed": 0.7333,
+            "withheld_flagged_at_threshold": 0.6364,
+            "withheld_flagged_strict_band": 0.6364
+          }
+        }
+      },
+      {
+        "set_name": "withheld_set_3",
+        "withheld_species": [
+          "hen",
+          "rooster",
+          "cat",
+          "bird"
+        ],
+        "modalities": {
+          "audio": {
+            "n_known_test": 14,
+            "n_withheld_test": 19,
+            "selected_methods": [
+              "msp",
+              "energy"
+            ],
+            "auroc": 1.0,
+            "aupr": 1.0,
+            "fpr_at_95_tpr": 0.0,
+            "calib_threshold": 1.441,
+            "known_recall_observed": 1.0,
+            "withheld_flagged_at_threshold": 1.0,
+            "withheld_flagged_strict_band": 1.0
+          },
+          "vision": {
+            "n_known_test": 13,
+            "n_withheld_test": 10,
+            "selected_methods": [
+              "knn",
+              "mahalanobis"
+            ],
+            "auroc": 0.7885,
+            "aupr": 0.6559,
+            "fpr_at_95_tpr": 0.4615,
+            "calib_threshold": 1.2811,
+            "known_recall_observed": 0.8462,
+            "withheld_flagged_at_threshold": 0.7,
+            "withheld_flagged_strict_band": 0.7
+          }
+        }
+      }
+    ],
+    "summary": {
+      "audio": {
+        "n_sets": 4,
+        "fixed_known_recall_target": 0.9,
+        "unknown_recall_at_th_mean": 0.9688,
+        "unknown_recall_at_th_min": 0.875,
+        "unknown_recall_at_th_max": 1.0,
+        "unknown_recall_at_th_std": 0.0541,
+        "unknown_recall_strict_mean": 0.9688,
+        "auroc_mean": 0.9822,
+        "auroc_spread": "0.9552..1.0000"
+      },
+      "vision": {
+        "n_sets": 4,
+        "fixed_known_recall_target": 0.9,
+        "unknown_recall_at_th_mean": 0.3688,
+        "unknown_recall_at_th_min": 0.0,
+        "unknown_recall_at_th_max": 0.7,
+        "unknown_recall_at_th_std": 0.3042,
+        "unknown_recall_strict_mean": 0.3549,
+        "auroc_mean": 0.7081,
+        "auroc_spread": "0.6370..0.7885"
+      }
+    }
+  },
+  "predictions_json": "C:\\Users\\Bharaath\\OneDrive\\Desktop\\promptwars\\blr_data_set\\outputs\\predictions.json"
+}

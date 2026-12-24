@@ -1,0 +1,40 @@
+file,modality,species,split,source,licence,url,quality_note
+audio/known/1-100038-A-14.wav,audio,bird,known_demo,ESC-50,CC BY-NC 3.0 (Freesound CC0/CC-BY clips),https://github.com/karoldvl/ESC-50,clean_5s_esc50_raw=chirping_birds
+audio/known/1-34495-A-14.wav,audio,bird,known_demo,ESC-50,CC BY-NC 3.0 (Freesound CC0/CC-BY clips),https://github.com/karoldvl/ESC-50,clean_5s_esc50_raw=chirping_birds
+audio/known/1-100032-A-0.wav,audio,dog,known_demo,ESC-50,CC BY-NC 3.0 (Freesound CC0/CC-BY clips),https://github.com/karoldvl/ESC-50,clean_5s_esc50_raw=dog
+audio/known/1-110389-A-0.wav,audio,dog,known_demo,ESC-50,CC BY-NC 3.0 (Freesound CC0/CC-BY clips),https://github.com/karoldvl/ESC-50,clean_5s_esc50_raw=dog
+audio/known/1-34094-A-5.wav,audio,cat,known_demo,ESC-50,CC BY-NC 3.0 (Freesound CC0/CC-BY clips),https://github.com/karoldvl/ESC-50,clean_5s_esc50_raw=cat
+audio/known/1-34094-B-5.wav,audio,cat,known_demo,ESC-50,CC BY-NC 3.0 (Freesound CC0/CC-BY clips),https://github.com/karoldvl/ESC-50,clean_5s_esc50_raw=cat
+audio/known/1-16568-A-3.wav,audio,cow,known_demo,ESC-50,CC BY-NC 3.0 (Freesound CC0/CC-BY clips),https://github.com/karoldvl/ESC-50,clean_5s_esc50_raw=cow
+audio/known/1-202111-A-3.wav,audio,cow,known_demo,ESC-50,CC BY-NC 3.0 (Freesound CC0/CC-BY clips),https://github.com/karoldvl/ESC-50,clean_5s_esc50_raw=cow
+audio/known/1-103298-A-9.wav,audio,crow,known_demo,ESC-50,CC BY-NC 3.0 (Freesound CC0/CC-BY clips),https://github.com/karoldvl/ESC-50,clean_5s_esc50_raw=crow
+audio/noise/1-17367-A-10.wav,audio,noise,noise_demo,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,noise_category=rain
+audio/noise/1-137296-A-16.wav,audio,noise,noise_demo,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,noise_category=wind
+audio/noise/1-116765-A-41.wav,audio,noise,noise_demo,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,noise_category=chainsaw
+audio/noise/1-18527-A-44.wav,audio,noise,noise_demo,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,noise_category=engine
+audio/noise/1-101296-A-19.wav,audio,noise,noise_demo,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,noise_category=thunderstorm
+images/known/00_raccoon_59a30c92-23d2-11e8-a6a3-ec086b02610b.jpg,image,raccoon,known_demo,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,night_ir_dark_camera_trap
+images/known/01_opossum_58eac858-23d2-11e8-a6a3-ec086b02610b.jpg,image,opossum,known_demo,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,night_ir_dark_camera_trap
+images/known/02_coyote_58e598ee-23d2-11e8-a6a3-ec086b02610b.jpg,image,coyote,known_demo,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,blurry_low_laplacian_var=86.3
+images/known/03_coyote_58dc4b06-23d2-11e8-a6a3-ec086b02610b.jpg,image,coyote,known_demo,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,blurry_low_laplacian_var=119.1
+images/known/04_dog_59af966f-23d2-11e8-a6a3-ec086b02610b.jpg,image,dog,known_demo,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,clear_camera_trap_q=0.92
+images/known/05_deer_59df5d80-23d2-11e8-a6a3-ec086b02610b.jpg,image,deer,known_demo,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,clear_camera_trap_q=0.90
+images/known/06_cat_5a0c9b64-23d2-11e8-a6a3-ec086b02610b.jpg,image,cat,known_demo,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,clear_camera_trap_q=0.90
+images/known/07_cat_58fd7e1c-23d2-11e8-a6a3-ec086b02610b.jpg,image,cat,known_demo,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,clear_camera_trap_q=0.89
+images/known/08_noise_58eac9d4-23d2-11e8-a6a3-ec086b02610b.jpg,image,empty,noise_demo,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,empty_frame_dark_night_ir
+images/known/09_noise_58d2ea11-23d2-11e8-a6a3-ec086b02610b.jpg,image,empty,noise_demo,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,empty_frame_clean
+unknown_test/frog/1-15689-A-4.wav,audio,frog,unknown_test,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,held_out_unknown_audio_frog
+unknown_test/frog/1-15689-B-4.wav,audio,frog,unknown_test,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,held_out_unknown_audio_frog
+unknown_test/frog/1-17970-A-4.wav,audio,frog,unknown_test,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,held_out_unknown_audio_frog
+unknown_test/frog/1-18755-A-4.wav,audio,frog,unknown_test,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,held_out_unknown_audio_frog
+unknown_test/frog/1-18755-B-4.wav,audio,frog,unknown_test,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,held_out_unknown_audio_frog
+unknown_test/sheep/1-121951-A-8.wav,audio,sheep,unknown_test,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,held_out_unknown_audio_sheep
+unknown_test/sheep/1-196660-A-8.wav,audio,sheep,unknown_test,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,held_out_unknown_audio_sheep
+unknown_test/sheep/1-196660-B-8.wav,audio,sheep,unknown_test,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,held_out_unknown_audio_sheep
+unknown_test/sheep/1-49409-A-8.wav,audio,sheep,unknown_test,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,held_out_unknown_audio_sheep
+unknown_test/sheep/1-49409-B-8.wav,audio,sheep,unknown_test,ESC-50,CC BY-NC 3.0,https://github.com/karoldvl/ESC-50,held_out_unknown_audio_sheep
+unknown_test/bobcat/00_595deccd-23d2-11e8-a6a3-ec086b02610b.jpg,image,bobcat,unknown_test,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,held_out_unknown_camera_trap_bobcat
+unknown_test/bobcat/01_58a1cbfd-23d2-11e8-a6a3-ec086b02610b.jpg,image,bobcat,unknown_test,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,held_out_unknown_camera_trap_bobcat
+unknown_test/bobcat/02_5a2af5c7-23d2-11e8-a6a3-ec086b02610b.jpg,image,bobcat,unknown_test,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,held_out_unknown_camera_trap_bobcat
+unknown_test/bobcat/03_591e421a-23d2-11e8-a6a3-ec086b02610b.jpg,image,bobcat,unknown_test,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,held_out_unknown_camera_trap_bobcat
+unknown_test/bobcat/04_5a07cc66-23d2-11e8-a6a3-ec086b02610b.jpg,image,bobcat,unknown_test,Caltech Camera Traps (LILA BC),CDLA-Permissive-1.0,https://lila.science/datasets/caltech-camera-traps,held_out_unknown_camera_trap_bobcat

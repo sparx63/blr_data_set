@@ -1,0 +1,636 @@
+{
+  "timestamp_utc": "2026-12-23T08:29:51+00:00",
+  "batch_rows": 669,
+  "batch_columns": [
+    "obs_id",
+    "modality",
+    "file_path",
+    "content_hash",
+    "species_label",
+    "is_animal",
+    "is_labelled",
+    "is_camera_trap",
+    "image_style",
+    "split",
+    "group_id",
+    "site",
+    "habitat",
+    "elevation_m",
+    "timestamp",
+    "device",
+    "source_dataset",
+    "licence",
+    "source_url",
+    "attribution",
+    "is_nilgiris_extension",
+    "proxy_data"
+  ],
+  "unseen_labels_count": 22,
+  "unseen_labels_sample": [
+    "aegithina_tiphia",
+    "coyote",
+    "crow",
+    "cyornis_tickelliae",
+    "deer",
+    "dhole",
+    "empty",
+    "eudynamys_scolopaceus",
+    "indian_chevrotain",
+    "indian_giant_flying_squirrel",
+    "indian_leopard",
+    "insects",
+    "opossum",
+    "pellorneum_ruficeps",
+    "pomatorhinus_horsfieldii"
+  ],
+  "fallback_alias_proposals": {},
+  "schema_adaptation": {
+    "status": "succeeded",
+    "reason": null,
+    "credits_used": 0.02,
+    "result_id_or_link": "resp_glESpz9DMNNfYEzS2oVKhvwpKhCyy_UzI7qpk6d6_ihvnlKbWdjgLKGHSjqp366lokvlN_8Ti_s1a3qIEnxm1oTiLROpKIs6pnIgXYeuSN64sSbjs997wsUMYUvx8980jA46B_ytUJnx5sYuMU5LK-g8fALCILZAoVwPVaZCrfkvrRMTQAj64DKwxKxpkwNbsY1Pzr3BpnsbnQWBX3S_SozN9-j2GlkyFdR1InQXHAsVjaFI_4BM9s65kHpCnDljdB3p0R3uMUUYWTHEVw40GBWRtHx9bl-kXuBxiGJQUQVIAB39QRLPI-8TrvaRPljOs7RHlnTjq874uf1lnj1NiRvbVqb1ZlXr9jd7oThsUzCgSvpjG2bMSCpfQHy3hpKDh7mj2F888ARyA-AmhAeGxBUbvXTDwsuFHeB2f0g2EEYzXxyYzsaaxcQ6lhLyDeiZjLnk5tIBCCLuiHvpwEU-51hodXYQLr-zHISO-zm5XYzr3hNK-X9qDpZrxhzBGJC6-O20_XBdbSBF-vYV8U7c2UMEJZ0=",
+    "data": {
+      "column_mapping": [
+        {
+          "source_column": "obs_id",
+          "target_field": "record_id",
+          "target_type": "string",
+          "status": "direct",
+          "required": true,
+          "transform": "trim; assert non-null; assert unique within dataset_id",
+          "notes": "Primary key. If source ids are only unique per source_dataset, remap to concat(source_dataset, ':', obs_id)."
+        },
+        {
+          "source_column": "modality",
+          "target_field": "media_type",
+          "target_type": "enum",
+          "status": "normalized",
+          "required": true,
+          "enum_map": {
+            "image": "image",
+            "photo": "image",
+            "photograph": "image",
+            "still": "image",
+            "video": "video",
+            "audio": "audio"
+          },
+          "default": "image",
+          "notes": "BtC image-only pipelines should hard-filter media_type != 'image' rather than coerce."
+        },
+        {
+          "source_column": "file_path",
+          "target_field": "file_uri",
+          "target_type": "string",
+          "status": "normalized",
+          "required": true,
+          "transform": "resolve to posix path or object-store URI; store relative to dataset root in path_rel",
+          "notes": "Derive derived field path_ext and reject mixed absolute/relative forms."
+        },
+        {
+          "source_column": "content_hash",
+          "target_field": "checksum",
+          "target_type": "string",
+          "status": "normalized",
+          "required": true,
+          "transform": "lowercase hex; detect algorithm (md5/sha1/sha256) and store in checksum_algo",
+          "dedupe_key": "checksum",
+          "notes": "Also populate derived dedupe_status in {unique, near_duplicate, exact_duplicate}. Exact duplicates must be dropped before split generation."
+        },
+        {
+          "source_column": "species_label",
+          "target_field": "label_raw",
+          "target_type": "string",
+          "status": "normalized",
+          "required": true,
+          "transform": "lowercase; strip underscores/diacritics; trim",
+          "notes": "Keep raw value immutable. Canonical label is written to taxon_label only after alias_proposals resolution."
+        },
+        {
+          "source_column": "species_label",
+          "target_field": "taxon_label",
+          "target_type": "enum",
+          "status": "derived",
+          "required": true,
+          "transform": "resolve label_raw through alias table (see alias_proposals); unresolved values route to review queue and are excluded from labeled pools",
+          "notes": "Two outputs: taxon_label (fine, may be a newly proposed class) and taxon_rollup (coarse, see rollup field per proposal)."
+        },
+        {
+          "source_column": "species_label",
+          "target_field": "label_kind",
+          "target_type": "enum",
+          "status": "derived",
+          "required": true,
+          "transform": "taxon | background | artifact | unknown",
+          "notes": "empty -> background; vehicle -> artifact; everything else taxon."
+        },
+        {
+          "source_column": "is_animal",
+          "target_field": "is_animal",
+          "target_type": "boolean",
+          "status": "normalized",
+          "required": true,
+          "transform": "bool coercion; then override from label_kind: background/artifact => false",
+          "notes": "CONFLICT: insects is biologically Animalia but out of scope for a vertebrate-wildlife schema. BtC is_animal is read here as 'multicellular vertebrate target'; insects => is_animal=false, label_kind=taxon, taxon_rollup=invertebrate. Document this on the class card."
+        },
+        {
+          "source_column": "is_labelled",
+          "target_field": "is_annotated",
+          "target_type": "boolean",
+          "status": "direct",
+          "required": true,
+          "notes": "Rows with is_annotated=false must carry taxon_label=null and split='unlabeled'; they may not enter supervised folds."
+        },
+        {
+          "source_column": "is_camera_trap",
+          "target_field": "is_camera_trap",
+          "target_type": "boolean",
+          "status": "direct",
+          "required": false,
+          "transform": "bool coercion; null => unknown",
+          "notes": "Pair with derived capture_method in {camera_trap, opportunistic, human_handheld, synthetic}."
+        },
+        {
+          "source_column": "image_style",
+          "target_field": "image_style",
+          "target_type": "enum",
+          "status": "normalized",
+          "required": false,
+          "enum_map": {
+            "natural": "natural",
+            "photo": "natural",
+            "photograph": "natural",
+            "raw": "natural",
+            "sketch": "annotated",
+            "annotated": "annotated",
+            "overlay": "annotated",
+            "label_map": "annotated",
+            "mask": "annotated"
+          },
+          "default": "natural",
+          "notes": "If BtC stores style as a modality-quality axis rather than an enum, emit derived quality_flags += 'annotated_render' and set image_style='natural'."
+        },
+        {
+          "source_column": "split",
+          "target_field": "split_source",
+          "target_type": "enum",
+          "status": "review",
+          "required": false,
+          "enum_map": {
+            "train": "train",
+            "training": "train",
+            "val": "val",
+            "validation": "val",
+            "valid": "val",
+            "dev": "val",
+            "test": "test",
+            "holdout": "test"
+          },
+          "notes": "DO NOT write to BtC split. Source splits are almost certainly burst-uncorrelated with group_id, causing leakage. Import as split_source for audit only."
+        },
+        {
+          "source_column": "split",
+          "target_field": "split",
+          "target_type": "enum",
+          "status": "derived",
+          "required": true,
+          "transform": "recompute group-disjointly: partition by hash(group_id), stratify on taxon_rollup x site x timestamp_month",
+          "notes": "Derived field. Emit split_provenance='regenerated' and keep the original for drift comparison."
+        },
+        {
+          "source_column": "group_id",
+          "target_field": "burst_id",
+          "target_type": "string",
+          "status": "direct",
+          "required": true,
+          "notes": "Also emitted as split_group_id (the leakage key). Null group_id must be synthesized as record_id, and the row flagged split_group_synthetic=true."
+        },
+        {
+          "source_column": "site",
+          "target_field": "site_id",
+          "target_type": "string",
+          "status": "normalized",
+          "required": false,
+          "transform": "trim; lowercase; slugify; stable hash for free-text variants",
+          "notes": "Emit derived site_name for the human-readable form. Site is a stratification axis, not a feature."
+        },
+        {
+          "source_column": "habitat",
+          "target_field": "habitat",
+          "target_type": "enum",
+          "status": "normalized",
+          "required": false,
+          "transform": "map to BtC habitat vocabulary; unmapped values -> 'unclassified' + quality_flags += 'habitat_unmapped'",
+          "notes": "Typical Nilgiris source values (moist deciduous forest, shola grassland, plantation, scrub, riparian) will need ~6-10 vocab entries."
+        },
+        {
+          "source_column": "elevation_m",
+          "target_field": "elevation_m",
+          "target_type": "float",
+          "status": "direct",
+          "required": false,
+          "transform": "cast float; reject negative and >4000 m; treat 0 and -9999 as null",
+          "notes": "Sanity band for Nilgiris context is roughly 100-2700 m; out-of-band values get quality_flags += 'elevation_outlier'."
+        },
+        {
+          "source_column": "timestamp",
+          "target_field": "event_time_utc",
+          "target_type": "string (ISO 8601)",
+          "status": "normalized",
+          "required": true,
+          "transform": "parse; force UTC; store tz_aware=true; retain event_time_local and tz_offset_minutes when camera clock is local",
+          "notes": "Camera traps frequently carry naive or device-local time. Rows with unresolvable tz get quality_flags += 'timestamp_naive' and are excluded from diel/nocturnality analyses."
+        },
+        {
+          "source_column": "device",
+          "target_field": "device_id",
+          "target_type": "string",
+          "status": "normalized",
+          "required": false,
+          "transform": "slugify; emit derived device_model",
+          "notes": "Device is a useful covariate for detection-bias analysis; never a model input."
+        },
+        {
+          "source_column": "source_dataset",
+          "target_field": "provenance.source_dataset",
+          "target_type": "string",
+          "status": "direct",
+          "required": true,
+          "notes": "Required to resolve the out-of-distribution labels below (coyote/raccoon/skunk/opossum are Nearctic and cannot occur in a Nilgiris capture)."
+        },
+        {
+          "source_column": "licence",
+          "target_field": "license",
+          "target_type": "string (SPDX)",
+          "status": "normalized",
+          "required": true,
+          "transform": "map free text to SPDX; emit derived license_family in {permissive, non_commercial, restricted, unknown}; key is spelled 'licence' in source and 'license' in target",
+          "notes": "Non-commercial terms must set redistributable=false and block mirror publication; unknown licence rows are quarantined, not defaulted."
+        },
+        {
+          "source_column": "source_url",
+          "target_field": "source_url",
+          "target_type": "uri",
+          "status": "direct",
+          "required": false,
+          "notes": "BtC landing-page / provenance URI."
+        },
+        {
+          "source_column": "attribution",
+          "target_field": "attribution",
+          "target_type": "string",
+          "status": "direct",
+          "required": false,
+          "transform": "trim; collapse whitespace",
+          "notes": "Must be propagated into dataset cards and any export manifest."
+        },
+        {
+          "source_column": "is_nilgiris_extension",
+          "target_field": "is_extension",
+          "target_type": "boolean",
+          "status": "normalized",
+          "required": false,
+          "transform": "bool coercion; null => false",
+          "notes": "When true, also populate derived extension_region='Nilgiris' so regional subsets can be held out cleanly."
+        },
+        {
+          "source_column": "proxy_data",
+          "target_field": "is_proxy",
+          "target_type": "boolean",
+          "status": "normalized",
+          "required": false,
+          "transform": "bool coercion; null => false",
+          "notes": "Synthetic/placeholder/surrogate records. Emit quality_flags += 'proxy' and hard-exclude from train and test; retain for pipeline smoke tests only."
+        },
+        {
+          "source_column": null,
+          "target_field": "taxon_rollup",
+          "target_type": "enum",
+          "status": "derived",
+          "required": true,
+          "transform": "coarse rollup from alias table: Aves | canid | felid | rodent | lagomorph | musteloid | artiodactyl | cervid | insect | invertebrate | non_wildlife | unassigned",
+          "notes": "Required because the known canonical vocabulary has no coarse tier; rollup is the stratification and reporting unit."
+        },
+        {
+          "source_column": null,
+          "target_field": "quality_flags",
+          "target_type": "array<string>",
+          "status": "derived",
+          "required": true,
+          "transform": "accumulates: proxy, label_unresolved, timestamp_naive, elevation_outlier, habitat_unmapped, duplicate, split_group_synthetic, ood_geography",
+          "notes": "Single list drives quarantine and reporting."
+        }
+      ],
+      "alias_proposals": [
+        {
+          "source_label": "aegithina_tiphia",
+          "scientific_name": "Aegithina tiphia",
+          "vernacular": "Common Iora",
+          "taxon_group": "Aves (Passeriformes)",
+          "proposed_target": "bird",
+          "rollup": "Aves",
+          "action": "alias_to_existing",
+          "confidence": 0.97,
+          "review_required": false,
+          "rationale": "Passerine songbird; unambiguously inside the canonical bird class."
+        },
+        {
+          "source_label": "crow",
+          "scientific_name": "Corvus sp. (e.g. C. splendens / C. macrorhynchos)",
+          "vernacular": "Crow",
+          "taxon_group": "Aves (Passeriformes, Corvidae)",
+          "proposed_target": "bird",
+          "rollup": "Aves",
+          "action": "alias_to_existing",
+          "confidence": 0.98,
+          "review_required": false,
+          "rationale": "Corvid; bird. Species granularity is below the canonical class resolution."
+        },
+        {
+          "source_label": "cyornis_tickelliae",
+          "scientific_name": "Cyornis tickelliae",
+          "vernacular": "Nilgiri Flycatcher",
+          "taxon_group": "Aves (Passeriformes, Muscicapidae)",
+          "proposed_target": "bird",
+          "rollup": "Aves",
+          "action": "alias_to_existing",
+          "confidence": 0.97,
+          "review_required": false,
+          "rationale": "Old World flycatcher, resident breeder in the Western Ghats; bird."
+        },
+        {
+          "source_label": "eudynamys_scolopaceus",
+          "scientific_name": "Eudynamys scolopaceus",
+          "vernacular": "Asian Koel",
+          "taxon_group": "Aves (Cuculiformes, Cuculidae)",
+          "proposed_target": "bird",
+          "rollup": "Aves",
+          "action": "alias_to_existing",
+          "confidence": 0.97,
+          "review_required": false,
+          "rationale": "Cuckoo; bird."
+        },
+        {
+          "source_label": "pellorneum_ruficeps",
+          "scientific_name": "Pellorneum ruficeps (source spelling 'pellorneum')",
+          "vernacular": "Puff-throated Babbler",
+          "taxon_group": "Aves (Passeriformes, Pelornidae)",
+          "proposed_target": "bird",
+          "rollup": "Aves",
+          "action": "alias_to_existing",
+          "confidence": 0.96,
+          "review_required": false,
+          "rationale": "Babbler; bird. Note the genus is Pellorneum, not Cyornis/Pellorneum variants \u2014 keep scientific_name from a checked authority.",
+          "notes": "Fix the apparent genus-spelling drift at ingest; do not let it propagate into taxon_label."
+        },
+        {
+          "source_label": "pomatorhinus_horsfieldii",
+          "scientific_name": "Pomatorhinus horsfieldii",
+          "vernacular": "Indian Scimitar Babbler",
+          "taxon_group": "Aves (Passeriformes)",
+          "proposed_target": "bird",
+          "rollup": "Aves",
+          "action": "alias_to_existing",
+          "confidence": 0.97,
+          "review_required": false,
+          "rationale": "Scimitar babbler; bird, endemic-pattern Western Ghats taxon."
+        },
+        {
+          "source_label": "prinia_socialis",
+          "scientific_name": "Prinia socialis",
+          "vernacular": "Jungle Prinia",
+          "taxon_group": "Aves (Passeriformes, Cisticolidae)",
+          "proposed_target": "bird",
+          "rollup": "Aves",
+          "action": "alias_to_existing",
+          "confidence": 0.97,
+          "review_required": false,
+          "rationale": "Prinia; bird."
+        },
+        {
+          "source_label": "pycnonotus_jocosus",
+          "scientific_name": "Pycnonotus jocosus",
+          "vernacular": "Red-whiskered Bulbul",
+          "taxon_group": "Aves (Passeriformes, Pycnonotidae)",
+          "proposed_target": "bird",
+          "rollup": "Aves",
+          "action": "alias_to_existing",
+          "confidence": 0.97,
+          "review_required": false,
+          "rationale": "Bulbul; bird."
+        },
+        {
+          "source_label": "empty",
+          "scientific_name": null,
+          "vernacular": "Empty / no target",
+          "taxon_group": "non_biological",
+          "proposed_target": "empty",
+          "rollup": "non_wildlife",
+          "action": "map_to_background",
+          "confidence": 0.99,
+          "review_required": false,
+          "rationale": "Negative control, not a taxon. Must not be aliased into any species class.",
+          "overrides": {
+            "label_kind": "background",
+            "is_animal": false,
+            "is_annotated": true
+          },
+          "notes": "Retain in train and test to calibrate false-positive rate; report as a distinct operating point."
+        },
+        {
+          "source_label": "vehicle",
+          "scientific_name": null,
+          "vernacular": "Vehicle",
+          "taxon_group": "artifact",
+          "proposed_target": "vehicle",
+          "rollup": "non_wildlife",
+          "action": "map_to_background",
+          "confidence": 0.98,
+          "review_required": false,
+          "rationale": "Anthropogenic artifact. Either a false-positive class or an artifact class; keep as non_wildlife and is_animal=false.",
+          "overrides": {
+            "label_kind": "artifact",
+            "is_animal": false
+          },
+          "notes": "Decide per project whether vehicles count as negatives or a reported class; do not leave it inside the taxon head."
+        },
+        {
+          "source_label": "insects",
+          "scientific_name": null,
+          "vernacular": "Insects / invertebrates",
+          "taxon_group": "Arthropoda",
+          "proposed_target": "insect",
+          "rollup": "invertebrate",
+          "action": "route_to_non_target",
+          "confidence": 0.85,
+          "review_required": true,
+          "rationale": "Biologically Animalia but outside a vertebrate wildlife schema, and taxonomically incoherent as a single class (order-level grab bag).",
+          "overrides": {
+            "is_animal": false
+          },
+          "notes": "Recommend quarantining into a separate invertebrate split rather than creating a canonical class; if retained, it needs its own head, not a merge into bird or mammal."
+        },
+        {
+          "source_label": "indian_leopard",
+          "scientific_name": "Panthera pardus fusca",
+          "vernacular": "Indian Leopard",
+          "taxon_group": "Mammalia (Carnivora, Felidae)",
+          "proposed_target": "leopard",
+          "rollup": "felid",
+          "action": "create_class",
+          "confidence": 0.96,
+          "review_required": false,
+          "rationale": "Wild felid. Aliasing to canonical 'cat' (domestic Felis catus) would collapse a ~15-70 kg apex predator onto a household pet and destroy both semantics and eval signal.",
+          "notes": "Highest-priority new class; also the reason to introduce a felid rollup alongside bobcat and cat."
+        },
+        {
+          "source_label": "dhole",
+          "scientific_name": "Cuon alpinus",
+          "vernacular": "Asiatic Wild Dog",
+          "taxon_group": "Mammalia (Carnivora, Canidae)",
+          "proposed_target": "dhole",
+          "rollup": "canid",
+          "action": "create_class",
+          "confidence": 0.96,
+          "review_required": false,
+          "rationale": "Endangered wild canid endemic to the Indian subcontinent. 'dog' means domestic dog here and 'fox' means Vulpes; neither is a valid parent.",
+          "notes": "Also add dog/fox/dhole to a canid rollup so domestic-vs-wild confusion can be measured."
+        },
+        {
+          "source_label": "deer",
+          "scientific_name": null,
+          "vernacular": "Deer (likely spotted cheetal, Axis axis, in Nilgiris context)",
+          "taxon_group": "Mammalia (Artiodactyla, Cervidae)",
+          "proposed_target": "deer",
+          "rollup": "cervid",
+          "action": "create_class",
+          "confidence": 0.9,
+          "review_required": false,
+          "rationale": "Cervid; the canonical vocabulary has no cervid and 'cow' is a bovid. Creating a coarse deer class is safe; refining to Axis axis is a follow-up.",
+          "notes": "Label is genus-agnostic \u2014 record taxon_rank='group' so downstream metrics do not treat it as species resolution."
+        },
+        {
+          "source_label": "indian_chevrotain",
+          "scientific_name": "Tragulus meminna",
+          "vernacular": "Indian Chevrotain / Mouse Deer",
+          "taxon_group": "Mammalia (Artiodactyla, Tragulidae)",
+          "proposed_target": "chevrotain",
+          "rollup": "artiodactyl",
+          "action": "create_class",
+          "confidence": 0.9,
+          "review_required": false,
+          "rationale": "Tiny tragulid ungulate. 'pig' is a distant artiodactyl relative and an invalid alias despite the vernacular 'mouse deer'.",
+          "notes": "Very low-detection-count class; expect heavy tail imbalance and report per-class recall separately."
+        },
+        {
+          "source_label": "indian_giant_flying_squirrel",
+          "scientific_name": "Ratufa indica",
+          "vernacular": "Indian Giant Squirrel / Malabar Giant Squirrel",
+          "taxon_group": "Mammalia (Rodentia, Sciuridae)",
+          "proposed_target": "squirrel",
+          "rollup": "rodent",
+          "action": "alias_to_existing",
+          "confidence": 0.88,
+          "review_required": false,
+          "rationale": "Aliased to 'squirrel', which exists in this batch's label space even though it is absent from the known canonical list. Same genus-level resolution, same visual model head.",
+          "notes": "'squirrel' must itself be created as a class first (see below). If Ratufa indica volume is material, promote to its own class rather than diluting Sciurus-type taxa."
+        },
+        {
+          "source_label": "squirrel",
+          "scientific_name": null,
+          "vernacular": "Squirrel (unspecified Sciuridae)",
+          "taxon_group": "Mammalia (Rodentia, Sciuridae)",
+          "proposed_target": "squirrel",
+          "rollup": "rodent",
+          "action": "create_class",
+          "confidence": 0.92,
+          "review_required": false,
+          "rationale": "Not in the known canonical vocabulary but recurring in-batch and coherent as a coarse rodent class; becomes the parent for indian_giant_flying_squirrel.",
+          "notes": "Set taxon_rank='group'."
+        },
+        {
+          "source_label": "rabbit",
+          "scientific_name": null,
+          "vernacular": "Rabbit / hare (Lepus or Oryctolagus)",
+          "taxon_group": "Mammalia (Lagomorpha)",
+          "proposed_target": "rabbit",
+          "rollup": "lagomorph",
+          "action": "create_class",
+          "confidence": 0.9,
+          "review_required": false,
+          "rationale": "Lagomorph, no analog in the canonical list; common Nilgiris plantation-camera target.",
+          "notes": "Taxonomically distinct from rodents \u2014 keep its own rollup."
+        },
+        {
+          "source_label": "coyote",
+          "scientific_name": "Canis latrans",
+          "vernacular": "Coyote",
+          "taxon_group": "Mammalia (Carnivora, Canidae)",
+          "proposed_target": "coyote",
+          "rollup": "canid",
+          "action": "review_then_create_or_drop",
+          "confidence": 0.55,
+          "review_required": true,
+          "rationale": "Nearctic species with no Nilgiris occurrence. Almost certainly a label-space artifact of a merged source dataset, or a misapplied 'wild canid' bucket. Explicitly reject aliasing to fox or dog.",
+          "notes": "Resolve by joining provenance.source_dataset: if the coyote rows come from a North American camera-trap corpus, keep as a distinct geographic stratum (flag ood_geography); if they are local rows, they are mislabels and should be dropped."
+        },
+        {
+          "source_label": "raccoon",
+          "scientific_name": "Procyon lotor",
+          "vernacular": "Raccoon",
+          "taxon_group": "Mammalia (Carnivora, Procyonidae)",
+          "proposed_target": "raccoon",
+          "rollup": "carnivore_other",
+          "action": "review_then_create_or_drop",
+          "confidence": 0.45,
+          "review_required": true,
+          "rationale": "Nearctic. In an Indian corpus a ring-tailed procyonid sighting is far more likely a palm civet (Paradoxurus), small Indian civet, or banded linsang \u2014 a classic coati/raccoon confusion in legacy label sets.",
+          "notes": "Priority re-audit target: pull the images and re-label before the class is admitted, otherwise it becomes a permanent noise sink."
+        },
+        {
+          "source_label": "skunk",
+          "scientific_name": "Mephitidae",
+          "vernacular": "Skunk",
+          "taxon_group": "Mammalia (Carnivora, Musteloidea)",
+          "proposed_target": "skunk",
+          "rollup": "musteloid",
+          "action": "review_then_create_or_drop",
+          "confidence": 0.4,
+          "review_required": true,
+          "rationale": "No Neotropical mephitid range in Asia. Strong candidate for a borrowed label from an external corpus, or for a misapplied musteloid/mustelid bucket.",
+          "notes": "If retained, mark ood_geography=true and exclude from the headline per-class metrics."
+        },
+        {
+          "source_label": "opossum",
+          "scientific_name": "Didelphimorphia",
+          "vernacular": "Opossum",
+          "taxon_group": "Mammalia (Marsupialia)",
+          "proposed_target": "opossum",
+          "rollup": "unassigned",
+          "action": "quarantine",
+          "confidence": 0.3,
+          "review_required": true,
+          "rationale": "A marsupial cannot appear in an Indian camera-trap capture. Highest-probability explanations: proxy/synthetic record, placeholder label from an upstream template, or a hard mislabel. This one should not become a class at all.",
+          "notes": "Cross-check against proxy_data=true and is_nilgiris_extension=true; if either is set, drop to a synthetic/test-only partition regardless of outcome."
+        }
+      ]
+    }
+  },
+  "manifest_upload_eval": {
+    "status": "succeeded",
+    "reason": null,
+    "credits_used": 0.0,
+    "result_id_or_link": "https://adaptionlabs.ai/app/datasets/b7ea83f1-bdc2-4f29-8d10-b201bacb53fb",
+    "data": {
+      "dataset_id": "b7ea83f1-bdc2-4f29-8d10-b201bacb53fb",
+      "eval_status": null
+    }
+  },
+  "local_manifest_completeness": 1.0,
+  "missing_rates": {
+    "site": 0.0,
+    "habitat": 0.0,
+    "licence": 0.0,
+    "content_hash": 0.0
+  },
+  "note": "Adaption live connection verified and executed within budget."
+}
